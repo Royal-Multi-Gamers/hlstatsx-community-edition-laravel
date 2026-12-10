@@ -45,12 +45,12 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Admin/AdminAdminUserController.php": {
-    "mtime": 1796937461.4313078,
+    "mtime": 1796939165.9785478,
     "ast_hash": "d9f22b2d4d6829b930890b85da93deb9",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Admin/AdminAuthController.php": {
-    "mtime": 1796937402.9648848,
+    "mtime": 1796939165.979547,
     "ast_hash": "719ea6ca9daf9c0e02e0218293212ce5",
     "semantic_hash": ""
   },
@@ -210,7 +210,7 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Frontend/AccountController.php": {
-    "mtime": 1796937536.1529276,
+    "mtime": 1796939165.979547,
     "ast_hash": "3e4187c7f0a8d0ff4241e6638463170d",
     "semantic_hash": ""
   },
@@ -315,7 +315,7 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Frontend/SteamAuthController.php": {
-    "mtime": 1796938687.6723506,
+    "mtime": 1796939165.979547,
     "ast_hash": "e5773be6a5150104912566a464b74f89",
     "semantic_hash": ""
   },
@@ -380,7 +380,7 @@
     "semantic_hash": ""
   },
   "app/Models/Admin.php": {
-    "mtime": 1796937368.7858489,
+    "mtime": 1796939165.9811704,
     "ast_hash": "0e74d99509656fb8b8bc9a1f9a4acd0d",
     "semantic_hash": ""
   },
@@ -510,7 +510,7 @@
     "semantic_hash": ""
   },
   "app/Models/User.php": {
-    "mtime": 1796937372.914697,
+    "mtime": 1796939165.9821744,
     "ast_hash": "0bae4a3071abdbae62dfc99b8270a816",
     "semantic_hash": ""
   },
@@ -520,7 +520,7 @@
     "semantic_hash": ""
   },
   "app/Providers/AppServiceProvider.php": {
-    "mtime": 1796937830.197003,
+    "mtime": 1796939165.9821744,
     "ast_hash": "3dddf90bdededd4e403586a050f51260",
     "semantic_hash": ""
   },
@@ -575,7 +575,7 @@
     "semantic_hash": ""
   },
   "bootstrap/app.php": {
-    "mtime": 1796938738.3643837,
+    "mtime": 1796939165.9836774,
     "ast_hash": "b559303bec04dc0cd29fdfd9c86ca11e",
     "semantic_hash": ""
   },
@@ -625,7 +625,7 @@
     "semantic_hash": ""
   },
   "config/mail.php": {
-    "mtime": 1796937831.9386148,
+    "mtime": 1796939165.9836774,
     "ast_hash": "19b8b2271ceead7b1c22cf1a7de63ee7",
     "semantic_hash": ""
   },
@@ -750,12 +750,12 @@
     "semantic_hash": ""
   },
   "lang/en.json": {
-    "mtime": 1796939005.8963127,
+    "mtime": 1796939166.3290298,
     "ast_hash": "debbdbbabd3d91bef25b8e277bdf1ed6",
     "semantic_hash": ""
   },
   "lang/fr.json": {
-    "mtime": 1796939005.8887773,
+    "mtime": 1796939166.3295326,
     "ast_hash": "d67c24c0f0a30487977655ad4cff167d",
     "semantic_hash": ""
   },
@@ -835,12 +835,12 @@
     "semantic_hash": ""
   },
   "resources/views/admin/admin-users/create.blade.php": {
-    "mtime": 1796937466.4266133,
+    "mtime": 1796939166.3305361,
     "ast_hash": "d3ec867a8cf43d409066039647512acc",
     "semantic_hash": ""
   },
   "resources/views/admin/admin-users/edit.blade.php": {
-    "mtime": 1796937469.3619456,
+    "mtime": 1796939166.3305361,
     "ast_hash": "8210d18f243cd5e4cbeb7a19bde84a50",
     "semantic_hash": ""
   },
@@ -940,7 +940,7 @@
     "semantic_hash": ""
   },
   "resources/views/admin/login.blade.php": {
-    "mtime": 1796937398.7997856,
+    "mtime": 1796939166.331536,
     "ast_hash": "c9e83d64026e9cc4087f3c9d020973cc",
     "semantic_hash": ""
   },
@@ -1240,12 +1240,12 @@
     "semantic_hash": ""
   },
   "resources/views/components/layout/header.blade.php": {
-    "mtime": 1796937410.103585,
+    "mtime": 1796939166.331536,
     "ast_hash": "b556de978f1a5c472aef8b01a52ddaf7",
     "semantic_hash": ""
   },
   "resources/views/components/layouts/admin.blade.php": {
-    "mtime": 1796937424.3314278,
+    "mtime": 1796939166.3325372,
     "ast_hash": "12bc961aa0eb0f65b629d079ab98a235",
     "semantic_hash": ""
   },
@@ -1370,7 +1370,7 @@
     "semantic_hash": ""
   },
   "resources/views/frontend/account/index.blade.php": {
-    "mtime": 1796937562.0351582,
+    "mtime": 1796939166.3335445,
     "ast_hash": "eb9d54474d90b98825d6aca9f58ff2cc",
     "semantic_hash": ""
   },
@@ -1445,7 +1445,7 @@
     "semantic_hash": ""
   },
   "resources/views/frontend/help.blade.php": {
-    "mtime": 1796938991.5200338,
+    "mtime": 1796939166.3335445,
     "ast_hash": "ee2da8a93e08c4d7fee3df1dba730c11",
     "semantic_hash": ""
   },
@@ -1680,7 +1680,7 @@
     "semantic_hash": ""
   },
   "routes/web.php": {
-    "mtime": 1796937479.4608927,
+    "mtime": 1796939166.3345487,
     "ast_hash": "526d37a2b71f3c4de5a5dd74e84f6aee",
     "semantic_hash": ""
   },
@@ -81700,37 +81700,37 @@
     "semantic_hash": ""
   },
   "database/migrations/2026_12_10_000001_add_steam_id_to_hlstats_admins_table.php": {
-    "mtime": 1796937367.0473232,
+    "mtime": 1796939165.9836774,
     "ast_hash": "5d607b3cc53da45d5454b5dcc0a62ede",
     "semantic_hash": ""
   },
   "app/Notifications/ConfirmAccountDeletion.php": {
-    "mtime": 1796937491.7411566,
+    "mtime": 1796939165.9821744,
     "ast_hash": "41df1a1b2d28cd0cf880e7f3c20fbcba",
     "semantic_hash": ""
   },
   "resources/views/frontend/account/delete.blade.php": {
-    "mtime": 1796937565.0894072,
+    "mtime": 1796939166.3330412,
     "ast_hash": "2875d6b85bcf403cd9a12c080999d0b0",
     "semantic_hash": ""
   },
   "tests/Feature/SteamAccountTest.php": {
-    "mtime": 1796939015.9922044,
+    "mtime": 1796939166.3345487,
     "ast_hash": "ebbc9abc1d56dfdb6f6ca8374628d4ec",
     "semantic_hash": ""
   },
   "app/Mail/PhpMailTransport.php": {
-    "mtime": 1796937816.0551646,
+    "mtime": 1796939165.9811704,
     "ast_hash": "01f5c2aface85d1e0bd1bcd36ffbb884",
     "semantic_hash": ""
   },
   "tests/Unit/PhpMailTransportTest.php": {
-    "mtime": 1796937841.648486,
+    "mtime": 1796939166.3345487,
     "ast_hash": "1bbdd4021d2f77fb3c576370ca354401",
     "semantic_hash": ""
   },
   "app/Http/Middleware/SyncSteamAdmin.php": {
-    "mtime": 1796938683.050007,
+    "mtime": 1796939165.9806588,
     "ast_hash": "377b2dbfefcac4c9d626ecc5792a99a0",
     "semantic_hash": ""
   }
