@@ -25,6 +25,11 @@
             </div>
         @endif
 
+        <a href="{{ route('steam.login', ['admin' => 1]) }}" class="hlx-btn-gold" style="display:block; text-align:center; padding:8px; font-size:var(--font-size-sm); margin-bottom:20px;">
+            {{ __('Sign in with Steam') }}
+        </a>
+        <p class="hlx-muted" style="margin:0 0 12px; font-size:var(--font-size-sm); text-align:center;">{{ __('or with a password') }}</p>
+
         <form method="POST" action="{{ route('admin.login.submit') }}">
             @csrf
             <div style="margin-bottom:16px;">

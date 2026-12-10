@@ -173,6 +173,9 @@
         </div>
 
         <div style="padding:12px 16px;">
+            @if(empty(auth('admin')->user()?->steam_id))
+                <a href="{{ route('steam.login', ['admin' => 1]) }}" class="hlx-btn-green" style="display:block; width:100%; box-sizing:border-box; text-align:center; margin-bottom:8px;">{{ __('Link my Steam account') }}</a>
+            @endif
             <form method="POST" action="{{ route('admin.logout') }}">
                 @csrf
                 <button type="submit" class="hlx-btn-gold" style="width:100%; text-align:center;">{{ __('Logout') }}</button>

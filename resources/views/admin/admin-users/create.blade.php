@@ -13,8 +13,14 @@
                    style="width:100%; box-sizing:border-box; background-color:var(--bg-body); color:var(--text-primary); border:1px solid var(--border); border-radius:var(--border-radius-sm); padding:6px 10px; font-size:var(--font-size-sm);">
         </div>
         <div style="margin-bottom:14px;">
+            <label class="hlx-muted" style="display:block; margin-bottom:4px; font-size:var(--font-size-sm);">{{ __('SteamID64') }}</label>
+            <input type="text" name="steam_id" value="{{ old('steam_id') }}" pattern="7656119[0-9]{10}" placeholder="7656119XXXXXXXXXX"
+                   style="width:100%; box-sizing:border-box; background-color:var(--bg-body); color:var(--text-primary); border:1px solid var(--border); border-radius:var(--border-radius-sm); padding:6px 10px; font-size:var(--font-size-sm); font-family:var(--font-family-mono);">
+            <span style="font-size:11px; color:var(--text-secondary);">{{ __('Lets this admin sign in with Steam. Password becomes optional.') }}</span>
+        </div>
+        <div style="margin-bottom:14px;">
             <label class="hlx-muted" style="display:block; margin-bottom:4px; font-size:var(--font-size-sm);">Password</label>
-            <input type="password" name="password" required minlength="12"
+            <input type="password" name="password" minlength="12"
                    style="width:100%; box-sizing:border-box; background-color:var(--bg-body); color:var(--text-primary); border:1px solid var(--border); border-radius:var(--border-radius-sm); padding:6px 10px; font-size:var(--font-size-sm);">
             <span style="font-size:11px; color:var(--text-secondary);">{{ __('12 characters minimum. Stored with bcrypt.') }}</span>
         </div>

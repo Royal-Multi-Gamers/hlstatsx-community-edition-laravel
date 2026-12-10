@@ -18,8 +18,8 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -29,8 +29,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['name', 'email', 'password', 'steam_id', 'player_id'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
+    /** Placeholder domain given to Steam accounts until the player supplies a real address. */
+    public const PLACEHOLDER_EMAIL_DOMAIN = '@steam.local';
+
+    public function hasPlaceholderEmail(): bool
+    {
+        return str_ends_with((string) $this->email, self::PLACEHOLDER_EMAIL_DOMAIN);
+    }
+
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 

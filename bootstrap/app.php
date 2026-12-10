@@ -31,7 +31,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
         $middleware->web(append: [
             \App\Http\Middleware\SetLocale::class,
+            \App\Http\Middleware\SyncSteamAdmin::class,
         ]);
+        // auth:admin is sorted ahead of group middleware; the Steam admin sync must run first.
+        $middleware->prependToPriorityList(
+            before: \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,
+            prepend: \App\Http\Middleware\SyncSteamAdmin::class,
+        );
         $middleware->alias([
             'admin.superadmin' => \App\Http\Middleware\EnsureSuperAdmin::class,
         ]);

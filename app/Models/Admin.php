@@ -26,7 +26,7 @@ class Admin extends Authenticatable
     protected $primaryKey = 'adminId';
     public $timestamps = false;
 
-    protected $fillable = ['username', 'password', 'game', 'serverID', 'accessLevel'];
+    protected $fillable = ['username', 'steam_id', 'password', 'game', 'serverID', 'accessLevel'];
 
     protected $hidden = ['password', 'remember_token'];
 

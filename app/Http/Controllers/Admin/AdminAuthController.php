@@ -49,6 +49,7 @@ class AdminAuthController extends Controller
         // admin panel, MD5 only for rows inherited from the Perl daemon.
         $legacy = DB::table('hlstats_Users')
             ->where('username', $credentials['username'])
+            ->where('acclevel', '>', 0) // "No Access" accounts must not be migrated into admins
             ->first();
 
         if ($legacy && $this->legacyPasswordMatches($credentials['password'], (string) $legacy->password)) {

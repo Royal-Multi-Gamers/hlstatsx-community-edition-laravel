@@ -58,12 +58,30 @@ Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 Route::get('/auth/steam', [SteamAuthController::class, 'redirect'])->name('steam.login');
 Route::get('/auth/steam/callback', [SteamAuthController::class, 'callback'])->name('steam.callback');
 Route::get('/account', [AccountController::class, 'index'])->name('account.index');
-Route::post('/account', [AccountController::class, 'update'])
-    ->middleware(EnsureSteamUserAuthenticated::class)
-    ->name('account.update');
-Route::post('/account/logout', [AccountController::class, 'logout'])
-    ->middleware(EnsureSteamUserAuthenticated::class)
-    ->name('account.logout');
+Route::middleware(EnsureSteamUserAuthenticated::class)->group(function () {
+    Route::post('/account/logout', [AccountController::class, 'logout'])->name('account.logout');
+    Route::post('/account/email', [AccountController::class, 'updateEmail'])
+        ->middleware('throttle:6,1')
+        ->name('account.email');
+    // Named like Laravel's default so the built-in VerifyEmail notification links here.
+    Route::get('/account/email/verify/{id}/{hash}', [AccountController::class, 'verifyEmail'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify');
+
+    Route::middleware('verified:account.index')->group(function () {
+        Route::post('/account', [AccountController::class, 'update'])->name('account.update');
+        Route::post('/account/delete', [AccountController::class, 'requestDeletion'])
+            ->middleware('throttle:3,10')
+            ->name('account.delete.request');
+    });
+});
+// Reached from the e-mail link, possibly on another device: the signature is the proof.
+Route::get('/account/delete/{user}', [AccountController::class, 'confirmDeletion'])
+    ->middleware('signed')
+    ->name('account.delete.confirm');
+Route::post('/account/delete/{user}', [AccountController::class, 'destroy'])
+    ->middleware('signed')
+    ->name('account.delete.destroy');
 
 // Public frontend
 Route::get('/', [HomeController::class, 'index'])->name('home');

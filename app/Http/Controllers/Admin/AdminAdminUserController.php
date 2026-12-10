@@ -22,9 +22,13 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class AdminAdminUserController extends Controller
 {
+    private const STEAM_ID64_REGEX = '/^7656119\d{10}$/';
+
     public function index()
     {
         $users = DB::table('hlstats_Users')->orderBy('username')->get();
@@ -39,17 +43,23 @@ class AdminAdminUserController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'username' => ['required', 'string', 'max:16', 'unique:hlstats_Users,username'],
-            'password' => ['required', 'string', 'min:12'],
+            'username' => ['required', 'string', 'max:16', 'unique:hlstats_Users,username', 'unique:hlstats_Admins,username'],
+            'steam_id' => ['nullable', 'regex:' . self::STEAM_ID64_REGEX, 'unique:hlstats_Admins,steam_id'],
+            // A Steam-only admin never uses a password; one is still stored so the column is never empty.
+            'password' => ['nullable', 'required_without:steam_id', 'string', 'min:12'],
             'acclevel' => ['required', 'integer', 'in:0,80,100'],
         ]);
 
+        $hash = Hash::make($data['password'] ?? Str::password(32));
+
         DB::table('hlstats_Users')->insert([
             'username' => $data['username'],
-            'password' => Hash::make($data['password']),
+            'password' => $hash,
             'acclevel' => $data['acclevel'],
             'playerId' => 0,
         ]);
+
+        $this->syncAdmin($data['username'], (int) $data['acclevel'], $data['steam_id'] ?? null, $hash);
 
         return redirect()->route('admin.admin-users.index')->with('success', 'User created.');
     }
@@ -57,13 +67,18 @@ class AdminAdminUserController extends Controller
     public function edit(string $username)
     {
         $user = DB::table('hlstats_Users')->where('username', $username)->firstOrFail();
-        return view('admin.admin-users.edit', compact('user'));
+        $steamId = DB::table('hlstats_Admins')->where('username', $username)->value('steam_id');
+        return view('admin.admin-users.edit', compact('user', 'steamId'));
     }
 
     public function update(Request $request, string $username)
     {
+        $user = DB::table('hlstats_Users')->where('username', $username)->firstOrFail();
+
         $rules = [
             'acclevel' => ['required', 'integer', 'in:0,80,100'],
+            'steam_id' => ['nullable', 'regex:' . self::STEAM_ID64_REGEX,
+                Rule::unique('hlstats_Admins', 'steam_id')->ignore($username, 'username')],
         ];
         if ($request->filled('password')) {
             $rules['password'] = ['string', 'min:12'];
@@ -77,7 +92,32 @@ class AdminAdminUserController extends Controller
 
         DB::table('hlstats_Users')->where('username', $username)->update($update);
 
+        $this->syncAdmin($username, (int) $data['acclevel'], $data['steam_id'] ?? null, $update['password'] ?? $user->password);
+
         return redirect()->route('admin.admin-users.index')->with('success', 'User updated.');
+    }
+
+    /**
+     * hlstats_Admins is what the admin guard reads, so access level and Steam ID
+     * set here must land there too; "No Access" removes the admin entry.
+     */
+    private function syncAdmin(string $username, int $acclevel, ?string $steamId, string $passwordHash): void
+    {
+        if ($acclevel === 0) {
+            DB::table('hlstats_Admins')->where('username', $username)->delete();
+            return;
+        }
+
+        $values = [
+            'steam_id' => $steamId ?: null,
+            'accessLevel' => $acclevel >= 100 ? 'superadmin' : 'admin',
+        ];
+
+        if (DB::table('hlstats_Admins')->where('username', $username)->exists()) {
+            DB::table('hlstats_Admins')->where('username', $username)->update($values);
+        } else {
+            DB::table('hlstats_Admins')->insert($values + ['username' => $username, 'password' => $passwordHash]);
+        }
     }
 
     public function destroy(string $username)

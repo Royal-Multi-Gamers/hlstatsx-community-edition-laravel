@@ -66,7 +66,9 @@
         $allNavLinks->push(['label' => __('Steam Login'), 'url' => route('steam.login'), 'badge' => 'ST']);
     }
 
-    $allNavLinks->push(['label' => __('Admin'), 'url' => route('admin.dashboard'), 'badge' => 'AD']);
+    if (auth('admin')->check()) {
+        $allNavLinks->push(['label' => __('Admin'), 'url' => route('admin.dashboard'), 'badge' => 'AD']);
+    }
 @endphp
 
 @if($adminMode)

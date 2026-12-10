@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin;
 use App\Models\Player;
 use App\Models\PlayerUniqueId;
 use App\Models\User;
@@ -19,6 +20,9 @@ class SteamAuthController extends Controller
 
     public function redirect(Request $request): RedirectResponse
     {
+        // Remember that the Steam round-trip started from the admin login page.
+        $request->session()->put('steam_admin_login', $request->boolean('admin'));
+
         $params = [
             'openid.ns' => 'http://specs.openid.net/auth/2.0',
             'openid.mode' => 'checkid_setup',
@@ -52,7 +56,7 @@ class SteamAuthController extends Controller
             ['steam_id' => $steamId64],
             [
                 'name' => $player?->lastName ?: ('Steam ' . substr($steamId64, -6)),
-                'email' => $steamId64 . '@steam.local',
+                'email' => $steamId64 . User::PLACEHOLDER_EMAIL_DOMAIN,
                 'password' => Str::password(32),
                 'player_id' => $player?->playerId,
             ]
@@ -64,8 +68,20 @@ class SteamAuthController extends Controller
         }
         $user->save();
 
+        // An admin already signed in with a password links this Steam account to their admin entry.
+        $currentAdmin = Auth::guard('admin')->user();
+        if ($currentAdmin && empty($currentAdmin->steam_id) && !Admin::where('steam_id', $steamId64)->exists()) {
+            $currentAdmin->steam_id = $steamId64;
+            $currentAdmin->save();
+        }
+
         Auth::login($user, true);
         $request->session()->regenerate();
+
+        // The admin session itself is opened by SyncSteamAdmin on the next request.
+        if ($request->session()->pull('steam_admin_login') && Admin::where('steam_id', $steamId64)->exists()) {
+            return redirect()->route('admin.dashboard');
+        }
 
         return redirect()->route('account.index')->with('success', __('Successfully signed in with Steam.'));
     }

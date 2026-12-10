@@ -36,6 +36,27 @@
     <p>{{ __('The skill rating is a dynamic score that increases when you get kills and decreases when you die. Kills against stronger opponents give more points; kills against weaker opponents give fewer points.') }}</p>
 </div>
 
+<x-ui.section-title :title="__('Player Account')" />
+<div style="margin-bottom:24px;">
+    <p>{{ __('An account lets you edit your public profile and manage your data. It is linked to your Steam account: no password to create.') }}</p>
+
+    <h3 style="margin:16px 0 6px; color:var(--text-heading); font-size:14px;">{{ __('Create your account') }}</h3>
+    <ol style="margin:0 0 0 20px;">
+        <li>{!! __('Click :link and sign in on the Steam website.', ['link' => '<a href="' . e(route('steam.login')) . '" class="hlx-link">' . e(__('Steam Login')) . '</a>']) !!}</li>
+        <li>{{ __('On your first sign-in, enter an e-mail address in My Account.') }}</li>
+        <li>{{ __('Click the confirmation link you receive by e-mail. Your account is then unlocked.') }}</li>
+    </ol>
+    <p class="hlx-muted" style="font-size:12px; margin-top:6px;">{{ __('Your statistics are found automatically from your Steam ID, on every server. If no profile appears, play at least once on one of our servers.') }}</p>
+
+    <h3 style="margin:16px 0 6px; color:var(--text-heading); font-size:14px;">{{ __('Delete your account and data') }}</h3>
+    <ol style="margin:0 0 0 20px;">
+        <li>{!! __('Go to :link (signed in, with a confirmed e-mail).', ['link' => '<a href="' . e(route('account.index')) . '" class="hlx-link">' . e(__('My Account')) . '</a>']) !!}</li>
+        <li>{{ __('In "Delete my account", click "Send the confirmation e-mail".') }}</li>
+        <li>{{ __('Open the link received by e-mail (valid for 60 minutes) and confirm with "Delete permanently".') }}</li>
+    </ol>
+    <p class="hlx-muted" style="font-size:12px; margin-top:6px;">{{ __('This deletes your account and all your statistics on every server: profile, kills, chat, names, history and awards. It cannot be undone. Bans are kept. If you play again on our servers, a new statistics profile will be created.') }}</p>
+</div>
+
 <x-ui.section-title :title="__('In-game Commands')" />
 <div style="margin-bottom:24px;">
     <p>{{ __('You can type the following commands in the game chat (prefix with ! or say):') }}</p>
