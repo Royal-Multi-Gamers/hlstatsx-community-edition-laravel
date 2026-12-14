@@ -545,8 +545,8 @@
     "semantic_hash": ""
   },
   "app/Services/StatsService.php": {
-    "mtime": 1797194808.462134,
-    "ast_hash": "d6e60fa86739ad0abe18ce17b2e1b74a",
+    "mtime": 1797271987.6125903,
+    "ast_hash": "ede78f49bf5236efde969bdf49bbcb72",
     "semantic_hash": ""
   },
   "app/Services/SteamService.php": {
@@ -1450,8 +1450,8 @@
     "semantic_hash": ""
   },
   "resources/views/frontend/home.blade.php": {
-    "mtime": 1797269580.7194812,
-    "ast_hash": "e6490fbc8ff2dc72292d5ab7ee0ac15f",
+    "mtime": 1797271956.4579344,
+    "ast_hash": "104d51cf28795cb32da3d0fe55a86012",
     "semantic_hash": ""
   },
   "resources/views/frontend/ingame/clans.blade.php": {
@@ -1520,8 +1520,8 @@
     "semantic_hash": ""
   },
   "resources/views/frontend/players/index.blade.php": {
-    "mtime": 1797269515.671613,
-    "ast_hash": "1ed5b499abc5717d0f876c7237ccf0c4",
+    "mtime": 1797272038.4338021,
+    "ast_hash": "eeb2a0c8e068668f6a63d85116fbb984",
     "semantic_hash": ""
   },
   "resources/views/frontend/players/sessions.blade.php": {

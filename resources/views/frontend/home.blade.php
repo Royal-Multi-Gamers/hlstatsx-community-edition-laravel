@@ -216,7 +216,7 @@
     <section class="hlx-card" aria-labelledby="home-top">
         <div class="hlx-card__header">
             <h2 id="home-top" class="hlx-card__title"><x-ui.icon name="trophy" /> {{ __('Top players') }}</h2>
-            <a href="{{ route('players.index', array_filter(['game' => $games->first()['game']->code ?? null])) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">{{ __('Full ranking') }}</a>
+            <a href="{{ route('players.index') }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">{{ __('Full ranking') }}</a>
         </div>
         <table class="hlx-table hlx-table--stack">
             <thead>

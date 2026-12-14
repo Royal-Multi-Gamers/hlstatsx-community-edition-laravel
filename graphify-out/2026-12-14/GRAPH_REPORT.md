@@ -1,11 +1,11 @@
 # Graph Report - hlstatsx-community-edition-laravel  (2026-12-14)
 
 ## Corpus Check
-- 389 files · ~4,649,712 words
+- 390 files · ~4,649,984 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1427 nodes · 2267 edges · 287 communities (244 shown, 43 thin omitted)
+- 1428 nodes · 2267 edges · 288 communities (245 shown, 43 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 93 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
@@ -135,7 +135,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (287 total, 43 thin omitted)
+## Communities (288 total, 43 thin omitted)
 
 ### Community 1 - "install.sql"
 Cohesion: 0.04
@@ -342,11 +342,11 @@ Nodes (3): test, @php artisan config:clear --ansi @no_additional_args, @php arti
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Controller` connect `Controller` to `Game`, `Page`, `StatsService`, `PlayerSignatureService`, `LoginRequest`, `Illuminate\Http\RedirectResponse`, `Ban`, `User`, `SitemapController.php`, `InstallController`, `AdminHostGroupController`, `ThemeService`, `AdminUpdateController`, `Award`, `Clan`, `SteamAuthController.php`, `AdminPlayerController`, `AdminActionController`, `AdminRankController`, `VoiceCommController`, `GeoIPService`, `AdminClanTagController`, `AdminRibbonController`, `ServerConfig`, `admin.php`, `AdminVoiceCommController`, `AdminRoleController`, `AdminDashboardController`, `AdminTeamController`, `Illuminate\View\View`, `AdminAdminUserController`, `AdminAuthController`, `.redirect`, `Illuminate\Http\Request`, `ServerController`?**
-  _High betweenness centrality (0.105) - this node is a cross-community bridge._
+  _High betweenness centrality (0.104) - this node is a cross-community bridge._
 - **Why does `Player` connect `Player` to `cache.php`, `StatsService`, `Controller`, `Illuminate\Http\RedirectResponse`, `Illuminate\Database\Eloquent\Model`, `AdminDashboardController`, `User`, `SitemapController.php`, `Ban`, `Illuminate\Database\Eloquent\Relations\BelongsTo`, `ThemeService`, `SteamAuthController.php`, `Award`, `Clan`, `AdminPlayerController`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Why does `Game` connect `Game` to `Page`, `Server`, `Illuminate\Database\Eloquent\Model`, `Player`, `SitemapController.php`, `Illuminate\Database\Eloquent\Relations\BelongsTo`, `AdminUpdateController`, `ThemeService`, `Award`, `Clan`, `Illuminate\Database\Eloquent\Builder`, `AdminActionController`, `AdminRankController`, `GeoIPService`, `cache.php`, `AdminRibbonController`, `admin.php`, `AdminRoleController`, `AdminDashboardController`, `AdminTeamController`, `Illuminate\Http\Request`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **What connects `$schema`, `name`, `type` to the rest of the system?**
   _281 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `install.sql` be split into smaller, more focused modules?**

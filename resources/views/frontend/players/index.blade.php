@@ -5,7 +5,8 @@
     activeTab="players">
 
 @php
-    $gameName = $games->firstWhere('code', $game)?->name;
+    $gameName  = $games->firstWhere('code', $game)?->name;
+    $gameNames = $games->pluck('name', 'code'); // all-games ranking: one row per player per game
     // Sortable columns: key = StatsService::getTopPlayers() allowed sort.
     $sortable = fn (string $key, string $label) => [
         'url'   => request()->fullUrlWithQuery(['sort' => $key, 'page' => null]),
@@ -64,7 +65,7 @@
             <div class="hlx-toolbar__field">
                 <label class="hlx-label" for="players-game">{{ __('Game') }}</label>
                 <select id="players-game" name="game" class="hlx-select" x-on:change="$el.form.requestSubmit()">
-                    @unless($gameName)<option value="" selected>—</option>@endunless
+                    <option value="" @selected(!$gameName)>{{ __('All games') }}</option>
                     @foreach($games as $g)
                         <option value="{{ $g->code }}" @selected($g->code === $game)>{{ $g->name }}</option>
                     @endforeach
@@ -134,6 +135,7 @@
             <tr>
                 <th scope="col">{{ __('Rank') }}</th>
                 <th scope="col">{{ __('Player') }}</th>
+                @unless($gameName)<th scope="col">{{ __('Game') }}</th>@endunless
                 @foreach($columns as $key => $col)
                     @if($col === null)
                         <th scope="col">{{ __('Activity') }}</th>
@@ -158,6 +160,7 @@
                 <tr>
                     <td data-label="{{ __('Rank') }}"><span @class(['hlx-rank', 'hlx-rank--' . $rank => $rank <= 3])>{{ $rank }}</span></td>
                     <td data-primary><x-ui.player-link :player="$player" /></td>
+                    @unless($gameName)<td data-label="{{ __('Game') }}"><span class="hlx-badge">{{ $gameNames[$player->game] ?? $player->game }}</span></td>@endunless
                     <td data-label="{{ __('Points') }}" class="is-num"><strong class="hlx-num">{{ format_number($player->skill) }}</strong></td>
                     <td data-label="{{ __('Activity') }}" class="hlx-activity-cell" style="min-width:100px;">
                         <x-ui.activity-bar :score="$player->skill" :max="$maxSkill" />
@@ -167,15 +170,15 @@
                     </td>
                     <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($player->kills) }}</td>
                     <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($player->deaths) }}</td>
-                    <td data-label="{{ __('K:D') }}" class="is-num">{{ $player->kd_ratio }}</td>
+                    <td data-label="{{ __('K:D') }}" class="is-num">{{ format_number($player->kd_ratio, 2) }}</td>
                     <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($player->headshots) }}</td>
-                    <td data-label="{{ __('HS%') }}" class="is-num">{{ $player->hs_percent }}%</td>
-                    <td data-label="{{ __('Accuracy') }}" class="is-num">{{ $player->accuracy }}%</td>
+                    <td data-label="{{ __('HS%') }}" class="is-num">{{ format_number($player->hs_percent, 2) }}%</td>
+                    <td data-label="{{ __('Accuracy') }}" class="is-num">{{ format_number($player->accuracy, 1) }}%</td>
                 </tr>
                 @php $rank++; @endphp
             @empty
                 <tr>
-                    <td colspan="11" class="hlx-empty">{{ __('No players found.') }}</td>
+                    <td colspan="{{ $gameName ? 11 : 12 }}" class="hlx-empty">{{ __('No players found.') }}</td>
                 </tr>
             @endforelse
         </tbody>

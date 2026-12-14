@@ -820,13 +820,13 @@
     "semantic_hash": ""
   },
   "resources/views/admin/actions/create.blade.php": {
-    "mtime": 1797270567.7423887,
-    "ast_hash": "72a82468692f06c7ce4f71d6b29fe45a",
+    "mtime": 1797271674.4102907,
+    "ast_hash": "ea893572b5f23c9c45bd7e1e4ad0901d",
     "semantic_hash": ""
   },
   "resources/views/admin/actions/edit.blade.php": {
-    "mtime": 1797270567.7423887,
-    "ast_hash": "6f11f8889070cdd66f2dd95a3427387b",
+    "mtime": 1797271674.4142907,
+    "ast_hash": "39771c9088a2d079b9381b4fac4932c6",
     "semantic_hash": ""
   },
   "resources/views/admin/actions/index.blade.php": {
@@ -835,13 +835,13 @@
     "semantic_hash": ""
   },
   "resources/views/admin/admin-users/create.blade.php": {
-    "mtime": 1797270567.7443914,
-    "ast_hash": "68855f51fd926df380d47bc91bb2042d",
+    "mtime": 1797271674.4102907,
+    "ast_hash": "6a13dcb0163f3a4a8ae6a7338760c20d",
     "semantic_hash": ""
   },
   "resources/views/admin/admin-users/edit.blade.php": {
-    "mtime": 1797270567.7443914,
-    "ast_hash": "0db0ba5e52933089f9f804c8a78791dd",
+    "mtime": 1797271674.415292,
+    "ast_hash": "8be899b5652a6426ef40ea4248d0149a",
     "semantic_hash": ""
   },
   "resources/views/admin/admin-users/index.blade.php": {
@@ -855,13 +855,13 @@
     "semantic_hash": ""
   },
   "resources/views/admin/awards/create.blade.php": {
-    "mtime": 1797270567.745391,
-    "ast_hash": "a1d3685bf84396180a83d9d05686a336",
+    "mtime": 1797271674.4102907,
+    "ast_hash": "f3628b9959e69a0d268a529e786ed563",
     "semantic_hash": ""
   },
   "resources/views/admin/awards/edit.blade.php": {
-    "mtime": 1797270567.746391,
-    "ast_hash": "e4cdaa9b5f1d36761c11222c5b7213c7",
+    "mtime": 1797271674.415292,
+    "ast_hash": "e46bc62fddb0fb8297c236f679ee57e4",
     "semantic_hash": ""
   },
   "resources/views/admin/awards/index.blade.php": {
@@ -875,13 +875,13 @@
     "semantic_hash": ""
   },
   "resources/views/admin/clan-tags/create.blade.php": {
-    "mtime": 1797270567.748579,
-    "ast_hash": "262b89ea189d35b7cd58a45013f0e91e",
+    "mtime": 1797271674.411291,
+    "ast_hash": "1f0492e40bfb060c1fc8c5054042acd0",
     "semantic_hash": ""
   },
   "resources/views/admin/clan-tags/edit.blade.php": {
-    "mtime": 1797270567.748579,
-    "ast_hash": "8b1671791a8b4002ded82b2a094c5649",
+    "mtime": 1797271674.415292,
+    "ast_hash": "a460758f33e59eff8a846e1ce61d6150",
     "semantic_hash": ""
   },
   "resources/views/admin/clan-tags/index.blade.php": {
@@ -890,8 +890,8 @@
     "semantic_hash": ""
   },
   "resources/views/admin/clans/edit.blade.php": {
-    "mtime": 1797271069.4650793,
-    "ast_hash": "9d88e696192618a034a2d4e974f80e7e",
+    "mtime": 1797271674.4163952,
+    "ast_hash": "1f41cd1dcfed63b5722128326d3bb4ad",
     "semantic_hash": ""
   },
   "resources/views/admin/clans/index.blade.php": {
@@ -905,18 +905,18 @@
     "semantic_hash": ""
   },
   "resources/views/admin/games/create.blade.php": {
-    "mtime": 1797270567.75058,
-    "ast_hash": "a9171fb59fd647633e2195a0f87bfd71",
+    "mtime": 1797271674.411291,
+    "ast_hash": "6626249440355adc6a7be48e233d68d6",
     "semantic_hash": ""
   },
   "resources/views/admin/games/duplicate.blade.php": {
-    "mtime": 1797271069.4650793,
-    "ast_hash": "1267c7d959e913c37e08d0ef94e19251",
+    "mtime": 1797271674.4204,
+    "ast_hash": "bb53df1416901043aa7487c1f6ca15c1",
     "semantic_hash": ""
   },
   "resources/views/admin/games/edit.blade.php": {
-    "mtime": 1797270567.7515807,
-    "ast_hash": "9bfaeb57d2a7cf2ec59855dd8dc8be61",
+    "mtime": 1797271674.4163952,
+    "ast_hash": "ab90b4afeeaf03706c8d02599ef0f8ba",
     "semantic_hash": ""
   },
   "resources/views/admin/games/index.blade.php": {
@@ -925,13 +925,13 @@
     "semantic_hash": ""
   },
   "resources/views/admin/host-groups/create.blade.php": {
-    "mtime": 1797270567.7525797,
-    "ast_hash": "6aff6f010a50852cdcc8b74c7f1a8ea4",
+    "mtime": 1797271674.411291,
+    "ast_hash": "2c4b6c6f2ff8b53d2503cdece93cac37",
     "semantic_hash": ""
   },
   "resources/views/admin/host-groups/edit.blade.php": {
-    "mtime": 1797270567.7535791,
-    "ast_hash": "69a11098d5ff372414d9324d50b574dc",
+    "mtime": 1797271674.4173992,
+    "ast_hash": "f3371354f8c87f7720a402282dd1e709",
     "semantic_hash": ""
   },
   "resources/views/admin/host-groups/index.blade.php": {
@@ -960,13 +960,13 @@
     "semantic_hash": ""
   },
   "resources/views/admin/pages/create.blade.php": {
-    "mtime": 1797270567.7545812,
-    "ast_hash": "28572f24446728d53308f84e9d05ac38",
+    "mtime": 1797271709.238536,
+    "ast_hash": "9548d60c044f3485ae8cdb3925ad3bc9",
     "semantic_hash": ""
   },
   "resources/views/admin/pages/edit.blade.php": {
-    "mtime": 1797270567.7545812,
-    "ast_hash": "699a4ae644785d157704d7eeb7692e32",
+    "mtime": 1797271674.4173992,
+    "ast_hash": "db000b309b5266ae42e48fd5286c02cf",
     "semantic_hash": ""
   },
   "resources/views/admin/pages/index.blade.php": {
@@ -975,8 +975,8 @@
     "semantic_hash": ""
   },
   "resources/views/admin/players/edit.blade.php": {
-    "mtime": 1797270567.7560844,
-    "ast_hash": "4c87d0e6f423e749870c6b18ca34cf87",
+    "mtime": 1797271674.4173992,
+    "ast_hash": "8bb6fb4e0ee892597a616c624d25ecf5",
     "semantic_hash": ""
   },
   "resources/views/admin/players/index.blade.php": {
@@ -990,13 +990,13 @@
     "semantic_hash": ""
   },
   "resources/views/admin/ranks/create.blade.php": {
-    "mtime": 1797270567.7570877,
-    "ast_hash": "18231156e7b320082c67ba3a18858410",
+    "mtime": 1797271674.412291,
+    "ast_hash": "d5579ecc8b920cd81fd00cf56e6b285f",
     "semantic_hash": ""
   },
   "resources/views/admin/ranks/edit.blade.php": {
-    "mtime": 1797270567.7570877,
-    "ast_hash": "d562ca7c5e392b9678f3863d5c161e40",
+    "mtime": 1797271674.4183996,
+    "ast_hash": "9f2b96aa0347510114ad5a4349ca8e2b",
     "semantic_hash": ""
   },
   "resources/views/admin/ranks/index.blade.php": {
@@ -1010,13 +1010,13 @@
     "semantic_hash": ""
   },
   "resources/views/admin/ribbons/create.blade.php": {
-    "mtime": 1797270567.7580893,
-    "ast_hash": "ce18ec035f3a90f38704e2c58c5471d8",
+    "mtime": 1797271674.413291,
+    "ast_hash": "6b4cd283cc8fcc46567ddfaf555006de",
     "semantic_hash": ""
   },
   "resources/views/admin/ribbons/edit.blade.php": {
-    "mtime": 1797270567.759089,
-    "ast_hash": "09da8a921854a90cc3d2d5596d6eb376",
+    "mtime": 1797271674.4183996,
+    "ast_hash": "d11a4c399b57a706c7b12726bc472d80",
     "semantic_hash": ""
   },
   "resources/views/admin/ribbons/index.blade.php": {
@@ -1030,13 +1030,13 @@
     "semantic_hash": ""
   },
   "resources/views/admin/roles/create.blade.php": {
-    "mtime": 1797270567.7600882,
-    "ast_hash": "ff6a22391245529a85d7a74a826265cb",
+    "mtime": 1797271674.413291,
+    "ast_hash": "c2faa2bd6cdfbe8f3f39283f41774262",
     "semantic_hash": ""
   },
   "resources/views/admin/roles/edit.blade.php": {
-    "mtime": 1797270567.7600882,
-    "ast_hash": "8c3a565d2190fd6dbfeae8d943b1f647",
+    "mtime": 1797271674.4193995,
+    "ast_hash": "27b1d6e8d096a9374dca37fe0480e114",
     "semantic_hash": ""
   },
   "resources/views/admin/roles/index.blade.php": {
@@ -1050,13 +1050,13 @@
     "semantic_hash": ""
   },
   "resources/views/admin/servers/create.blade.php": {
-    "mtime": 1797271624.5271697,
-    "ast_hash": "8d4e90c88d5615d32ff296f5e898ec3a",
+    "mtime": 1797271674.413291,
+    "ast_hash": "6eb0201836ccac6e27c2199424065a49",
     "semantic_hash": ""
   },
   "resources/views/admin/servers/edit.blade.php": {
-    "mtime": 1797271624.52617,
-    "ast_hash": "b4fb24dbbbce0b30d238b812907f0304",
+    "mtime": 1797271674.4193995,
+    "ast_hash": "eeb78071325c428b991c444f9474ff2f",
     "semantic_hash": ""
   },
   "resources/views/admin/servers/index.blade.php": {
@@ -1070,13 +1070,13 @@
     "semantic_hash": ""
   },
   "resources/views/admin/teams/create.blade.php": {
-    "mtime": 1797270567.7640884,
-    "ast_hash": "6000a1b5e6054cc4c03e994c9ef63f96",
+    "mtime": 1797271674.4142907,
+    "ast_hash": "8a8ea8225ca8088020332fc09773f1c9",
     "semantic_hash": ""
   },
   "resources/views/admin/teams/edit.blade.php": {
-    "mtime": 1797270567.7640884,
-    "ast_hash": "493f1eaaa0383fc205498fed935e0968",
+    "mtime": 1797271674.4193995,
+    "ast_hash": "813288208f116fd3f0fb025c1e0b027b",
     "semantic_hash": ""
   },
   "resources/views/admin/teams/index.blade.php": {
@@ -1105,13 +1105,13 @@
     "semantic_hash": ""
   },
   "resources/views/admin/voicecomm/create.blade.php": {
-    "mtime": 1797270567.7692528,
-    "ast_hash": "58df8863ed5550c73fec2cfc92cdf412",
+    "mtime": 1797271674.4142907,
+    "ast_hash": "326d399132fe8e42d6a043c017ea0104",
     "semantic_hash": ""
   },
   "resources/views/admin/voicecomm/edit.blade.php": {
-    "mtime": 1797270567.7692528,
-    "ast_hash": "f77cc4555fa31c322b1fa60723f9fc6d",
+    "mtime": 1797271674.4204,
+    "ast_hash": "44c9084118c3a0bc22954e01dfdfda03",
     "semantic_hash": ""
   },
   "resources/views/admin/voicecomm/index.blade.php": {
@@ -1120,8 +1120,8 @@
     "semantic_hash": ""
   },
   "resources/views/admin/weapons/edit.blade.php": {
-    "mtime": 1797270567.7702522,
-    "ast_hash": "57bd7c4b3a633a4f9803f447bc7c3b87",
+    "mtime": 1797271674.4204,
+    "ast_hash": "174c493a2329eb944cb90a97444625a1",
     "semantic_hash": ""
   },
   "resources/views/admin/weapons/index.blade.php": {
@@ -81797,6 +81797,11 @@
   "resources/views/components/layouts/admin-auth.blade.php": {
     "mtime": 1797270108.4914763,
     "ast_hash": "762323d29d9941eb9051b17792ad875a",
+    "semantic_hash": ""
+  },
+  "tests/Feature/AdminServerRconTest.php": {
+    "mtime": 1797271650.8662672,
+    "ast_hash": "d5f3268a8c4a6b51449be7b360a1524f",
     "semantic_hash": ""
   }
 }

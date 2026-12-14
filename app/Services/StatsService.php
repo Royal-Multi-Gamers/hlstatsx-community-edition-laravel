@@ -191,7 +191,7 @@ class StatsService
         }
 
         $query = Player::with(['clanRelation', 'uniqueIds'])
-            ->forGame($game)
+            ->when($game !== '', fn ($q) => $q->forGame($game)) // '' = all games
             ->ranked();
 
         // kd_ratio, hs_percent, accuracy are not real columns — compute them
@@ -242,20 +242,21 @@ class StatsService
             default     => $sort,
         };
 
-        $gameParam  = $game;
         $searchParam = $filters['search'] ?? null;
         $countryParam = $filters['country'] ?? null;
 
         $searchWhere  = $searchParam  ? "AND p.lastName LIKE ?" : '';
         $countryWhere = $countryParam ? "AND p.country = ?"     : '';
 
-        $bindings = [$game];
+        $gameWhere = $game !== '' ? 'AND a.game = ?' : ''; // '' = all games
+        $bindings  = $game !== '' ? [$game] : [];
         if ($searchParam)  $bindings[] = '%' . $searchParam . '%';
         if ($countryParam) $bindings[] = $countryParam;
 
         $innerSql = "
             SELECT
                 a.playerId,
+                p.game,
                 p.lastName,
                 p.flag,
                 p.country,
@@ -273,16 +274,16 @@ class StatsService
             FROM hlstats_Players_History a
             JOIN hlstats_Players p ON p.playerId = a.playerId
             WHERE {$dateFilter}
-            AND a.game = ?
+            {$gameWhere}
             AND p.hideranking = 0
             AND p.lastAddress <> ''
             {$searchWhere}
             {$countryWhere}
-            GROUP BY a.playerId, p.lastName, p.flag, p.country, p.activity
+            GROUP BY a.playerId, p.game, p.lastName, p.flag, p.country, p.activity
         ";
 
-        // Bindings: date-filter params first (none needed), then game, optional search/country
-        $innerBindings = array_merge([$gameParam], array_slice($bindings, 1));
+        // Bindings: optional game, search, country (the date filter has none)
+        $innerBindings = $bindings;
 
         $countResult = DB::select(
             "SELECT COUNT(*) AS total FROM ({$innerSql}) AS sub",

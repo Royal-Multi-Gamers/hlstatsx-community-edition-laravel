@@ -285,5 +285,6 @@
   "283": "test",
   "284": "helpers.php",
   "285": "FormatNumberTest.php",
-  "286": "admin-auth.blade.php"
+  "286": "admin-auth.blade.php",
+  "287": "AdminServerRconTest.php"
 }

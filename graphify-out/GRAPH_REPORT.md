@@ -1,7 +1,7 @@
 # Graph Report - hlstatsx-community-edition-laravel  (2026-12-14)
 
 ## Corpus Check
-- 390 files · ~4,649,984 words
+- 390 files · ~4,650,049 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8e9a4d2d`
+- Built from commit: `13fdada1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
