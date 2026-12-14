@@ -34,7 +34,7 @@
                         <td data-primary class="is-wrap">
                             <a href="{{ route('actions.show', [$row->id, 'game' => $game]) }}" class="hlx-link">{{ $row->description }}</a>
                         </td>
-                        <td data-label="{{ __('Earned') }}" class="is-num"><strong>{{ format_number($row->count) }}</strong> {{ __('times') }}</td>
+                        <td data-label="{{ __('Earned') }}" class="is-num"><span><strong>{{ format_number($row->count) }}</strong> {{ __('times') }}</span></td>
                         <td data-label="{{ __('Reward') }}" class="is-num">{{ $row->reward_player }}</td>
                     </tr>
                 @empty

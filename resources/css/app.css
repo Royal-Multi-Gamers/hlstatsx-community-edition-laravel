@@ -1402,6 +1402,8 @@
   }
   .hlx-table--stack td[data-primary]::before,
   .hlx-table--stack td:not([data-label])::before { content: none; }
+  /* long text (descriptions, notes) reads better under its label than right-aligned beside it */
+  .hlx-table--stack td.is-wrap[data-label] { flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
 
   .hlx-cookie-banner {
     bottom: 0;
