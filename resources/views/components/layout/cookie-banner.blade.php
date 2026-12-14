@@ -11,12 +11,14 @@
      class="hlx-cookie-banner">
 
     <div class="hlx-cookie-banner__text">
-        <strong>{{ __('Cookies') }}</strong>
+        <strong class="hlx-cookie-banner__long">{{ __('Cookies') }}</strong>
         <p>
-            {{ __('This site only uses cookies that are strictly necessary for it to work: session, sign-in and form protection. No advertising, no tracking, no third-party analytics.') }}
+            {{-- phones get a one-line version so the notice does not cover a third of the screen --}}
+            <span class="hlx-cookie-banner__long">{{ __('This site only uses cookies that are strictly necessary for it to work: session, sign-in and form protection. No advertising, no tracking, no third-party analytics.') }}</span>
+            <span class="hlx-cookie-banner__short">{{ __('Only necessary cookies, no tracking.') }}</span>
             <a href="{{ route('cookies') }}" class="hlx-link">{{ __('Cookie policy') }}</a>
-            &middot;
-            <a href="{{ route('privacy') }}" class="hlx-link">{{ __('Privacy Policy') }}</a>
+            <span class="hlx-cookie-banner__long">&middot;
+            <a href="{{ route('privacy') }}" class="hlx-link">{{ __('Privacy Policy') }}</a></span>
         </p>
     </div>
 

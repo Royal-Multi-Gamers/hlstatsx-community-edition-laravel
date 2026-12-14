@@ -66,7 +66,7 @@
             $online = $server->last_event >= now()->subMinutes(5)->timestamp;
             $connectAddr = !empty($server->publicaddress) ? $server->publicaddress : $server->address . ':' . $server->port;
             $stamp = $server->map_started == 0 ? 0 : max(0, time() - $server->map_started);
-            $played = sprintf('%02d:%02d:%02d', floor($stamp / 3600), floor(($stamp % 3600) / 60), $stamp % 60);
+            $played = format_duration($stamp);
             $max = (int) $server->max_players;
         @endphp
         <section class="hlx-card" style="margin-bottom:var(--card-gap);" aria-labelledby="game-server-{{ $server->serverId }}">
@@ -91,7 +91,7 @@
                         __('Players')   => $server->act_players . '/' . $max,
                         __('Kills')     => format_number($server->kills),
                         __('Headshots') => format_number($server->headshots),
-                        __('HS:K')      => $server->kills > 0 ? sprintf('%.4f', $server->headshots / $server->kills) : '0.0000',
+                        __('HS:K')      => $server->kills > 0 ? format_number($server->headshots / $server->kills, 2) : format_number(0, 2),
                     ] as $label => $value)
                         <div class="hlx-surface-alt" style="padding:8px 12px; border-radius:var(--border-radius-md); min-width:0;">
                             <dt class="hlx-stat__label">{{ $label }}</dt>

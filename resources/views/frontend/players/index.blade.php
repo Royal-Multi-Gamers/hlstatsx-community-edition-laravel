@@ -150,13 +150,6 @@
         <tbody>
             @php $rank = $players->firstItem(); @endphp
             @forelse($players as $player)
-                @php
-                    $secs = (int) $player->connection_time;
-                    $days = floor($secs / 86400);
-                    $h    = floor(($secs % 86400) / 3600);
-                    $m    = floor(($secs % 3600) / 60);
-                    $s    = $secs % 60;
-                @endphp
                 <tr>
                     <td data-label="{{ __('Rank') }}"><span @class(['hlx-rank', 'hlx-rank--' . $rank => $rank <= 3])>{{ $rank }}</span></td>
                     <td data-primary><x-ui.player-link :player="$player" /></td>
@@ -165,9 +158,7 @@
                     <td data-label="{{ __('Activity') }}" class="hlx-activity-cell" style="min-width:100px;">
                         <x-ui.activity-bar :score="$player->skill" :max="$maxSkill" />
                     </td>
-                    <td data-label="{{ __('Conn. Time') }}" class="is-num hlx-mono">
-                        {{ $days }}d {{ str_pad($h, 2, '0', STR_PAD_LEFT) }}:{{ str_pad($m, 2, '0', STR_PAD_LEFT) }}:{{ str_pad($s, 2, '0', STR_PAD_LEFT) }}h
-                    </td>
+                    <td data-label="{{ __('Conn. Time') }}" class="is-num">{{ format_duration($player->connection_time) }}</td>
                     <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($player->kills) }}</td>
                     <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($player->deaths) }}</td>
                     <td data-label="{{ __('K:D') }}" class="is-num">{{ format_number($player->kd_ratio, 2) }}</td>

@@ -1181,6 +1181,7 @@
 .hlx-cookie-banner__text strong { display: block; margin-bottom: 2px; color: var(--text-primary); }
 .hlx-cookie-banner__text p { margin: 0; }
 .hlx-cookie-banner__actions { flex: 0 0 auto; }
+.hlx-cookie-banner__short { display: none; }
 
 /* Static pages (privacy, cookies, legal, custom) */
 .hlx-static-page h2 { margin: 20px 0 8px; color: var(--accent-secondary); font-size: var(--font-size-lg); font-weight: 600; }
@@ -1405,17 +1406,19 @@
   /* long text (descriptions, notes) reads better under its label than right-aligned beside it */
   .hlx-table--stack td.is-wrap[data-label] { flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
 
+  /* one compact row: short sentence + policy link, button on the right */
   .hlx-cookie-banner {
     bottom: 0;
-    flex-direction: column;
-    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 12px;
     width: 100%;
+    padding: 10px 14px max(10px, env(safe-area-inset-bottom));
     border-width: 1px 0 0;
     border-radius: 0;
   }
-  /* column direction: a 320px flex-basis would become a 320px height */
-  .hlx-cookie-banner__text { flex-basis: auto; }
-  .hlx-cookie-banner__actions .hlx-btn-gold { width: 100%; justify-content: center; }
+  .hlx-cookie-banner__text { flex: 1 1 auto; min-width: 0; line-height: 1.45; }
+  .hlx-cookie-banner__text .hlx-cookie-banner__long { display: none; }
+  .hlx-cookie-banner__short { display: inline; }
 
   .hlx-admin-toggle { display: flex !important; }
 
