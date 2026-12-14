@@ -147,8 +147,9 @@ class StatsService
         return Cache::remember('live_servers', 15, function () {
             $live = DB::table('hlstats_Livestats')
                 ->orderByDesc('kills')
-                ->get(['player_id', 'server_id', 'name', 'kills', 'deaths', 'cli_flag'])
+                ->get(['player_id', 'server_id', 'name', 'team', 'kills', 'deaths', 'cli_flag'])
                 ->groupBy('server_id');
+            $teamInfo = DB::table('hlstats_Teams')->get()->groupBy('game');
 
             return Server::visible()->with('game')->orderBy('sortorder')->orderBy('name')->get()
                 ->map(fn(Server $s) => [
@@ -164,8 +165,16 @@ class StatsService
                     'maxPlayers' => (int) $s->max_players,
                     'live'       => ($live[$s->serverId] ?? collect())->map(fn($p) => [
                         'id' => $p->player_id, 'name' => $p->name, 'flag' => $p->cli_flag,
+                        'team' => (string) ($p->team ?? ''),
                         'kills' => (int) $p->kills, 'deaths' => (int) $p->deaths,
                     ])->values()->all(),
+                    // teams present on the server, in display order
+                    'teams'      => ($live[$s->serverId] ?? collect())
+                        ->pluck('team')->map(fn ($c) => (string) ($c ?? ''))->unique()
+                        ->map(fn (string $code) => $this->teamMeta(($teamInfo[$s->getAttribute('game')] ?? collect())->firstWhere('code', $code), $code))
+                        ->sortBy('order')
+                        ->map(fn (array $t) => ['code' => $t['code'], 'name' => $t['name'], 'color' => $t['color']])
+                        ->values()->all(),
                 ])
                 ->all();
         });
@@ -621,15 +630,7 @@ class StatsService
 
         return $players->groupBy(fn ($p) => (string) ($p->team ?? ''))
             ->map(function (Collection $members, string $code) use ($info, $server) {
-                $team  = $info->get($code);
-                $color = (string) ($team->playerlist_color ?? '');
-
-                return (object) [
-                    'code'    => $code,
-                    'name'    => $team->name ?? ($code !== '' ? $code : __('Unassigned')),
-                    // admin-editable value printed into a style attribute: hex colours only
-                    'color'   => preg_match('/^#[0-9a-f]{3,8}$/i', $color) ? $color : null,
-                    'order'   => $code === '' ? PHP_INT_MAX : (int) ($team->playerlist_index ?? 99),
+                return (object) ($this->teamMeta($info->get($code), $code) + [
                     'wins'    => match ($code) {
                         'CT'        => $server->map_ct_wins ?? null,
                         'TERRORIST' => $server->map_ts_wins ?? null,
@@ -637,10 +638,24 @@ class StatsService
                     },
                     'kills'   => (int) $members->sum('live_kills'),
                     'players' => $members->values(),
-                ];
+                ]);
             })
             ->sortBy('order')
             ->values();
+    }
+
+    /** Display name, colour and order of a team code (row from hlstats_Teams, or null). */
+    private function teamMeta(?object $team, string $code): array
+    {
+        $color = (string) ($team->playerlist_color ?? '');
+
+        return [
+            'code'  => $code,
+            'name'  => $team->name ?? ($code !== '' ? $code : __('Unassigned')),
+            // admin-editable value printed into a style attribute: hex colours only
+            'color' => preg_match('/^#[0-9a-f]{3,8}$/i', $color) ? $color : null,
+            'order' => $code === '' ? PHP_INT_MAX : (int) ($team->playerlist_index ?? 99),
+        ];
     }
 
     /**

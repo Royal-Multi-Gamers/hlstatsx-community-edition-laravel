@@ -306,6 +306,28 @@ Alpine.data('hlxPoll', (url, interval = 30, initial = {}) => ({
     server(id) {
         return (this.data.servers || []).find((s) => s.id === id) || {};
     },
+
+    /* Live players of a server grouped by team, `limit` rows in total (split evenly between teams). */
+    teams(id, limit = 8) {
+        const s = this.server(id);
+        const live = s.live || [];
+        const meta = s.teams || [];
+        if (meta.length < 2) return [{ code: '', name: '', color: null, players: live.slice(0, limit) }];
+        const groups = meta.map((t) => ({ ...t, members: live.filter((p) => p.team === t.code) }));
+        // even share first, then rows a small team does not use go to the others in order
+        const per = Math.max(1, Math.floor(limit / groups.length));
+        let spare = limit - groups.reduce((n, g) => n + Math.min(g.members.length, per), 0);
+        return groups.map(({ members, ...t }) => {
+            const extra = Math.min(spare, Math.max(0, members.length - per));
+            spare -= extra;
+            return { ...t, count: members.length, players: members.slice(0, per + extra) };
+        });
+    },
+
+    hiddenPlayers(id, limit = 8) {
+        const shown = this.teams(id, limit).reduce((n, t) => n + t.players.length, 0);
+        return (this.server(id).live || []).length - shown;
+    },
 }));
 
 /* ------------------------------------------------------------------

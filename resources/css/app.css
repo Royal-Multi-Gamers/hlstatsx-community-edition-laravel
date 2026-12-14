@@ -1073,6 +1073,9 @@
   .hlx-server__meta > span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
   .hlx-live-players__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
   .hlx-live-players__head { display: flex; justify-content: space-between; padding: 0 8px 2px; color: var(--text-muted); font-size: var(--font-size-xs); }
+  .hlx-live-players__team { display: grid; gap: 2px; }
+  .hlx-live-players__teamhead { display: flex; align-items: center; gap: 8px; padding: 6px 8px 2px; font-size: var(--font-size-sm); }
+  .hlx-live-players__teamname { flex: 1; min-width: 0; overflow: hidden; color: var(--text-heading); font-weight: var(--font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
   .hlx-live-players__more { display: inline-block; padding: 4px 8px 0; font-size: var(--font-size-sm); }
   .hlx-live-players__item { display: flex; align-items: center; gap: 8px; min-height: 26px; padding: 2px 8px; border-radius: var(--border-radius-sm); background: color-mix(in srgb, var(--text-muted) 10%, transparent); font-size: var(--font-size-sm); }
   .hlx-live-players__item img { flex-shrink: 0; }
