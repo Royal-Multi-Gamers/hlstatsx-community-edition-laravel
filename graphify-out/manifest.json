@@ -260,9 +260,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Frontend/IngameController.php": {
-    "mtime": 1785663581.7660406,
-    "ast_hash": "47f993886b164f1c6531322ac51589cc",
-    "semantic_hash": "47f993886b164f1c6531322ac51589cc"
+    "mtime": 1797283089.2113085,
+    "ast_hash": "ae58386d6e64d7d23523c3abc3c007c2",
+    "semantic_hash": ""
   },
   "app/Http/Controllers/Frontend/LegacyRedirectController.php": {
     "mtime": 1786982739.721958,
@@ -575,8 +575,8 @@
     "semantic_hash": "e66bb13691f6184c762c196427d8e685"
   },
   "bootstrap/app.php": {
-    "mtime": 1797268878.9544456,
-    "ast_hash": "b559303bec04dc0cd29fdfd9c86ca11e",
+    "mtime": 1797283311.9195285,
+    "ast_hash": "438e80bca74de1f04efb55ab6ca6735f",
     "semantic_hash": ""
   },
   "bootstrap/providers.php": {
@@ -81807,6 +81807,16 @@
   "resources/views/components/servers/team-players.blade.php": {
     "mtime": 1797279686.768656,
     "ast_hash": "be463ee5489bf3db4cbb21c370982386",
+    "semantic_hash": ""
+  },
+  "RELEASE_NOTES.md": {
+    "mtime": 1797282623.8959932,
+    "ast_hash": "7a74e1fc06d9b8b1d0540c9d9f8e338b",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_14_211215_set_app_version_1_0_0-beta5.php": {
+    "mtime": 1797282844.362585,
+    "ast_hash": "faad6d6324beb8e00a08dbad1bf5c0d7",
     "semantic_hash": ""
   }
 }

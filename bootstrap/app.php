@@ -4,6 +4,9 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 
+// The in-app updater can skip `composer install`, leaving a stale autoloader without the "files" entry.
+require_once __DIR__ . '/../app/helpers.php';
+
 $runtimeDirs = [
     __DIR__ . '/../storage/framework',
     __DIR__ . '/../storage/framework/sessions',

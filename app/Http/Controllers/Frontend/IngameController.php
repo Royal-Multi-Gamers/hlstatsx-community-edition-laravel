@@ -79,7 +79,6 @@ class IngameController extends Controller
         $game = $this->resolveGame($request);
         $servers = DB::table('hlstats_Servers')
             ->when($game, fn($q) => $q->where('game', $game))
-            ->where('isPublic', 1)
             ->get(['serverId', 'name', 'address', 'port', 'game', 'act_map', 'act_players', 'max_players']);
         return view('frontend.ingame.servers', compact('servers', 'game'));
     }

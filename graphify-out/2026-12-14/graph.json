@@ -238,8 +238,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_console_commands_steamsynccommand",
-      "community": 22,
-      "community_name": "AdminUpdateController",
+      "community": 23,
+      "community_name": "ThemeService",
       "norm_label": "steamsynccommand.php"
     },
     {
@@ -251,8 +251,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_console_commands_steamsynccommand_steamsynccommand",
-      "community": 22,
-      "community_name": "AdminUpdateController",
+      "community": 23,
+      "community_name": "ThemeService",
       "norm_label": "steamsynccommand"
     },
     {
@@ -263,8 +263,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_console_commands_steamsynccommand_steamsynccommand_construct",
-      "community": 22,
-      "community_name": "AdminUpdateController",
+      "community": 23,
+      "community_name": "ThemeService",
       "norm_label": ".__construct()"
     },
     {
@@ -275,8 +275,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_console_commands_steamsynccommand_steamsynccommand_handle",
-      "community": 22,
-      "community_name": "AdminUpdateController",
+      "community": 23,
+      "community_name": "ThemeService",
       "norm_label": ".handle()"
     },
     {
@@ -731,7 +731,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminbancontroller",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": "adminbancontroller.php"
     },
     {
@@ -744,7 +744,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminbancontroller_adminbancontroller",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": "adminbancontroller"
     },
     {
@@ -756,7 +756,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminbancontroller_adminbancontroller_construct",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": ".__construct()"
     },
     {
@@ -768,7 +768,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminbancontroller_adminbancontroller_index",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": ".index()"
     },
     {
@@ -780,7 +780,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminbancontroller_adminbancontroller_store",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": ".store()"
     },
     {
@@ -792,7 +792,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminbancontroller_adminbancontroller_destroy",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": ".destroy()"
     },
     {
@@ -970,8 +970,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_admin_admindashboardcontroller",
-      "community": 15,
-      "community_name": "Clan",
+      "community": 61,
+      "community_name": "Player",
       "norm_label": "admindashboardcontroller.php"
     },
     {
@@ -1462,8 +1462,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminplayercontroller",
-      "community": 16,
-      "community_name": "admin.php",
+      "community": 61,
+      "community_name": "Player",
       "norm_label": "adminplayercontroller.php"
     },
     {
@@ -1488,7 +1488,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminplayercontroller_adminplayercontroller_construct",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": ".__construct()"
     },
     {
@@ -2650,8 +2650,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminweaponcontroller",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": "adminweaponcontroller.php"
     },
     {
@@ -2663,8 +2663,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminweaponcontroller_adminweaponcontroller",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": "adminweaponcontroller"
     },
     {
@@ -2675,8 +2675,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminweaponcontroller_adminweaponcontroller_index",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": ".index()"
     },
     {
@@ -2687,8 +2687,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminweaponcontroller_adminweaponcontroller_edit",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": ".edit()"
     },
     {
@@ -2699,8 +2699,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminweaponcontroller_adminweaponcontroller_update",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": ".update()"
     },
     {
@@ -2711,8 +2711,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_admin_adminweaponcontroller_adminweaponcontroller_destroy",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": ".destroy()"
     },
     {
@@ -2747,8 +2747,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_auth_authenticatedsessioncontroller_authenticatedsessioncontroller_create",
-      "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": ".create()"
     },
     {
@@ -2830,8 +2830,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_auth_emailverificationnotificationcontroller",
-      "community": 7,
-      "community_name": "Controller",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": "emailverificationnotificationcontroller.php"
     },
     {
@@ -2843,8 +2843,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_auth_emailverificationnotificationcontroller_emailverificationnotificationcontroller",
-      "community": 7,
-      "community_name": "Controller",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": "emailverificationnotificationcontroller"
     },
     {
@@ -2855,8 +2855,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_auth_emailverificationnotificationcontroller_emailverificationnotificationcontroller_store",
-      "community": 7,
-      "community_name": "Controller",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": ".store()"
     },
     {
@@ -2866,8 +2866,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_auth_emailverificationpromptcontroller",
-      "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community": 7,
+      "community_name": "Controller",
       "norm_label": "emailverificationpromptcontroller.php"
     },
     {
@@ -2879,8 +2879,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_auth_emailverificationpromptcontroller_emailverificationpromptcontroller",
-      "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community": 7,
+      "community_name": "Controller",
       "norm_label": "emailverificationpromptcontroller"
     },
     {
@@ -2891,8 +2891,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_auth_emailverificationpromptcontroller_emailverificationpromptcontroller_invoke",
-      "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": ".__invoke()"
     },
     {
@@ -2902,8 +2902,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_auth_newpasswordcontroller",
-      "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": "newpasswordcontroller.php"
     },
     {
@@ -2915,8 +2915,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_auth_newpasswordcontroller_newpasswordcontroller",
-      "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": "newpasswordcontroller"
     },
     {
@@ -2927,8 +2927,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_auth_newpasswordcontroller_newpasswordcontroller_create",
-      "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": ".create()"
     },
     {
@@ -2939,8 +2939,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_auth_newpasswordcontroller_newpasswordcontroller_store",
-      "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": ".store()"
     },
     {
@@ -3082,8 +3082,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_auth_verifyemailcontroller",
-      "community": 52,
-      "community_name": "Illuminate\\Http\\RedirectResponse",
+      "community": 13,
+      "community_name": "AccountController",
       "norm_label": "verifyemailcontroller.php"
     },
     {
@@ -3095,8 +3095,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_auth_verifyemailcontroller_verifyemailcontroller",
-      "community": 52,
-      "community_name": "Illuminate\\Http\\RedirectResponse",
+      "community": 13,
+      "community_name": "AccountController",
       "norm_label": "verifyemailcontroller"
     },
     {
@@ -3107,8 +3107,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_auth_verifyemailcontroller_verifyemailcontroller_invoke",
-      "community": 52,
-      "community_name": "Illuminate\\Http\\RedirectResponse",
+      "community": 13,
+      "community_name": "AccountController",
       "norm_label": ".__invoke()"
     },
     {
@@ -3142,8 +3142,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_frontend_accountcontroller",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 13,
+      "community_name": "AccountController",
       "norm_label": "accountcontroller.php"
     },
     {
@@ -3203,8 +3203,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_accountcontroller_accountcontroller_verifyemail",
-      "community": 52,
-      "community_name": "Illuminate\\Http\\RedirectResponse",
+      "community": 13,
+      "community_name": "AccountController",
       "norm_label": ".verifyemail()"
     },
     {
@@ -3454,8 +3454,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_frontend_chartcontroller",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "chartcontroller.php"
     },
     {
@@ -3467,8 +3467,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_chartcontroller_chartcontroller",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "chartcontroller"
     },
     {
@@ -3479,8 +3479,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_chartcontroller_chartcontroller_construct",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".__construct()"
     },
     {
@@ -3491,8 +3491,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_chartcontroller_chartcontroller_activity",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".activity()"
     },
     {
@@ -3502,7 +3502,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_frontend_chatcontroller",
-      "community": 47,
+      "community": 9,
       "community_name": "ChatController.php",
       "norm_label": "chatcontroller.php"
     },
@@ -3515,7 +3515,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_chatcontroller_chatcontroller",
-      "community": 47,
+      "community": 9,
       "community_name": "ChatController.php",
       "norm_label": "chatcontroller"
     },
@@ -3527,7 +3527,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_chatcontroller_chatcontroller_index",
-      "community": 47,
+      "community": 9,
       "community_name": "ChatController.php",
       "norm_label": ".index()"
     },
@@ -3646,8 +3646,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_frontend_gamecontroller",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "gamecontroller.php"
     },
     {
@@ -3659,8 +3659,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_gamecontroller_gamecontroller",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "gamecontroller"
     },
     {
@@ -3671,8 +3671,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_gamecontroller_gamecontroller_construct",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".__construct()"
     },
     {
@@ -3886,8 +3886,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_frontend_legacyredirectcontroller",
-      "community": 26,
-      "community_name": "LegacyRedirectController.php",
+      "community": 7,
+      "community_name": "Controller",
       "norm_label": "legacyredirectcontroller.php"
     },
     {
@@ -3899,8 +3899,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_legacyredirectcontroller_legacyredirectcontroller",
-      "community": 26,
-      "community_name": "LegacyRedirectController.php",
+      "community": 35,
+      "community_name": ".redirect",
       "norm_label": "legacyredirectcontroller"
     },
     {
@@ -3911,8 +3911,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_legacyredirectcontroller_legacyredirectcontroller_redirect",
-      "community": 26,
-      "community_name": "LegacyRedirectController.php",
+      "community": 35,
+      "community_name": ".redirect",
       "norm_label": ".redirect()"
     },
     {
@@ -3923,8 +3923,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_legacyredirectcontroller_legacyredirectcontroller_detailredirect",
-      "community": 26,
-      "community_name": "LegacyRedirectController.php",
+      "community": 35,
+      "community_name": ".redirect",
       "norm_label": ".detailredirect()"
     },
     {
@@ -3935,8 +3935,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_legacyredirectcontroller_legacyredirectcontroller_listingredirect",
-      "community": 26,
-      "community_name": "LegacyRedirectController.php",
+      "community": 35,
+      "community_name": ".redirect",
       "norm_label": ".listingredirect()"
     },
     {
@@ -3946,8 +3946,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_frontend_livecontroller",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "livecontroller.php"
     },
     {
@@ -3959,8 +3959,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_livecontroller_livecontroller",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "livecontroller"
     },
     {
@@ -3971,8 +3971,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_livecontroller_livecontroller_construct",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".__construct()"
     },
     {
@@ -3983,8 +3983,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_livecontroller_livecontroller_servers",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".servers()"
     },
     {
@@ -3995,8 +3995,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_livecontroller_livecontroller_search",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".search()"
     },
     {
@@ -4006,8 +4006,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_frontend_livefeedcontroller",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "livefeedcontroller.php"
     },
     {
@@ -4019,8 +4019,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_livefeedcontroller_livefeedcontroller",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "livefeedcontroller"
     },
     {
@@ -4031,8 +4031,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_livefeedcontroller_livefeedcontroller_construct",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".__construct()"
     },
     {
@@ -4043,8 +4043,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_livefeedcontroller_livefeedcontroller_index",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".index()"
     },
     {
@@ -4270,8 +4270,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_frontend_playersignaturecontroller",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 6,
+      "community_name": "PlayerSignatureService",
       "norm_label": "playersignaturecontroller.php"
     },
     {
@@ -4283,8 +4283,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_playersignaturecontroller_playersignaturecontroller",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 6,
+      "community_name": "PlayerSignatureService",
       "norm_label": "playersignaturecontroller"
     },
     {
@@ -4295,8 +4295,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_playersignaturecontroller_playersignaturecontroller_construct",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 6,
+      "community_name": "PlayerSignatureService",
       "norm_label": ".__construct()"
     },
     {
@@ -4307,8 +4307,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_playersignaturecontroller_playersignaturecontroller_show",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 6,
+      "community_name": "PlayerSignatureService",
       "norm_label": ".show()"
     },
     {
@@ -4486,8 +4486,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_frontend_sitemapcontroller",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": "sitemapcontroller.php"
     },
     {
@@ -4499,8 +4499,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_sitemapcontroller_sitemapcontroller",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": "sitemapcontroller"
     },
     {
@@ -4511,8 +4511,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_sitemapcontroller_sitemapcontroller_robots",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 6,
+      "community_name": "PlayerSignatureService",
       "norm_label": ".robots()"
     },
     {
@@ -4523,8 +4523,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_sitemapcontroller_sitemapcontroller_index",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": ".index()"
     },
     {
@@ -4535,8 +4535,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_sitemapcontroller_sitemapcontroller_safedate",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": ".safedate()"
     },
     {
@@ -4547,8 +4547,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_sitemapcontroller_sitemapcontroller_safetimestamp",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": ".safetimestamp()"
     },
     {
@@ -4558,8 +4558,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_frontend_steamauthcontroller",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 33,
+      "community_name": "SteamAuthController.php",
       "norm_label": "steamauthcontroller.php"
     },
     {
@@ -4571,8 +4571,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_steamauthcontroller_steamauthcontroller",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": "steamauthcontroller"
     },
     {
@@ -4583,8 +4583,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_steamauthcontroller_steamauthcontroller_redirect",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".redirect()"
     },
     {
@@ -4595,8 +4595,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_steamauthcontroller_steamauthcontroller_callback",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".callback()"
     },
     {
@@ -4607,8 +4607,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_steamauthcontroller_steamauthcontroller_isvalidopenidresponse",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".isvalidopenidresponse()"
     },
     {
@@ -4619,8 +4619,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_steamauthcontroller_steamauthcontroller_resolveplayerfromsteamid",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".resolveplayerfromsteamid()"
     },
     {
@@ -4631,8 +4631,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_steamauthcontroller_steamauthcontroller_steam64tosteam2",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".steam64tosteam2()"
     },
     {
@@ -4643,8 +4643,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_steamauthcontroller_steamauthcontroller_steam64tosteam3",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".steam64tosteam3()"
     },
     {
@@ -4655,8 +4655,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_steamauthcontroller_steamauthcontroller_steam64tosteam2short",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".steam64tosteam2short()"
     },
     {
@@ -4667,8 +4667,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_frontend_steamauthcontroller_steamauthcontroller_steam64toaccountid",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".steam64toaccountid()"
     },
     {
@@ -4678,8 +4678,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_frontend_voicecommcontroller",
-      "community": 35,
-      "community_name": "cache.php",
+      "community": 7,
+      "community_name": "Controller",
       "norm_label": "voicecommcontroller.php"
     },
     {
@@ -5086,8 +5086,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_profilecontroller",
-      "community": 9,
-      "community_name": "LoginRequest",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": "profilecontroller.php"
     },
     {
@@ -5099,8 +5099,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_controllers_profilecontroller_profilecontroller",
-      "community": 9,
-      "community_name": "LoginRequest",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": "profilecontroller"
     },
     {
@@ -5111,8 +5111,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_profilecontroller_profilecontroller_edit",
-      "community": 9,
-      "community_name": "LoginRequest",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": ".edit()"
     },
     {
@@ -5123,8 +5123,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_profilecontroller_profilecontroller_update",
-      "community": 9,
-      "community_name": "LoginRequest",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": ".update()"
     },
     {
@@ -5135,8 +5135,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_controllers_profilecontroller_profilecontroller_destroy",
-      "community": 9,
-      "community_name": "LoginRequest",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": ".destroy()"
     },
     {
@@ -5338,7 +5338,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_requests_auth_loginrequest",
-      "community": 9,
+      "community": 26,
       "community_name": "LoginRequest",
       "norm_label": "loginrequest.php"
     },
@@ -5351,7 +5351,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_requests_auth_loginrequest_loginrequest",
-      "community": 9,
+      "community": 26,
       "community_name": "LoginRequest",
       "norm_label": "loginrequest"
     },
@@ -5363,7 +5363,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_requests_auth_loginrequest_loginrequest_authorize",
-      "community": 9,
+      "community": 26,
       "community_name": "LoginRequest",
       "norm_label": ".authorize()"
     },
@@ -5375,7 +5375,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_requests_auth_loginrequest_loginrequest_rules",
-      "community": 9,
+      "community": 26,
       "community_name": "LoginRequest",
       "norm_label": ".rules()"
     },
@@ -5387,7 +5387,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_requests_auth_loginrequest_loginrequest_authenticate",
-      "community": 9,
+      "community": 26,
       "community_name": "LoginRequest",
       "norm_label": ".authenticate()"
     },
@@ -5399,7 +5399,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_requests_auth_loginrequest_loginrequest_ensureisnotratelimited",
-      "community": 9,
+      "community": 26,
       "community_name": "LoginRequest",
       "norm_label": ".ensureisnotratelimited()"
     },
@@ -5411,7 +5411,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_requests_auth_loginrequest_loginrequest_throttlekey",
-      "community": 9,
+      "community": 26,
       "community_name": "LoginRequest",
       "norm_label": ".throttlekey()"
     },
@@ -5422,7 +5422,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_requests_profileupdaterequest",
-      "community": 9,
+      "community": 26,
       "community_name": "LoginRequest",
       "norm_label": "profileupdaterequest.php"
     },
@@ -5435,7 +5435,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_http_requests_profileupdaterequest_profileupdaterequest",
-      "community": 9,
+      "community": 26,
       "community_name": "LoginRequest",
       "norm_label": "profileupdaterequest"
     },
@@ -5447,7 +5447,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_http_requests_profileupdaterequest_profileupdaterequest_rules",
-      "community": 9,
+      "community": 26,
       "community_name": "LoginRequest",
       "norm_label": ".rules()"
     },
@@ -5554,8 +5554,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_admin",
-      "community": 289,
-      "community_name": "Admin",
+      "community": 17,
+      "community_name": "User",
       "norm_label": "admin.php"
     },
     {
@@ -5567,8 +5567,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_models_admin_admin",
-      "community": 289,
-      "community_name": "Admin",
+      "community": 17,
+      "community_name": "User",
       "norm_label": "admin"
     },
     {
@@ -5579,8 +5579,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_models_admin_admin_issuperadmin",
-      "community": 289,
-      "community_name": "Admin",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".issuperadmin()"
     },
     {
@@ -5591,8 +5591,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_models_admin_admin_canmanagegame",
-      "community": 289,
-      "community_name": "Admin",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".canmanagegame()"
     },
     {
@@ -5675,7 +5675,7 @@
       "_origin": "ast",
       "id": "app_models_ban",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": "ban.php"
     },
     {
@@ -5688,7 +5688,7 @@
       "_origin": "ast",
       "id": "app_models_ban_ban",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": "ban"
     },
     {
@@ -5700,7 +5700,7 @@
       "_origin": "ast",
       "id": "app_models_ban_ban_player",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": ".player()"
     },
     {
@@ -5712,7 +5712,7 @@
       "_origin": "ast",
       "id": "app_models_ban_ban_admin",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": ".admin()"
     },
     {
@@ -5724,7 +5724,7 @@
       "_origin": "ast",
       "id": "app_models_ban_ban_isactive",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": ".isactive()"
     },
     {
@@ -5736,7 +5736,7 @@
       "_origin": "ast",
       "id": "app_models_ban_ban_ispermanent",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": ".ispermanent()"
     },
     {
@@ -5771,8 +5771,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_models_clan_clan_players",
-      "community": 273,
-      "community_name": "Illuminate\\Database\\Eloquent\\Relations\\HasMany",
+      "community": 15,
+      "community_name": "Clan",
       "norm_label": ".players()"
     },
     {
@@ -5962,7 +5962,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_eventchat",
-      "community": 47,
+      "community": 9,
       "community_name": "ChatController.php",
       "norm_label": "eventchat.php"
     },
@@ -5975,7 +5975,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_models_eventchat_eventchat",
-      "community": 47,
+      "community": 9,
       "community_name": "ChatController.php",
       "norm_label": "eventchat"
     },
@@ -5987,7 +5987,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_models_eventchat_eventchat_player",
-      "community": 47,
+      "community": 9,
       "community_name": "ChatController.php",
       "norm_label": ".player()"
     },
@@ -5999,7 +5999,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_models_eventchat_eventchat_server",
-      "community": 47,
+      "community": 9,
       "community_name": "ChatController.php",
       "norm_label": ".server()"
     },
@@ -6118,8 +6118,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_game",
-      "community": 35,
-      "community_name": "cache.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "game.php"
     },
     {
@@ -6297,8 +6297,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_option",
-      "community": 4,
-      "community_name": "Page",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "option.php"
     },
     {
@@ -6369,8 +6369,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_page",
-      "community": 35,
-      "community_name": "cache.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "page.php"
     },
     {
@@ -6441,8 +6441,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_models_page_page_footerlinks",
-      "community": 35,
-      "community_name": "cache.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".footerlinks()"
     },
     {
@@ -6573,8 +6573,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_models_player_player_clanrelation",
-      "community": 20,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 61,
+      "community_name": "Player",
       "norm_label": ".clanrelation()"
     },
     {
@@ -6728,8 +6728,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_playeruniqueid",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 33,
+      "community_name": "SteamAuthController.php",
       "norm_label": "playeruniqueid.php"
     },
     {
@@ -6741,8 +6741,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_models_playeruniqueid_playeruniqueid",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 33,
+      "community_name": "SteamAuthController.php",
       "norm_label": "playeruniqueid"
     },
     {
@@ -6753,8 +6753,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_models_playeruniqueid_playeruniqueid_player",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 33,
+      "community_name": "SteamAuthController.php",
       "norm_label": ".player()"
     },
     {
@@ -6969,8 +6969,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_models_server_server_eventkills",
-      "community": 8,
-      "community_name": "Server",
+      "community": 273,
+      "community_name": "Illuminate\\Database\\Eloquent\\Relations\\HasMany",
       "norm_label": ".eventkills()"
     },
     {
@@ -7184,8 +7184,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_weapon",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": "weapon.php"
     },
     {
@@ -7197,8 +7197,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_models_weapon_weapon",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": "weapon"
     },
     {
@@ -7209,8 +7209,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_models_weapon_weapon_game",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 4,
+      "community_name": "Page",
       "norm_label": ".game()"
     },
     {
@@ -7220,8 +7220,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_notifications_confirmaccountdeletion",
-      "community": 288,
-      "community_name": "ConfirmAccountDeletion.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": "confirmaccountdeletion.php"
     },
     {
@@ -7233,8 +7233,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_notifications_confirmaccountdeletion_confirmaccountdeletion",
-      "community": 288,
-      "community_name": "ConfirmAccountDeletion.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": "confirmaccountdeletion"
     },
     {
@@ -7245,8 +7245,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_notifications_confirmaccountdeletion_confirmaccountdeletion_construct",
-      "community": 288,
-      "community_name": "ConfirmAccountDeletion.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".__construct()"
     },
     {
@@ -7257,8 +7257,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_notifications_confirmaccountdeletion_confirmaccountdeletion_via",
-      "community": 288,
-      "community_name": "ConfirmAccountDeletion.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".via()"
     },
     {
@@ -7269,8 +7269,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_notifications_confirmaccountdeletion_confirmaccountdeletion_tomail",
-      "community": 288,
-      "community_name": "ConfirmAccountDeletion.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".tomail()"
     },
     {
@@ -7328,8 +7328,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_services_adminservice",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 33,
+      "community_name": "SteamAuthController.php",
       "norm_label": "adminservice.php"
     },
     {
@@ -7342,7 +7342,7 @@
       "_origin": "ast",
       "id": "app_services_adminservice_adminservice",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": "adminservice"
     },
     {
@@ -7354,7 +7354,7 @@
       "_origin": "ast",
       "id": "app_services_adminservice_adminservice_banplayer",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": ".banplayer()"
     },
     {
@@ -7366,7 +7366,7 @@
       "_origin": "ast",
       "id": "app_services_adminservice_adminservice_unbanplayer",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": ".unbanplayer()"
     },
     {
@@ -7377,8 +7377,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_services_adminservice_adminservice_mergeprofiles",
-      "community": 65,
-      "community_name": "AccountController.php",
+      "community": 33,
+      "community_name": "SteamAuthController.php",
       "norm_label": ".mergeprofiles()"
     },
     {
@@ -7390,7 +7390,7 @@
       "_origin": "ast",
       "id": "app_services_adminservice_adminservice_resetskill",
       "community": 16,
-      "community_name": "admin.php",
+      "community_name": "Ban",
       "norm_label": ".resetskill()"
     },
     {
@@ -7400,8 +7400,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_services_geoipservice",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "geoipservice.php"
     },
     {
@@ -7413,8 +7413,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "app_services_geoipservice_geoipservice",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "geoipservice"
     },
     {
@@ -7425,8 +7425,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_services_geoipservice_geoipservice_resolve",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".resolve()"
     },
     {
@@ -7436,8 +7436,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "position",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "position"
     },
     {
@@ -7448,8 +7448,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_services_geoipservice_geoipservice_getcountrycode",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".getcountrycode()"
     },
     {
@@ -7460,8 +7460,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_services_geoipservice_geoipservice_getcountryname",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".getcountryname()"
     },
     {
@@ -7472,8 +7472,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_services_geoipservice_geoipservice_getcoordinates",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".getcoordinates()"
     },
     {
@@ -7484,8 +7484,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_services_geoipservice_geoipservice_getflagimagepath",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".getflagimagepath()"
     },
     {
@@ -7866,8 +7866,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_services_statsservice",
-      "community": 35,
-      "community_name": "cache.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "statsservice.php"
     },
     {
@@ -7987,8 +7987,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_services_statsservice_statsservice_gettopweapons",
-      "community": 35,
-      "community_name": "cache.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".gettopweapons()"
     },
     {
@@ -8047,8 +8047,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "app_services_statsservice_statsservice_getdailyawards",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": ".getdailyawards()"
     },
     {
@@ -8213,8 +8213,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_services_themeservice",
-      "community": 35,
-      "community_name": "cache.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "themeservice.php"
     },
     {
@@ -8394,7 +8394,7 @@
       "_origin": "ast",
       "id": "app_view_components_applayout",
       "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community_name": "Illuminate\\View\\Component",
       "norm_label": "applayout.php"
     },
     {
@@ -8407,7 +8407,7 @@
       "_origin": "ast",
       "id": "app_view_components_applayout_applayout",
       "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community_name": "Illuminate\\View\\Component",
       "norm_label": "applayout"
     },
     {
@@ -8419,7 +8419,7 @@
       "_origin": "ast",
       "id": "app_view_components_applayout_applayout_render",
       "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community_name": "Illuminate\\View\\Component",
       "norm_label": ".render()"
     },
     {
@@ -8430,7 +8430,7 @@
       "_origin": "ast",
       "id": "app_view_components_guestlayout",
       "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community_name": "Illuminate\\View\\Component",
       "norm_label": "guestlayout.php"
     },
     {
@@ -8443,7 +8443,7 @@
       "_origin": "ast",
       "id": "app_view_components_guestlayout_guestlayout",
       "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community_name": "Illuminate\\View\\Component",
       "norm_label": "guestlayout"
     },
     {
@@ -8455,7 +8455,7 @@
       "_origin": "ast",
       "id": "app_view_components_guestlayout_guestlayout_render",
       "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community_name": "Illuminate\\View\\Component",
       "norm_label": ".render()"
     },
     {
@@ -9402,8 +9402,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "config_cache",
-      "community": 35,
-      "community_name": "cache.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "cache.php"
     },
     {
@@ -9435,8 +9435,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "config_location",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "location.php"
     },
     {
@@ -9512,8 +9512,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "database_factories_userfactory",
-      "community": 4,
-      "community_name": "Page",
+      "community": 17,
+      "community_name": "User",
       "norm_label": "userfactory.php"
     },
     {
@@ -9525,8 +9525,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "database_factories_userfactory_userfactory",
-      "community": 4,
-      "community_name": "Page",
+      "community": 17,
+      "community_name": "User",
       "norm_label": "userfactory"
     },
     {
@@ -9537,8 +9537,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "database_factories_userfactory_userfactory_definition",
-      "community": 4,
-      "community_name": "Page",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".definition()"
     },
     {
@@ -9549,8 +9549,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "database_factories_userfactory_userfactory_unverified",
-      "community": 4,
-      "community_name": "Page",
+      "community": 17,
+      "community_name": "User",
       "norm_label": ".unverified()"
     },
     {
@@ -10822,6 +10822,41 @@
       "norm_label": "down()"
     },
     {
+      "label": "2026_12_14_211215_set_app_version_1_0_0-beta5.php",
+      "file_type": "code",
+      "source_file": "database/migrations/2026_12_14_211215_set_app_version_1_0_0-beta5.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "database_migrations_2026_12_14_211215_set_app_version_1_0_0_beta5",
+      "community": 40,
+      "community_name": "2026_12_14_211215_set_app_version_1_0_0-beta5.php",
+      "norm_label": "2026_12_14_211215_set_app_version_1_0_0-beta5.php"
+    },
+    {
+      "label": "up()",
+      "file_type": "code",
+      "source_file": "database/migrations/2026_12_14_211215_set_app_version_1_0_0-beta5.php",
+      "source_location": "L13",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "database_migrations_2026_12_14_211215_set_app_version_1_0_0_beta5_up",
+      "community": 40,
+      "community_name": "2026_12_14_211215_set_app_version_1_0_0-beta5.php",
+      "norm_label": "up()"
+    },
+    {
+      "label": "down()",
+      "file_type": "code",
+      "source_file": "database/migrations/2026_12_14_211215_set_app_version_1_0_0-beta5.php",
+      "source_location": "L22",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "database_migrations_2026_12_14_211215_set_app_version_1_0_0_beta5_down",
+      "community": 40,
+      "community_name": "2026_12_14_211215_set_app_version_1_0_0-beta5.php",
+      "norm_label": "down()"
+    },
+    {
       "label": "DatabaseSeeder.php",
       "file_type": "code",
       "source_file": "database/seeders/DatabaseSeeder.php",
@@ -11414,7 +11449,7 @@
       "label": "hiddenPlayers()",
       "file_type": "code",
       "source_file": "resources/js/app.js",
-      "source_location": "L323",
+      "source_location": "L327",
       "_callable": true,
       "_origin": "ast",
       "id": "resources_js_app_hiddenplayers",
@@ -11426,7 +11461,7 @@
       "label": "items()",
       "file_type": "code",
       "source_file": "resources/js/app.js",
-      "source_location": "L342",
+      "source_location": "L346",
       "_callable": true,
       "_origin": "ast",
       "id": "resources_js_app_items",
@@ -11438,7 +11473,7 @@
       "label": "input()",
       "file_type": "code",
       "source_file": "resources/js/app.js",
-      "source_location": "L346",
+      "source_location": "L350",
       "_callable": true,
       "_origin": "ast",
       "id": "resources_js_app_input",
@@ -11450,7 +11485,7 @@
       "label": "fetch()",
       "file_type": "code",
       "source_file": "resources/js/app.js",
-      "source_location": "L361",
+      "source_location": "L365",
       "_callable": true,
       "_origin": "ast",
       "id": "resources_js_app_fetch",
@@ -11462,7 +11497,7 @@
       "label": "move()",
       "file_type": "code",
       "source_file": "resources/js/app.js",
-      "source_location": "L379",
+      "source_location": "L383",
       "_callable": true,
       "_origin": "ast",
       "id": "resources_js_app_move",
@@ -11474,7 +11509,7 @@
       "label": "go()",
       "file_type": "code",
       "source_file": "resources/js/app.js",
-      "source_location": "L385",
+      "source_location": "L389",
       "_callable": true,
       "_origin": "ast",
       "id": "resources_js_app_go",
@@ -11486,7 +11521,7 @@
       "label": "submit()",
       "file_type": "code",
       "source_file": "resources/js/app.js",
-      "source_location": "L392",
+      "source_location": "L396",
       "_callable": true,
       "_origin": "ast",
       "id": "resources_js_app_submit",
@@ -11498,7 +11533,7 @@
       "label": "index()",
       "file_type": "code",
       "source_file": "resources/js/app.js",
-      "source_location": "L398",
+      "source_location": "L402",
       "_callable": true,
       "_origin": "ast",
       "id": "resources_js_app_index",
@@ -11510,7 +11545,7 @@
       "label": "initCookieBanner()",
       "file_type": "code",
       "source_file": "resources/js/app.js",
-      "source_location": "L408",
+      "source_location": "L412",
       "_callable": true,
       "_origin": "ast",
       "id": "resources_js_app_initcookiebanner",
@@ -13866,8 +13901,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "routes_admin",
-      "community": 16,
-      "community_name": "admin.php",
+      "community": 61,
+      "community_name": "Player",
       "norm_label": "admin.php"
     },
     {
@@ -14064,8 +14099,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_feature_hometest",
-      "community": 35,
-      "community_name": "cache.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "hometest.php"
     },
     {
@@ -14154,8 +14189,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_feature_themetest",
-      "community": 35,
-      "community_name": "cache.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "themetest.php"
     },
     {
@@ -14246,8 +14281,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_unit_statsservicetest",
-      "community": 35,
-      "community_name": "cache.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "statsservicetest.php"
     },
     {
@@ -14469,6 +14504,138 @@
       "community": 18,
       "community_name": "README & Project Docs",
       "norm_label": "license"
+    },
+    {
+      "label": "RELEASE_NOTES.md",
+      "file_type": "document",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "release_notes",
+      "community": 47,
+      "community_name": "1.0.0-beta5",
+      "norm_label": "release_notes.md"
+    },
+    {
+      "label": "1.0.0-beta5",
+      "file_type": "document",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "release_notes_1_0_0_beta5",
+      "community": 47,
+      "community_name": "1.0.0-beta5",
+      "norm_label": "1.0.0-beta5"
+    },
+    {
+      "label": "Highlights",
+      "file_type": "document",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L5",
+      "_origin": "ast",
+      "id": "release_notes_highlights",
+      "community": 47,
+      "community_name": "1.0.0-beta5",
+      "norm_label": "highlights"
+    },
+    {
+      "label": "Public site",
+      "file_type": "document",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "release_notes_public_site",
+      "community": 47,
+      "community_name": "1.0.0-beta5",
+      "norm_label": "public site"
+    },
+    {
+      "label": "Player pages",
+      "file_type": "document",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L22",
+      "_origin": "ast",
+      "id": "release_notes_player_pages",
+      "community": 47,
+      "community_name": "1.0.0-beta5",
+      "norm_label": "player pages"
+    },
+    {
+      "label": "Clans / Servers / other pages",
+      "file_type": "document",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L31",
+      "_origin": "ast",
+      "id": "release_notes_clans_servers_other_pages",
+      "community": 47,
+      "community_name": "1.0.0-beta5",
+      "norm_label": "clans / servers / other pages"
+    },
+    {
+      "label": "Admin panel",
+      "file_type": "document",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L45",
+      "_origin": "ast",
+      "id": "release_notes_admin_panel",
+      "community": 47,
+      "community_name": "1.0.0-beta5",
+      "norm_label": "admin panel"
+    },
+    {
+      "label": "Mobile",
+      "file_type": "document",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L54",
+      "_origin": "ast",
+      "id": "release_notes_mobile",
+      "community": 47,
+      "community_name": "1.0.0-beta5",
+      "norm_label": "mobile"
+    },
+    {
+      "label": "Breaking changes",
+      "file_type": "document",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L61",
+      "_origin": "ast",
+      "id": "release_notes_breaking_changes",
+      "community": 47,
+      "community_name": "1.0.0-beta5",
+      "norm_label": "breaking changes"
+    },
+    {
+      "label": "Upgrade notes",
+      "file_type": "document",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L67",
+      "_origin": "ast",
+      "id": "release_notes_upgrade_notes",
+      "community": 47,
+      "community_name": "1.0.0-beta5",
+      "norm_label": "upgrade notes"
+    },
+    {
+      "label": "Dependencies",
+      "file_type": "document",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L77",
+      "_origin": "ast",
+      "id": "release_notes_dependencies",
+      "community": 47,
+      "community_name": "1.0.0-beta5",
+      "norm_label": "dependencies"
+    },
+    {
+      "label": "Tests",
+      "file_type": "document",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L88",
+      "_origin": "ast",
+      "id": "release_notes_tests",
+      "community": 47,
+      "community_name": "1.0.0-beta5",
+      "norm_label": "tests"
     },
     {
       "label": "THEMES.md",
@@ -16182,8 +16349,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_view_view",
-      "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community": 52,
+      "community_name": "Illuminate\\Http\\RedirectResponse",
       "norm_label": "illuminate\\view\\view"
     },
     {
@@ -16193,8 +16360,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_foundation_auth_emailverificationrequest",
-      "community": 52,
-      "community_name": "Illuminate\\Http\\RedirectResponse",
+      "community": 13,
+      "community_name": "AccountController",
       "norm_label": "illuminate\\foundation\\auth\\emailverificationrequest"
     },
     {
@@ -16204,8 +16371,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_http_jsonresponse",
-      "community": 40,
-      "community_name": "LiveController.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "illuminate\\http\\jsonresponse"
     },
     {
@@ -16215,8 +16382,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "carbon_carbon",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "carbon\\carbon"
     },
     {
@@ -16237,8 +16404,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_http_response",
-      "community": 51,
-      "community_name": "SitemapController.php",
+      "community": 6,
+      "community_name": "PlayerSignatureService",
       "norm_label": "illuminate\\http\\response"
     },
     {
@@ -16259,7 +16426,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_foundation_http_formrequest",
-      "community": 9,
+      "community": 26,
       "community_name": "LoginRequest",
       "norm_label": "illuminate\\foundation\\http\\formrequest"
     },
@@ -16314,8 +16481,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_foundation_auth_user",
-      "community": 289,
-      "community_name": "Admin",
+      "community": 17,
+      "community_name": "User",
       "norm_label": "illuminate\\foundation\\auth\\user"
     },
     {
@@ -16347,8 +16514,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_support_collection",
-      "community": 35,
-      "community_name": "cache.php",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "illuminate\\support\\collection"
     },
     {
@@ -16391,8 +16558,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_notifications_messages_mailmessage",
-      "community": 288,
-      "community_name": "ConfirmAccountDeletion.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": "illuminate\\notifications\\messages\\mailmessage"
     },
     {
@@ -16402,8 +16569,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_notifications_notification",
-      "community": 288,
-      "community_name": "ConfirmAccountDeletion.php",
+      "community": 17,
+      "community_name": "User",
       "norm_label": "illuminate\\notifications\\notification"
     },
     {
@@ -16458,7 +16625,7 @@
       "_origin": "ast",
       "id": "illuminate_view_component",
       "community": 280,
-      "community_name": "Illuminate\\View\\View",
+      "community_name": "Illuminate\\View\\Component",
       "norm_label": "illuminate\\view\\component"
     },
     {
@@ -16468,8 +16635,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "stevebauman_location_position",
-      "community": 33,
-      "community_name": "GeoIPService",
+      "community": 5,
+      "community_name": "StatsService",
       "norm_label": "stevebauman\\location\\position"
     },
     {
@@ -16479,8 +16646,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_eloquent_factories_factory",
-      "community": 4,
-      "community_name": "Page",
+      "community": 17,
+      "community_name": "User",
       "norm_label": "illuminate\\database\\eloquent\\factories\\factory"
     },
     {
@@ -39383,6 +39550,28 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "database/migrations/2026_12_14_211215_set_app_version_1_0_0-beta5.php",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "database_migrations_2026_12_14_211215_set_app_version_1_0_0_beta5",
+      "target": "database_migrations_2026_12_14_211215_set_app_version_1_0_0_beta5_down",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "database/migrations/2026_12_14_211215_set_app_version_1_0_0-beta5.php",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "database_migrations_2026_12_14_211215_set_app_version_1_0_0_beta5",
+      "target": "database_migrations_2026_12_14_211215_set_app_version_1_0_0_beta5_up",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "database/seeders/DatabaseSeeder.php",
       "source_location": "L9",
       "weight": 1.0,
@@ -39803,7 +39992,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L361",
+      "source_location": "L365",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app",
@@ -39814,7 +40003,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L385",
+      "source_location": "L389",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app",
@@ -39825,7 +40014,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L323",
+      "source_location": "L327",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app",
@@ -39836,7 +40025,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L398",
+      "source_location": "L402",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app",
@@ -39858,7 +40047,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L408",
+      "source_location": "L412",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app",
@@ -39869,7 +40058,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L346",
+      "source_location": "L350",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app",
@@ -39880,7 +40069,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L342",
+      "source_location": "L346",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app",
@@ -39902,7 +40091,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L379",
+      "source_location": "L383",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app",
@@ -40001,7 +40190,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L392",
+      "source_location": "L396",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app",
@@ -40309,7 +40498,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L325",
+      "source_location": "L329",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app_hiddenplayers",
@@ -40333,7 +40522,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L324",
+      "source_location": "L328",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app_hiddenplayers",
@@ -40345,7 +40534,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L358",
+      "source_location": "L362",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app_input",
@@ -40358,7 +40547,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "resources/js/app.js",
-      "source_location": "L389",
+      "source_location": "L393",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app_go",
@@ -40369,7 +40558,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "resources/js/app.js",
-      "source_location": "L394",
+      "source_location": "L398",
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_js_app_submit",
@@ -41158,6 +41347,127 @@
       "_origin": "ast",
       "source": "readme_hlstatsx_community_edition_laravel_13_rebase",
       "target": "readme_themes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "release_notes",
+      "target": "release_notes_1_0_0_beta5",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "release_notes_1_0_0_beta5",
+      "target": "release_notes_admin_panel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "release_notes_1_0_0_beta5",
+      "target": "release_notes_breaking_changes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "release_notes_1_0_0_beta5",
+      "target": "release_notes_clans_servers_other_pages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "release_notes_1_0_0_beta5",
+      "target": "release_notes_dependencies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "release_notes_1_0_0_beta5",
+      "target": "release_notes_highlights",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "release_notes_1_0_0_beta5",
+      "target": "release_notes_mobile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "release_notes_1_0_0_beta5",
+      "target": "release_notes_player_pages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "release_notes_1_0_0_beta5",
+      "target": "release_notes_public_site",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "release_notes_1_0_0_beta5",
+      "target": "release_notes_tests",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "RELEASE_NOTES.md",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "release_notes_1_0_0_beta5",
+      "target": "release_notes_upgrade_notes",
       "confidence_score": 1.0
     },
     {
@@ -42823,5 +43133,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "6ccf0e696597312e818679eb10dee74c756aefd1"
+  "built_at_commit": "4aee2b9303380b9b1123a37d48e55b59bb9e9a68"
 }

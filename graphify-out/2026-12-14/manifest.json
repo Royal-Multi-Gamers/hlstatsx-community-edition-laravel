@@ -775,8 +775,8 @@
     "semantic_hash": "d8eda274115af5fd2aaa8230af329ef7"
   },
   "resources/js/app.js": {
-    "mtime": 1797279881.2375815,
-    "ast_hash": "3f7f27cb9605ef8adf160a7a9425d2a0",
+    "mtime": 1797279973.071895,
+    "ast_hash": "f009e27fcee9d6c5ffb724b0999040c3",
     "semantic_hash": ""
   },
   "resources/js/bootstrap.js": {
@@ -81807,6 +81807,16 @@
   "resources/views/components/servers/team-players.blade.php": {
     "mtime": 1797279686.768656,
     "ast_hash": "be463ee5489bf3db4cbb21c370982386",
+    "semantic_hash": ""
+  },
+  "RELEASE_NOTES.md": {
+    "mtime": 1797282623.8959932,
+    "ast_hash": "7a74e1fc06d9b8b1d0540c9d9f8e338b",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_14_211215_set_app_version_1_0_0-beta5.php": {
+    "mtime": 1797282844.362585,
+    "ast_hash": "faad6d6324beb8e00a08dbad1bf5c0d7",
     "semantic_hash": ""
   }
 }
