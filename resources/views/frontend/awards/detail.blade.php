@@ -6,15 +6,15 @@
 
 <div class="hlx-page-head">
     <div class="hlx-row" style="flex-wrap:nowrap; min-width:0;">
-        <img src="{{ asset('hlstatsimg/games/'.$realgame.'/dawards/'.strtolower($award->awardType.'_'.$award->code).'.png') }}"
+        <img src="{{ asset('hlstatsimg/games/'.$realgame.'/dawards/'.rawurlencode(strtolower($award->awardType.'_'.$award->code).'.png')) }}"
              alt="" width="64" height="64" style="object-fit:contain; flex-shrink:0;"
-             onerror="this.onerror=null;this.src='{{ asset('hlstatsimg/games/'.$realgame.'/dawards/w_standard.png') }}'">
+             onerror="this.onerror=()=>this.remove();this.src='{{ asset('hlstatsimg/games/'.$realgame.'/dawards/w_standard.png') }}'">
         <div style="min-width:0;">
             <h1 class="hlx-page-title">{{ $award->name }}</h1>
             <p class="hlx-page-subtitle">{{ $award->verb }}</p>
         </div>
     </div>
-    <a href="{{ route('awards.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Awards') }}</a>
+    <a href="{{ route('awards.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm"><x-ui.icon name="back" /> {{ __('Awards') }}</a>
 </div>
 
 <section class="hlx-card" aria-labelledby="award-history">

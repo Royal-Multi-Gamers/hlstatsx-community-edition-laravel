@@ -8,13 +8,13 @@
     <div class="hlx-row" style="flex-wrap:nowrap; min-width:0;">
         <img src="{{ asset('hlstatsimg/ranks/'.$rank->image.'.png') }}"
              alt="" width="56" height="56" style="object-fit:contain; flex-shrink:0;"
-             onerror="this.onerror=null;this.src='{{ asset('hlstatsimg/ranks/default.png') }}'">
+             onerror="this.onerror=()=>this.remove();this.src='{{ asset('hlstatsimg/ranks/default.png') }}'">
         <div style="min-width:0;">
             <h1 class="hlx-page-title">{{ $rank->rankName }}</h1>
             <p class="hlx-page-subtitle">{{ format_number($rank->minKills) }} – {{ format_number($rank->maxKills) }} {{ __('kills') }}</p>
         </div>
     </div>
-    <a href="{{ route('awards.index', ['game' => $game, 'tab' => 'ranks']) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Ranks') }}</a>
+    <a href="{{ route('awards.index', ['game' => $game, 'tab' => 'ranks']) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm"><x-ui.icon name="back" /> {{ __('Ranks') }}</a>
 </div>
 
 <section class="hlx-card" aria-labelledby="rank-players">

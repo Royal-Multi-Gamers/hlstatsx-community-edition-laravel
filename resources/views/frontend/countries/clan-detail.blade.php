@@ -9,7 +9,7 @@
         <x-ui.flag :code="$flag" size="32" />
         <h1 class="hlx-page-title">{{ $country->country ?: $flag }}</h1>
     </div>
-    <a href="{{ route('countries.clans', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Country Clans') }}</a>
+    <a href="{{ route('countries.clans', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm"><x-ui.icon name="back" /> {{ __('Country Clans') }}</a>
 </div>
 
 <section class="hlx-card" aria-labelledby="country-clans">
@@ -45,7 +45,7 @@
                         <td data-label="{{ __('Members') }}" class="is-num">{{ format_number($clan->member_count) }}</td>
                         <td data-label="{{ __('Kills') }}" class="is-num"><strong>{{ format_number($clan->kills) }}</strong></td>
                         <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($clan->deaths) }}</td>
-                        <td data-label="{{ __('K/D') }}" class="is-num hlx-mono">{{ $clan->deaths > 0 ? format_number($clan->kills / $clan->deaths, 2) : $clan->kills }}</td>
+                        <td data-label="{{ __('K/D') }}" class="is-num">{{ $clan->deaths > 0 ? format_number($clan->kills / $clan->deaths, 2) : format_number($clan->kills) }}</td>
                     </tr>
                 @endforeach
             </tbody>

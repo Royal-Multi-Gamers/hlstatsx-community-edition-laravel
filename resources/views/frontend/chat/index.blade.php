@@ -26,8 +26,8 @@
             <tbody>
                 @forelse($messages as $msg)
                     <tr>
-                        <td data-label="{{ __('Date') }}" class="hlx-mono hlx-muted" style="font-size:var(--font-size-sm); white-space:nowrap;">
-                            {{ \Carbon\Carbon::parse($msg->eventTime)->format('Y-m-d H:i:s') }}
+                        <td data-label="{{ __('Date') }}" class="hlx-muted" style="font-size:var(--font-size-sm); white-space:nowrap;">
+                            {{ \Carbon\Carbon::parse($msg->eventTime)->isoFormat('lll') }}
                         </td>
                         <td data-primary>
                             @if($msg->player)

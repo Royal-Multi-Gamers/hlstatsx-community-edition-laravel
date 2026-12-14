@@ -5,20 +5,20 @@
     activeTab="roles">
 
 @php
-    $img      = asset('hlstatsimg/games/' . $realgame . '/roles/' . strtolower($role->code) . '.png');
+    $img      = asset('hlstatsimg/games/' . $realgame . '/roles/' . rawurlencode(strtolower($role->code) . '.png'));
     $fallback = asset('hlstatsimg/games/' . $realgame . '/roles/default.png');
 @endphp
 
 <div class="hlx-page-head">
     <div class="hlx-row" style="flex-wrap:nowrap; min-width:0;">
         <img src="{{ $img }}" alt="" width="64" height="64" style="object-fit:contain; flex-shrink:0;"
-             onerror="this.onerror=null;this.src='{{ $fallback }}'">
+             onerror="this.onerror=()=>this.remove();this.src='{{ $fallback }}'">
         <div style="min-width:0;">
             <h1 class="hlx-page-title">{{ $role->name }}</h1>
             <p class="hlx-page-subtitle hlx-mono">{{ $role->code }}</p>
         </div>
     </div>
-    <a href="{{ route('roles.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Roles') }}</a>
+    <a href="{{ route('roles.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm"><x-ui.icon name="back" /> {{ __('Roles') }}</a>
 </div>
 
 <section class="hlx-card" aria-labelledby="role-players">

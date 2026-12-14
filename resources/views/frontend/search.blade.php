@@ -47,7 +47,7 @@
                             <td data-label="{{ __('Skill') }}" class="is-num"><strong>{{ format_number($player->skill) }}</strong></td>
                             <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($player->kills) }}</td>
                             <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($player->deaths) }}</td>
-                            <td data-label="{{ __('K:D') }}" class="is-num">{{ $player->kd_ratio }}</td>
+                            <td data-label="{{ __('K:D') }}" class="is-num">{{ format_number($player->kd_ratio, 2) }}</td>
                         </tr>
                     @empty
                         <tr><td colspan="5" class="hlx-empty">{{ __('No players found.') }}</td></tr>

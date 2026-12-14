@@ -30,27 +30,27 @@ class RoleController extends Controller
         $realgame = $game
             ? (DB::table('hlstats_Games')->where('code', $game)->value('realgame') ?? $game)
             : $game;
+        // Without ?game= the list mixes games: images resolve per item.
+        $realgames = DB::table('hlstats_Games')->pluck('realgame', 'code');
 
         $roles = DB::table('hlstats_Roles')
             ->when($game, fn($q) => $q->where('game', $game))
             ->orderBy('name')
             ->get();
 
-        return view('frontend.roles.index', compact('roles', 'game', 'realgame'));
+        return view('frontend.roles.index', compact('roles', 'game', 'realgame', 'realgames'));
     }
 
     public function show(Request $request, string $code)
     {
         $game     = $request->query('game', '');
-        $realgame = $game
-            ? (DB::table('hlstats_Games')->where('code', $game)->value('realgame') ?? $game)
-            : $game;
 
         $role = DB::table('hlstats_Roles')
             ->where('code', $code)
             ->when($game, fn($q) => $q->where('game', $game))
             ->first();
         abort_if(!$role, 404);
+        $realgame = DB::table('hlstats_Games')->where('code', $role->game)->value('realgame') ?? $role->game;
 
         // Players who have played this role the most (via Events_PlayerRoles if exists, otherwise show stats)
         $players = DB::table('hlstats_Players as p')

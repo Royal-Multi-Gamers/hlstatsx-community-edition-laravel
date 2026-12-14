@@ -8,7 +8,7 @@
     <div>
         <h1 class="hlx-page-title">{{ __('Country Clans') }}</h1>
     </div>
-    <a href="{{ route('countries.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Country Rankings') }}</a>
+    <a href="{{ route('countries.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm"><x-ui.icon name="back" /> {{ __('Country Rankings') }}</a>
 </div>
 
 @if(empty($countryClanRows))

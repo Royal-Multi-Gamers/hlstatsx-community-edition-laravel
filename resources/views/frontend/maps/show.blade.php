@@ -11,7 +11,7 @@
                 {!! __('From a total of :kills kills', ['kills' => '<strong>' . format_number($totals->total_kills ?? 0) . '</strong>']) !!}
             </p>
         </div>
-        <a href="{{ route('maps.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Back to Map Statistics') }}</a>
+        <a href="{{ route('maps.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm"><x-ui.icon name="back" /> {{ __('Back to Map Statistics') }}</a>
     </div>
 
     <section class="hlx-card" aria-labelledby="map-players">
@@ -41,7 +41,7 @@
                         </td>
                         <td data-label="{{ __('Kills') }}" class="is-num"><strong>{{ format_number($row->frags) }}</strong></td>
                         <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($row->headshots) }}</td>
-                        <td data-label="{{ __('Hpk') }}" class="is-num hlx-mono">{{ $row->hpk }}</td>
+                        <td data-label="{{ __('Hpk') }}" class="is-num">{{ format_number($row->hpk, 2) }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="5" class="hlx-empty">{{ __('No players found.') }}</td></tr>

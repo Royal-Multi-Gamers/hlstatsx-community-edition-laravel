@@ -37,15 +37,16 @@
             <div class="hlx-grid" style="{{ $tileGrid }}">
                 @foreach($dailyAwards as $award)
                     @php
-                        $img      = asset('hlstatsimg/games/' . $realgame . '/dawards/' . strtolower($award->awardType . '_' . $award->code) . '.png');
-                        $fallback = asset('hlstatsimg/games/' . $realgame . '/dawards/w_standard.png');
+                        $rg       = $realgame ?: ($realgames[$award->game] ?? $award->game);
+                        $img      = asset('hlstatsimg/games/' . $rg . '/dawards/' . rawurlencode(strtolower($award->awardType . '_' . $award->code) . '.png'));
+                        $fallback = asset('hlstatsimg/games/' . $rg . '/dawards/w_standard.png');
                         $hasWin   = $award->d_winner_id > 0 && $award->dailyWinner;
                         $url      = route('awards.detail', [$award->awardId, 'game' => $game]);
                     @endphp
                     <article class="{{ $tileClass }}" style="{{ $tileStyle }}">
                         <a href="{{ $url }}" class="hlx-link" style="font-weight:var(--font-weight-bold); color:{{ $hasWin ? 'var(--accent-secondary)' : 'var(--text-heading)' }};">{{ $award->name }}</a>
                         <a href="{{ $url }}" tabindex="-1" aria-hidden="true">
-                            <img src="{{ $img }}" alt="" width="72" height="72" loading="lazy" style="object-fit:contain;" onerror="this.onerror=null;this.src='{{ $fallback }}'">
+                            <img src="{{ $img }}" alt="" width="72" height="72" loading="lazy" style="object-fit:contain;" onerror="this.onerror=()=>this.remove();this.src='{{ $fallback }}'">
                         </a>
                         @if($hasWin)
                             <div style="font-size:var(--font-size-sm);"><x-ui.player-link :player="$award->dailyWinner" /></div>
@@ -67,15 +68,16 @@
             <div class="hlx-grid" style="{{ $tileGrid }}">
                 @foreach($globalAwards as $award)
                     @php
-                        $img      = asset('hlstatsimg/games/' . $realgame . '/gawards/' . strtolower($award->awardType . '_' . $award->code) . '.png');
-                        $fallback = asset('hlstatsimg/games/' . $realgame . '/dawards/w_standard.png');
+                        $rg       = $realgame ?: ($realgames[$award->game] ?? $award->game);
+                        $img      = asset('hlstatsimg/games/' . $rg . '/gawards/' . rawurlencode(strtolower($award->awardType . '_' . $award->code) . '.png'));
+                        $fallback = asset('hlstatsimg/games/' . $rg . '/dawards/w_standard.png');
                         $hasWin   = ($award->g_winner_id ?? 0) > 0 && $award->globalWinner;
                         $url      = route('awards.detail', [$award->awardId, 'game' => $game]);
                     @endphp
                     <article class="{{ $tileClass }}" style="{{ $tileStyle }}">
                         <a href="{{ $url }}" class="hlx-link" style="font-weight:var(--font-weight-bold); color:{{ $hasWin ? 'var(--accent-secondary)' : 'var(--text-heading)' }};">{{ $award->name }}</a>
                         <a href="{{ $url }}" tabindex="-1" aria-hidden="true">
-                            <img src="{{ $img }}" alt="" width="72" height="72" loading="lazy" style="object-fit:contain;" onerror="this.onerror=null;this.src='{{ $fallback }}'">
+                            <img src="{{ $img }}" alt="" width="72" height="72" loading="lazy" style="object-fit:contain;" onerror="this.onerror=()=>this.remove();this.src='{{ $fallback }}'">
                         </a>
                         @if($hasWin)
                             <div style="font-size:var(--font-size-sm);"><x-ui.player-link :player="$award->globalWinner" /></div>
@@ -104,7 +106,7 @@
                     <a href="{{ route('awards.rank', [$rank->rankId, 'game' => $game]) }}" class="{{ $tileClass }}" style="{{ $tileStyle }} text-decoration:none;">
                         <strong style="color:var(--text-heading);">{{ $rank->rankName }}</strong>
                         <span class="hlx-muted" style="font-size:var(--font-size-xs);">({{ format_number($rank->minKills) }}–{{ format_number($rank->maxKills) }} {{ __('kills') }})</span>
-                        <img src="{{ $img }}" alt="" width="56" height="56" loading="lazy" style="object-fit:contain;" onerror="this.onerror=null;this.src='{{ $fallback }}'">
+                        <img src="{{ $img }}" alt="" width="56" height="56" loading="lazy" style="object-fit:contain;" onerror="this.onerror=()=>this.remove();this.src='{{ $fallback }}'">
                         @if($count > 0)
                             <span class="hlx-badge hlx-badge--accent">{{ __('Achieved by :count players', ['count' => $count]) }}</span>
                         @endif
@@ -135,12 +137,12 @@
                             <div class="hlx-grid" style="{{ $tileGrid }}">
                                 @foreach($group as $ribbon)
                                     @php
-                                        $img      = asset('hlstatsimg/games/' . $realgame . '/ribbons/' . $ribbon->image);
+                                        $img      = asset('hlstatsimg/games/' . ($realgame ?: ($realgames[$ribbon->game] ?? $ribbon->game)) . '/ribbons/' . $ribbon->image);
                                         $fallback = asset('hlstatsimg/award.png');
                                     @endphp
                                     <a href="{{ route('awards.ribbon', [$ribbon->ribbonId, 'game' => $game]) }}" class="{{ $tileClass }}" style="{{ $tileStyle }} text-decoration:none;">
                                         <strong style="color:var(--text-heading);">{{ $ribbon->ribbonName }}</strong>
-                                        <img src="{{ $img }}" alt="" width="64" height="64" loading="lazy" style="object-fit:contain;" onerror="this.onerror=null;this.src='{{ $fallback }}'">
+                                        <img src="{{ $img }}" alt="" width="64" height="64" loading="lazy" style="object-fit:contain;" onerror="this.onerror=()=>this.remove();this.src='{{ $fallback }}'">
                                         @if($ribbon->achievedcount > 0)
                                             <span class="hlx-badge hlx-badge--accent">{{ __('Achieved by :count players', ['count' => $ribbon->achievedcount]) }}</span>
                                         @endif

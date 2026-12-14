@@ -13,7 +13,7 @@
                     <x-ui.icon name="external" /> {{ __('Join Server') }}
                 </a>
             @endif
-            <a href="{{ route('voicecomm.index') }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Back to Voice Servers') }}</a>
+            <a href="{{ route('voicecomm.index') }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm"><x-ui.icon name="back" /> {{ __('Back to Voice Servers') }}</a>
         </div>
     </div>
 

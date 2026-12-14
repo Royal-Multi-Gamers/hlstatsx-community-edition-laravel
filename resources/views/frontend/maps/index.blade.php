@@ -43,20 +43,20 @@
                             <a href="{{ route('maps.show', [$m->map, 'game' => $game]) }}" class="hlx-link">{{ $m->map }}</a>
                         </td>
                         <td data-label="{{ __('Kills') }}" class="is-num"><strong>{{ format_number($m->kills) }}</strong></td>
-                        <td data-label="{{ __('Kills') }} %" class="is-num hlx-muted">{{ $m->kpercent }}%</td>
+                        <td data-label="{{ __('Kills') }} %" class="is-num hlx-muted">{{ format_number($m->kpercent, 1) }}%</td>
                         <td data-label="{{ __('Ratio') }}">
                             <div class="hlx-progress" style="width:100%; min-width:80px;" role="progressbar" aria-label="{{ __('Kills') }} %" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ (int) min(100, $m->kpercent) }}">
                                 <div class="hlx-progress__bar" style="width:{{ min(100, $m->kpercent) }}%;"></div>
                             </div>
                         </td>
                         <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($m->headshots) }}</td>
-                        <td data-label="{{ __('Headshots') }} %" class="is-num hlx-muted">{{ $m->hpercent }}%</td>
+                        <td data-label="{{ __('Headshots') }} %" class="is-num hlx-muted">{{ format_number($m->hpercent, 1) }}%</td>
                         <td data-label="{{ __('Ratio') }}">
                             <div class="hlx-progress" style="width:100%; min-width:80px;" role="progressbar" aria-label="{{ __('Headshots') }} %" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ (int) min(100, $m->hpercent) }}">
                                 <div class="hlx-progress__bar" style="width:{{ min(100, $m->hpercent) }}%;"></div>
                             </div>
                         </td>
-                        <td data-label="{{ __('HS:K') }}" class="is-num hlx-mono">{{ $m->hpk }}</td>
+                        <td data-label="{{ __('HS:K') }}" class="is-num">{{ format_number($m->hpk, 2) }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="9" class="hlx-empty">{{ __('No maps found.') }}</td></tr>

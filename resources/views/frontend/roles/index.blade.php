@@ -19,13 +19,14 @@
     <div class="hlx-grid" style="grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); --card-gap:12px;">
         @foreach($roles as $role)
             @php
-                $img      = asset('hlstatsimg/games/' . $realgame . '/roles/' . strtolower($role->code) . '.png');
-                $fallback = asset('hlstatsimg/games/' . $realgame . '/roles/default.png');
+                $rg       = $realgame ?: ($realgames[$role->game] ?? $role->game);
+                $img      = asset('hlstatsimg/games/' . $rg . '/roles/' . rawurlencode(strtolower($role->code) . '.png'));
+                $fallback = asset('hlstatsimg/games/' . $rg . '/roles/default.png');
             @endphp
             <a href="{{ route('roles.show', [$role->code, 'game' => $game]) }}" class="hlx-tile"
                style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 10px; text-align:center; text-decoration:none;">
                 <img src="{{ $img }}" alt="" width="56" height="56" loading="lazy" style="object-fit:contain;"
-                     onerror="this.onerror=null;this.src='{{ $fallback }}'">
+                     onerror="this.onerror=()=>this.remove();this.src='{{ $fallback }}'">
                 <strong style="color:var(--text-heading);">{{ $role->name }}</strong>
                 <span class="hlx-muted hlx-mono" style="font-size:var(--font-size-xs);">{{ $role->code }}</span>
             </a>

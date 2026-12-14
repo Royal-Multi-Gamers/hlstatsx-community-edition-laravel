@@ -34,6 +34,8 @@ class AwardController extends Controller
         $realgame = $game
             ? (DB::table('hlstats_Games')->where('code', $game)->value('realgame') ?? $game)
             : $game;
+        // Without ?game= the lists mix games: images resolve per item.
+        $realgames = DB::table('hlstats_Games')->pluck('realgame', 'code');
 
         // Daily awards
         $dailyAwards = Award::with(['dailyWinner'])
@@ -81,7 +83,7 @@ class AwardController extends Controller
         ", [$game ?: '']);
 
         return view('frontend.awards.index', compact(
-            'dailyAwards', 'globalAwards', 'ranks', 'rankCounts', 'ribbons', 'game', 'realgame', 'tab'
+            'dailyAwards', 'globalAwards', 'ranks', 'rankCounts', 'ribbons', 'game', 'realgame', 'realgames', 'tab'
         ));
     }
 
@@ -89,9 +91,7 @@ class AwardController extends Controller
     {
         $game     = $request->query('game', '');
         $award    = Award::findOrFail($id);
-        $realgame = $game
-            ? (DB::table('hlstats_Games')->where('code', $game)->value('realgame') ?? $game)
-            : $game;
+        $realgame = DB::table('hlstats_Games')->where('code', $award->game)->value('realgame') ?? $award->game;
 
         $history = DB::table('hlstats_Players_Awards as pa')
             ->join('hlstats_Players as p', 'p.playerId', '=', 'pa.playerId')

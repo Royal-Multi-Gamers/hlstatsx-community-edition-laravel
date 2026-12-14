@@ -8,13 +8,13 @@
     <div class="hlx-row" style="flex-wrap:nowrap; min-width:0;">
         <img src="{{ asset('hlstatsimg/games/'.$realgame.'/ribbons/'.$ribbon->image) }}"
              alt="" width="64" height="64" style="object-fit:contain; flex-shrink:0;"
-             onerror="this.onerror=null;this.src='{{ asset('hlstatsimg/award.png') }}'">
+             onerror="this.onerror=()=>this.remove();this.src='{{ asset('hlstatsimg/award.png') }}'">
         <div style="min-width:0;">
             <h1 class="hlx-page-title">{{ $ribbon->ribbonName }}</h1>
             <p class="hlx-page-subtitle">{{ __('Requires') }}: {{ $ribbon->awardCount }} × {{ $ribbon->awardName }}</p>
         </div>
     </div>
-    <a href="{{ route('awards.index', ['game' => $game, 'tab' => 'ribbons']) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Ribbons') }}</a>
+    <a href="{{ route('awards.index', ['game' => $game, 'tab' => 'ribbons']) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm"><x-ui.icon name="back" /> {{ __('Ribbons') }}</a>
 </div>
 
 <section class="hlx-card" aria-labelledby="ribbon-players">

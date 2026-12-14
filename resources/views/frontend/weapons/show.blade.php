@@ -18,7 +18,7 @@
                 </p>
             </div>
         </div>
-        <a href="{{ route('weapons.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Back to Weapon Statistics') }}</a>
+        <a href="{{ route('weapons.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm"><x-ui.icon name="back" /> {{ __('Back to Weapon Statistics') }}</a>
     </div>
 
     <section class="hlx-card" aria-labelledby="weapon-players">
@@ -48,7 +48,7 @@
                         </td>
                         <td data-label="{{ __('Kills') }}" class="is-num"><strong>{{ format_number($row->frags) }}</strong></td>
                         <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($row->headshots) }}</td>
-                        <td data-label="{{ __('Hpk') }}" class="is-num hlx-mono">{{ $row->hpk }}</td>
+                        <td data-label="{{ __('Hpk') }}" class="is-num">{{ format_number($row->hpk, 2) }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="5" class="hlx-empty">{{ __('No players found.') }}</td></tr>

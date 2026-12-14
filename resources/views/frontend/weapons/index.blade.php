@@ -47,22 +47,22 @@
                                 <span>{{ $w->name }}</span>
                             </a>
                         </td>
-                        <td data-label="{{ __('Modifier') }}" class="is-num hlx-mono">{{ format_number($w->modifier, 2) }}</td>
+                        <td data-label="{{ __('Modifier') }}" class="is-num">{{ format_number($w->modifier, 2) }}</td>
                         <td data-label="{{ __('Kills') }}" class="is-num"><strong>{{ format_number($w->kills) }}</strong></td>
-                        <td data-label="{{ __('Kills') }} %" class="is-num hlx-muted">{{ $w->kpercent }}%</td>
+                        <td data-label="{{ __('Kills') }} %" class="is-num hlx-muted">{{ format_number($w->kpercent, 1) }}%</td>
                         <td data-label="{{ __('Ratio') }}">
                             <div class="hlx-progress" style="width:100%; min-width:80px;" role="progressbar" aria-label="{{ __('Kills') }} %" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ (int) min(100, $w->kpercent) }}">
                                 <div class="hlx-progress__bar" style="width:{{ min(100, $w->kpercent) }}%;"></div>
                             </div>
                         </td>
                         <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($w->headshots) }}</td>
-                        <td data-label="{{ __('Headshots') }} %" class="is-num hlx-muted">{{ $w->hpercent }}%</td>
+                        <td data-label="{{ __('Headshots') }} %" class="is-num hlx-muted">{{ format_number($w->hpercent, 1) }}%</td>
                         <td data-label="{{ __('Ratio') }}">
                             <div class="hlx-progress" style="width:100%; min-width:80px;" role="progressbar" aria-label="{{ __('Headshots') }} %" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ (int) min(100, $w->hpercent) }}">
                                 <div class="hlx-progress__bar" style="width:{{ min(100, $w->hpercent) }}%;"></div>
                             </div>
                         </td>
-                        <td data-label="{{ __('HS:K') }}" class="is-num hlx-mono">{{ $w->hpk }}</td>
+                        <td data-label="{{ __('HS:K') }}" class="is-num">{{ format_number($w->hpk, 2) }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="10" class="hlx-empty">{{ __('No weapons found.') }}</td></tr>

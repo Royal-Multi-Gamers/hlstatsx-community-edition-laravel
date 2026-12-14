@@ -506,7 +506,7 @@
                                     <img src="{{ asset('hlstatsimg/games/' . $realgame . '/ribbons/' . $ribbon->image) }}"
                                          alt="{{ $ribbon->ribbonName }}" title="{{ $ribbon->ribbonName }}" data-tooltip="{{ $ribbon->ribbonName }}"
                                          width="48" height="48" style="cursor:help;"
-                                         onerror="this.onerror=null;this.src='{{ asset('hlstatsimg/noimage.gif') }}'">
+                                         onerror="this.onerror=()=>this.remove();this.src='{{ asset('hlstatsimg/noimage.gif') }}'">
                                 @endforeach
                             </div>
                         @endif
@@ -741,10 +741,10 @@
                                     </td>
                                     <td class="is-num hlx-muted">{{ $pw->modifier }}</td>
                                     <td class="is-num">{{ format_number($pw->kills) }}</td>
-                                    <td class="is-num hlx-muted">{{ $pw->kpercent }}%</td>
+                                    <td class="is-num hlx-muted">{{ format_number($pw->kpercent, 1) }}%</td>
                                     <td><div class="hlx-progress"><div class="hlx-progress__bar" style="width:{{ $maxKillPct > 0 ? min(100, round($pw->kpercent / $maxKillPct * 100)) : 0 }}%;"></div></div></td>
                                     <td class="is-num">{{ format_number($pw->headshots) }}</td>
-                                    <td class="is-num hlx-muted">{{ $pw->hpercent }}%</td>
+                                    <td class="is-num hlx-muted">{{ format_number($pw->hpercent, 1) }}%</td>
                                     <td><div class="hlx-progress"><div class="hlx-progress__bar" style="background:var(--accent-secondary); width:{{ $maxHsPct > 0 ? min(100, round($pw->hpercent / $maxHsPct * 100)) : 0 }}%;"></div></div></td>
                                     <td class="is-num">{{ format_number($pw->hpk, 2) }}</td>
                                 </tr>
@@ -789,14 +789,14 @@
                                     <td class="hlx-muted">{{ $i + 1 }}</td>
                                     <td>{{ $pm->map }}</td>
                                     <td class="is-num">{{ format_number($pm->kills) }}</td>
-                                    <td class="is-num hlx-muted">{{ $pm->kpercent }}%</td>
+                                    <td class="is-num hlx-muted">{{ format_number($pm->kpercent, 1) }}%</td>
                                     <td><div class="hlx-progress"><div class="hlx-progress__bar" style="width:{{ $maxMapKillPct > 0 ? min(100, round($pm->kpercent / $maxMapKillPct * 100)) : 0 }}%;"></div></div></td>
                                     <td class="is-num">{{ format_number($pm->deaths) }}</td>
-                                    <td class="is-num hlx-muted">{{ $pm->dpercent }}%</td>
+                                    <td class="is-num hlx-muted">{{ format_number($pm->dpercent, 1) }}%</td>
                                     <td><div class="hlx-progress"><div class="hlx-progress__bar" style="background:var(--status-error); width:{{ $maxMapDeathPct > 0 ? min(100, round($pm->dpercent / $maxMapDeathPct * 100)) : 0 }}%;"></div></div></td>
                                     <td class="is-num">{{ format_number($pm->kpd, 2) }}</td>
                                     <td class="is-num">{{ format_number($pm->headshots) }}</td>
-                                    <td class="is-num hlx-muted">{{ $pm->hpercent }}%</td>
+                                    <td class="is-num hlx-muted">{{ format_number($pm->hpercent, 1) }}%</td>
                                     <td class="is-num">{{ format_number($pm->hpk, 2) }}</td>
                                 </tr>
                             @endforeach
@@ -836,12 +836,12 @@
                                         </span>
                                     </td>
                                     <td class="is-num">{{ format_number($srv->kills) }}</td>
-                                    <td class="is-num hlx-muted">{{ $srv->kpercent }}%</td>
+                                    <td class="is-num hlx-muted">{{ format_number($srv->kpercent, 1) }}%</td>
                                     <td><div class="hlx-progress"><div class="hlx-progress__bar" style="width:{{ $maxSrvKillPct > 0 ? min(100, round($srv->kpercent / $maxSrvKillPct * 100)) : 0 }}%;"></div></div></td>
                                     <td class="is-num">{{ format_number($srv->deaths) }}</td>
                                     <td class="is-num">{{ format_number($srv->kpd, 2) }}</td>
                                     <td class="is-num">{{ format_number($srv->headshots) }}</td>
-                                    <td class="is-num hlx-muted">{{ $srv->hpercent }}%</td>
+                                    <td class="is-num hlx-muted">{{ format_number($srv->hpercent, 1) }}%</td>
                                     <td class="is-num">{{ format_number($srv->hpk, 2) }}</td>
                                 </tr>
                             @endforeach

@@ -5,7 +5,7 @@
 <div class="hlx-page-head">
     <div>
         <h1 class="hlx-page-title">{{ $page->renderedTitle() }}</h1>
-        <p class="hlx-page-subtitle"><x-ui.icon name="clock" /> {{ __('Last updated:') }} {{ optional($page->updated_at)->format('Y-m-d') }}</p>
+        <p class="hlx-page-subtitle"><x-ui.icon name="clock" /> {{ __('Last updated:') }} {{ optional($page->updated_at)->isoFormat('LL') }}</p>
     </div>
 </div>
 

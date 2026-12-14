@@ -11,7 +11,7 @@
                 {!! __('From a total of :count achievements', ['count' => '<strong>' . format_number($total) . '</strong>']) !!}
             </p>
         </div>
-        <a href="{{ route('actions.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Back to Action Statistics') }}</a>
+        <a href="{{ route('actions.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm"><x-ui.icon name="back" /> {{ __('Back to Action Statistics') }}</a>
     </div>
 
     <section class="hlx-card" aria-labelledby="action-players">

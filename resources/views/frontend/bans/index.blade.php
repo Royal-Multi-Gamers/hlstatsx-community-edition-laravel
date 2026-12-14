@@ -28,7 +28,7 @@
             <tbody>
                 @forelse($bans as $ban)
                     <tr>
-                        <td data-label="{{ __('Date') }}" class="hlx-mono hlx-muted">{{ \Carbon\Carbon::parse($ban->created)->format('Y-m-d H:i') }}</td>
+                        <td data-label="{{ __('Date') }}" class="hlx-muted">{{ \Carbon\Carbon::parse($ban->created)->isoFormat('lll') }}</td>
                         <td data-primary>
                             @if($ban->player)
                                 <x-ui.player-link :player="$ban->player" />
@@ -41,7 +41,7 @@
                             @if($ban->isPermanent())
                                 <span class="hlx-badge hlx-badge--error">{{ __('Permanent') }}</span>
                             @else
-                                <span class="hlx-mono">{{ \Carbon\Carbon::parse($ban->expires)->format('Y-m-d') }}</span>
+                                <span>{{ \Carbon\Carbon::parse($ban->expires)->isoFormat('ll') }}</span>
                             @endif
                         </td>
                         <td data-label="{{ __('Status') }}">
