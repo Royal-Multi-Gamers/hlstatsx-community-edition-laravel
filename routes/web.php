@@ -15,6 +15,7 @@ use App\Http\Controllers\Frontend\MapController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\PlayerController;
 use App\Http\Controllers\Frontend\PlayerSignatureController;
+use App\Http\Controllers\Frontend\LiveController;
 use App\Http\Controllers\Frontend\SearchController;
 use App\Http\Controllers\Frontend\ServerController;
 use App\Http\Controllers\Frontend\SitemapController;
@@ -160,6 +161,8 @@ Route::prefix('api/v1')->name('api.')->group(function () {
     Route::get('/live-feed', [LiveFeedController::class, 'index'])->name('live-feed');
     Route::get('/chart/activity/{serverId}', [ChartController::class, 'activity'])->name('chart.activity');
     Route::get('/map/markers', [MapController::class, 'markers'])->name('map.markers');
+    Route::get('/live/servers', [LiveController::class, 'servers'])->name('live.servers');
+    Route::get('/search', [LiveController::class, 'search'])->middleware('throttle:60,1')->name('search');
 });
 
 // Admin routes

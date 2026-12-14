@@ -19,6 +19,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Game;
 use App\Services\StatsService;
 use App\Services\SteamService;
 use App\Services\ThemeService;
@@ -78,7 +79,9 @@ class PlayerController extends Controller
         $theme   = $this->theme->getActive();
         $tileUrl = $theme['charts']['map-tiles'] ?? 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 
-        return view('frontend.players.index', compact('players', 'game', 'search', 'sort', 'view', 'maxSkill', 'country', 'playerMarkers', 'tileUrl', 'period'));
+        $games = Game::visible()->ordered()->get(['code', 'name']);
+
+        return view('frontend.players.index', compact('players', 'game', 'games', 'search', 'sort', 'view', 'maxSkill', 'country', 'playerMarkers', 'tileUrl', 'period'));
     }
 
     public function show(int $id)

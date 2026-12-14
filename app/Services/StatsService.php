@@ -50,6 +50,128 @@ class StatsService
     }
 
     /**
+     * Site-wide trend from hlstats_Trend (sampled by the daemon every few
+     * minutes): last sample of each game per hour, summed across games.
+     * Kills are cumulative in the table, so the series holds the hourly delta.
+     */
+    public function getTrend(int $hours = 72): array
+    {
+        return Cache::remember("trend_{$hours}", 300, function () use ($hours) {
+            $rows = DB::table('hlstats_Trend')
+                ->where('timestamp', '>=', now()->subHours($hours + 1)->timestamp)
+                ->orderBy('timestamp')
+                ->get(['timestamp', 'game', 'players', 'kills', 'act_slots']);
+
+            $buckets = [];
+            foreach ($rows as $row) {
+                $buckets[intdiv((int) $row->timestamp, 3600)][$row->game] = $row;
+            }
+
+            $labels = $players = $online = $kills = [];
+            $previousKills = null;
+            foreach ($buckets as $hour => $games) {
+                $totalKills = array_sum(array_column($games, 'kills'));
+                if ($previousKills !== null) {
+                    $labels[]  = Carbon::createFromTimestamp($hour * 3600, config('app.timezone'))->format('d/m H:00');
+                    $players[] = array_sum(array_column($games, 'players'));
+                    $online[]  = array_sum(array_column($games, 'act_slots'));
+                    $kills[]   = max(0, $totalKills - $previousKills);
+                }
+                $previousKills = $totalKills;
+            }
+
+            $names = Game::visible()->pluck('name', 'code');
+            $byGame = collect(end($buckets) ?: [])
+                ->filter(fn($row) => $names->has($row->game))
+                ->map(fn($row) => ['name' => $names[$row->game], 'players' => (int) $row->players])
+                ->sortByDesc('players')
+                ->values()
+                ->all();
+
+            return compact('labels', 'players', 'online', 'kills', 'byGame');
+        });
+    }
+
+    /**
+     * Latest connections, disconnections and kills, newest first.
+     */
+    public function getRecentActivity(int $limit = 10): array
+    {
+        return Cache::remember("recent_activity_{$limit}", 30, function () use ($limit) {
+            $events = [];
+
+            $connects = DB::table('hlstats_Events_Connects as e')
+                ->join('hlstats_Players as p', 'p.playerId', '=', 'e.playerId')
+                ->leftJoin('hlstats_Servers as s', 's.serverId', '=', 'e.serverId')
+                ->orderByDesc('e.id')
+                ->limit($limit)
+                ->get(['e.eventTime', 'e.eventTime_Disconnect', 'e.playerId', 'p.lastName', 'p.flag', 's.name as server']);
+
+            foreach ($connects as $c) {
+                $base = ['playerId' => $c->playerId, 'player' => $c->lastName, 'flag' => $c->flag, 'server' => $c->server];
+                $events[] = $base + ['type' => 'connect', 'time' => $c->eventTime];
+                if (! empty($c->eventTime_Disconnect)) {
+                    $events[] = $base + ['type' => 'disconnect', 'time' => $c->eventTime_Disconnect];
+                }
+            }
+
+            $frags = DB::table('hlstats_Events_Frags as f')
+                ->join('hlstats_Players as k', 'k.playerId', '=', 'f.killerId')
+                ->join('hlstats_Players as v', 'v.playerId', '=', 'f.victimId')
+                ->leftJoin('hlstats_Servers as s', 's.serverId', '=', 'f.serverId')
+                ->orderByDesc('f.id')
+                ->limit($limit)
+                ->get(['f.eventTime', 'f.weapon', 'f.headshot', 'f.killerId', 'k.lastName as killer', 'k.flag', 'f.victimId', 'v.lastName as victim', 's.name as server']);
+
+            foreach ($frags as $f) {
+                $events[] = [
+                    'type' => 'kill', 'time' => $f->eventTime, 'server' => $f->server,
+                    'playerId' => $f->killerId, 'player' => $f->killer, 'flag' => $f->flag,
+                    'targetId' => $f->victimId, 'target' => $f->victim,
+                    'weapon' => $f->weapon, 'headshot' => (bool) $f->headshot,
+                ];
+            }
+
+            usort($events, fn($a, $b) => strcmp((string) $b['time'], (string) $a['time']));
+
+            return array_slice($events, 0, $limit);
+        });
+    }
+
+    /**
+     * Servers with their live status and the players currently in game
+     * (hlstats_Livestats). Only public fields leave this method.
+     */
+    public function getLiveServers(): array
+    {
+        return Cache::remember('live_servers', 15, function () {
+            $live = DB::table('hlstats_Livestats')
+                ->orderByDesc('kills')
+                ->get(['player_id', 'server_id', 'name', 'kills', 'deaths', 'cli_flag'])
+                ->groupBy('server_id');
+
+            return Server::visible()->with('game')->orderBy('sortorder')->orderBy('name')->get()
+                ->map(fn(Server $s) => [
+                    'id'         => $s->serverId,
+                    'name'       => $s->name,
+                    'game'       => $s->getRelation('game')?->name ?? $s->getAttribute('game'),
+                    'gameCode'   => $s->getAttribute('game'),
+                    'realgame'   => $s->realgame,
+                    'address'    => $s->full_address,
+                    'online'     => $s->is_online,
+                    'map'        => $s->act_map,
+                    'players'    => (int) $s->act_players,
+                    'maxPlayers' => (int) $s->max_players,
+                    'live'       => ($live[$s->serverId] ?? collect())->map(fn($p) => [
+                        'id' => $p->player_id, 'name' => $p->name, 'flag' => $p->cli_flag,
+                        'kills' => (int) $p->kills, 'deaths' => (int) $p->deaths,
+                    ])->values()->all(),
+                ])
+                ->all();
+        });
+    }
+
+    /**
      * Get paginated list of top players, optionally filtered.
      * period: 0=global, 1=yesterday, 2=last weekend, 3=last 7 days, 4=last 28 days
      */

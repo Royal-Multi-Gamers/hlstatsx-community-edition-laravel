@@ -29,6 +29,9 @@
         "ext-gd": "Required to render forum signature images (/players/{id}/signature.png); must be built with FreeType support."
     },
     "autoload": {
+        "files": [
+            "app/helpers.php"
+        ],
         "psr-4": {
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",

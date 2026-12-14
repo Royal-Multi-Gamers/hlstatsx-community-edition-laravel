@@ -4,19 +4,20 @@
     $siteName = (string) \App\Models\Option::get('sitename', config('services.hlstats.site_name', 'HLStatsX'));
 @endphp
 
-<div class="hlx-breadcrumb">
-    <div class="hlx-pane-content">
-        <span style="color:var(--text-primary); font-weight:600;">
-            {{ $siteName }}
-        </span>
-
+<nav class="hlx-breadcrumb" aria-label="{{ __('Breadcrumb') }}">
+    <ol>
+        <li><a href="{{ route('home') }}" class="hlx-link" title="{{ $siteName }}">{{ $siteName }}</a></li>
         @foreach($crumbs as $label => $url)
-            <span style="color:var(--text-primary); margin:0 4px;">&gt;&gt;</span>
-            @if($url)
-                <a href="{{ $url }}" class="hlx-link">{{ $label }}</a>
-            @else
-                <span style="color:var(--text-secondary);">{{ $label }}</span>
-            @endif
+            {{-- the site root is already the first crumb --}}
+            @continue($url === route('home'))
+            @php $label = __((string) $label); @endphp
+            <li>
+                @if($url && !$loop->last)
+                    <a href="{{ $url }}" class="hlx-link" title="{{ $label }}">{{ $label }}</a>
+                @else
+                    <span aria-current="page" title="{{ $label }}">{{ $label }}</span>
+                @endif
+            </li>
         @endforeach
-    </div>
-</div>
+    </ol>
+</nav>

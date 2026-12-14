@@ -1,48 +1,36 @@
 <x-layouts.app
-    :title="($player->lastName ?? 'Player') . ' — Sessions'"
+    :title="($player->lastName ?? __('Player')) . ' — ' . __('Sessions')"
     :breadcrumb="['HLStatsX' => route('home'), 'Players' => route('players.index', ['game' => $player->game]), $player->lastName => route('players.show', $player->playerId), 'Sessions' => null]"
     :gameNav="$player->game"
     activeTab="players">
 
-<div style="margin-bottom:16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-    <x-ui.flag :code="$player->flag ?? ''" size="24" />
-    <span style="font-size:18px; font-weight:700; color:var(--text-heading);">{{ $player->lastName }}</span>
-    <span class="hlx-muted" style="font-size:13px;">— {{ __('Session History') }}</span>
-</div>
+@include('frontend.players.partials.history-head', ['active' => 'sessions', 'subtitle' => __('Session History')])
 
-{{-- Sub-nav --}}
-<div style="margin-bottom:16px; display:flex; gap:6px; flex-wrap:wrap; font-size:12px;">
-    <a href="{{ route('players.show', $player->playerId) }}" class="hlx-link">← {{ __('Back to Profile') }}</a>
-    <span class="hlx-muted">|</span>
-    <a href="{{ route('players.events', $player->playerId) }}" class="hlx-link">{{ __('Events') }}</a>
-    <span class="hlx-muted">|</span>
-    <span style="color:var(--accent-primary); font-weight:600;">{{ __('Sessions') }}</span>
-    <span class="hlx-muted">|</span>
-    <a href="{{ route('players.awards', $player->playerId) }}" class="hlx-link">{{ __('Awards') }}</a>
-    <span class="hlx-muted">|</span>
-    <a href="{{ route('players.chat', $player->playerId) }}" class="hlx-link">{{ __('Chat') }}</a>
-</div>
-
-<div class="hlx-surface" style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-    <x-ui.section-title :title="__('Session History')" />
+<section class="hlx-card" aria-labelledby="player-sessions">
+    <div class="hlx-card__header">
+        <h2 id="player-sessions" class="hlx-card__title"><x-ui.icon name="clock" /> {{ __('Session History') }}</h2>
+        @if($sessions->total())
+            <span class="hlx-badge">{{ format_number($sessions->total()) }}</span>
+        @endif
+    </div>
     @if($sessions->isEmpty())
-        <div class="hlx-muted" style="padding:16px; font-size:13px;">{{ __('No sessions found.') }}</div>
+        <div class="hlx-empty">{{ __('No sessions found.') }}</div>
     @else
-        <table class="hlx-table">
+        <table class="hlx-table hlx-table--stack">
             <thead>
                 <tr>
-                    <th style="width:14%">{{ __('Date') }}</th>
-                    <th style="text-align:right; width:9%">{{ __('Skill Δ') }}</th>
-                    <th style="text-align:right; width:8%">{{ __('Points') }}</th>
-                    <th style="text-align:right; width:10%">{{ __('Time') }}</th>
-                    <th style="text-align:right; width:7%">{{ __('Kills') }}</th>
-                    <th style="text-align:right; width:7%">{{ __('Deaths') }}</th>
-                    <th style="text-align:right; width:6%">{{ __('K:D') }}</th>
-                    <th style="text-align:right; width:6%">{{ __('Headshots') }}</th>
-                    <th style="text-align:right; width:6%">{{ __('HS:K') }}</th>
-                    <th style="text-align:right; width:7%">{{ __('Suicides') }}</th>
-                    <th style="text-align:right; width:6%">{{ __('TKs') }}</th>
-                    <th style="text-align:right; width:8%">{{ __('Kill Streak') }}</th>
+                    <th scope="col">{{ __('Date') }}</th>
+                    <th scope="col" class="is-num">{{ __('Skill Δ') }}</th>
+                    <th scope="col" class="is-num">{{ __('Points') }}</th>
+                    <th scope="col" class="is-num">{{ __('Time') }}</th>
+                    <th scope="col" class="is-num">{{ __('Kills') }}</th>
+                    <th scope="col" class="is-num">{{ __('Deaths') }}</th>
+                    <th scope="col" class="is-num">{{ __('K:D') }}</th>
+                    <th scope="col" class="is-num">{{ __('Headshots') }}</th>
+                    <th scope="col" class="is-num">{{ __('HS:K') }}</th>
+                    <th scope="col" class="is-num">{{ __('Suicides') }}</th>
+                    <th scope="col" class="is-num">{{ __('TKs') }}</th>
+                    <th scope="col" class="is-num">{{ __('Kill Streak') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -56,28 +44,28 @@
                         $skillChange = (int)$s->skill_change;
                     @endphp
                     <tr>
-                        <td class="hlx-muted" style="font-size:11px; white-space:nowrap;">{{ $s->eventTime }}</td>
-                        <td style="text-align:right; font-size:12px; font-weight:600; color:{{ $skillChange >= 0 ? '#4ade80' : '#f87171' }};">
-                            {{ $skillChange >= 0 ? '+' : '' }}{{ $skillChange }}
+                        <td data-primary class="hlx-mono" style="white-space:nowrap;">{{ $s->eventTime }}</td>
+                        <td data-label="{{ __('Skill Δ') }}" class="is-num">
+                            <strong style="color:{{ $skillChange >= 0 ? 'var(--status-success)' : 'var(--status-error)' }};">{{ $skillChange >= 0 ? '+' : '' }}{{ $skillChange }}</strong>
                         </td>
-                        <td class="hlx-text" style="text-align:right; font-size:12px;">{{ number_format($s->skill) }}</td>
-                        <td class="hlx-muted" style="text-align:right; font-size:11px;">{{ $timeStr }}</td>
-                        <td class="hlx-text" style="text-align:right; font-size:12px;">{{ number_format($s->kills) }}</td>
-                        <td class="hlx-text" style="text-align:right; font-size:12px;">{{ number_format($s->deaths) }}</td>
-                        <td class="hlx-muted" style="text-align:right; font-size:11px;">{{ $s->kpd }}</td>
-                        <td class="hlx-text" style="text-align:right; font-size:12px;">{{ number_format($s->headshots) }}</td>
-                        <td class="hlx-muted" style="text-align:right; font-size:11px;">{{ $s->hpk }}</td>
-                        <td class="hlx-text" style="text-align:right; font-size:12px;">{{ number_format($s->suicides) }}</td>
-                        <td class="hlx-text" style="text-align:right; font-size:12px;">{{ number_format($s->teamkills) }}</td>
-                        <td class="hlx-text" style="text-align:right; font-size:12px;">{{ number_format($s->kill_streak) }}</td>
+                        <td data-label="{{ __('Points') }}" class="is-num">{{ format_number($s->skill) }}</td>
+                        <td data-label="{{ __('Time') }}" class="is-num hlx-muted hlx-mono">{{ $timeStr }}</td>
+                        <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($s->kills) }}</td>
+                        <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($s->deaths) }}</td>
+                        <td data-label="{{ __('K:D') }}" class="is-num hlx-muted">{{ $s->kpd }}</td>
+                        <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($s->headshots) }}</td>
+                        <td data-label="{{ __('HS:K') }}" class="is-num hlx-muted">{{ $s->hpk }}</td>
+                        <td data-label="{{ __('Suicides') }}" class="is-num">{{ format_number($s->suicides) }}</td>
+                        <td data-label="{{ __('TKs') }}" class="is-num">{{ format_number($s->teamkills) }}</td>
+                        <td data-label="{{ __('Kill Streak') }}" class="is-num">{{ format_number($s->kill_streak) }}</td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
-        <div style="padding:10px 12px;">
-            {{ $sessions->links() }}
-        </div>
+        @if($sessions->hasPages())
+            <div class="hlx-card__footer"><x-ui.pagination :paginator="$sessions" /></div>
+        @endif
     @endif
-</div>
+</section>
 
 </x-layouts.app>

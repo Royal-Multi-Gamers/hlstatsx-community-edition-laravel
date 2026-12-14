@@ -4,26 +4,33 @@
     :gameNav="$game"
     activeTab="roles">
 
-@if($roles->isEmpty())
-    <div class="hlx-muted" style="padding:40px; text-align:center;">{{ __('No roles configured for this game.') }}</div>
-@else
-<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr)); gap:12px;">
-    @foreach($roles as $role)
-        @php
-            $img      = asset('hlstatsimg/games/' . $realgame . '/roles/' . strtolower($role->code) . '.png');
-            $fallback = asset('hlstatsimg/games/' . $realgame . '/roles/default.png');
-        @endphp
-        <a href="{{ route('roles.show', [$role->code, 'game' => $game]) }}" style="text-decoration:none;">
-        <div style="background:var(--bg-surface-alt); border:1px solid var(--border); border-radius:var(--border-radius-md); padding:14px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; transition:border-color .15s;"
-             onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border)'">
-            <img src="{{ $img }}" alt="{{ $role->name }}" style="width:56px;height:56px;object-fit:contain;"
-                 onerror="this.onerror=null;this.src='{{ $fallback }}'">
-            <div style="font-size:13px; font-weight:700; color:var(--text-heading);">{{ $role->name }}</div>
-            <div style="font-size:11px; color:var(--text-secondary);">{{ $role->code }}</div>
-        </div>
-        </a>
-    @endforeach
+<div class="hlx-page-head">
+    <div>
+        <h1 class="hlx-page-title">{{ __('Roles') }}</h1>
+    </div>
+    @if($roles->isNotEmpty())
+        <span class="hlx-badge hlx-badge--accent">{{ $roles->count() }}</span>
+    @endif
 </div>
+
+@if($roles->isEmpty())
+    <div class="hlx-card hlx-empty">{{ __('No roles configured for this game.') }}</div>
+@else
+    <div class="hlx-grid" style="grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); --card-gap:12px;">
+        @foreach($roles as $role)
+            @php
+                $img      = asset('hlstatsimg/games/' . $realgame . '/roles/' . strtolower($role->code) . '.png');
+                $fallback = asset('hlstatsimg/games/' . $realgame . '/roles/default.png');
+            @endphp
+            <a href="{{ route('roles.show', [$role->code, 'game' => $game]) }}" class="hlx-tile"
+               style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 10px; text-align:center; text-decoration:none;">
+                <img src="{{ $img }}" alt="" width="56" height="56" loading="lazy" style="object-fit:contain;"
+                     onerror="this.onerror=null;this.src='{{ $fallback }}'">
+                <strong style="color:var(--text-heading);">{{ $role->name }}</strong>
+                <span class="hlx-muted hlx-mono" style="font-size:var(--font-size-xs);">{{ $role->code }}</span>
+            </a>
+        @endforeach
+    </div>
 @endif
 
 </x-layouts.app>

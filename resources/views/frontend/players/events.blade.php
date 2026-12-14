@@ -1,75 +1,60 @@
 <x-layouts.app
-    :title="($player->lastName ?? 'Player') . ' — Events'"
+    :title="($player->lastName ?? __('Player')) . ' — ' . __('Events')"
     :breadcrumb="['HLStatsX' => route('home'), 'Players' => route('players.index', ['game' => $player->game]), $player->lastName => route('players.show', $player->playerId), 'Events' => null]"
     :gameNav="$player->game"
     activeTab="players">
 
-<div style="margin-bottom:16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-    <x-ui.flag :code="$player->flag ?? ''" size="24" />
-    <span style="font-size:18px; font-weight:700; color:var(--text-heading);">{{ $player->lastName }}</span>
-    <span class="hlx-muted" style="font-size:13px;">— {{ __('Event History') }}</span>
-</div>
+@include('frontend.players.partials.history-head', ['active' => 'events', 'subtitle' => __('Event History')])
 
-{{-- Sub-nav --}}
-<div style="margin-bottom:16px; display:flex; gap:6px; flex-wrap:wrap; font-size:12px;">
-    <a href="{{ route('players.show', $player->playerId) }}" class="hlx-link">← {{ __('Back to Profile') }}</a>
-    <span class="hlx-muted">|</span>
-    <span style="color:var(--accent-primary); font-weight:600;">{{ __('Events') }}</span>
-    <span class="hlx-muted">|</span>
-    <a href="{{ route('players.sessions', $player->playerId) }}" class="hlx-link">{{ __('Sessions') }}</a>
-    <span class="hlx-muted">|</span>
-    <a href="{{ route('players.awards', $player->playerId) }}" class="hlx-link">{{ __('Awards') }}</a>
-    <span class="hlx-muted">|</span>
-    <a href="{{ route('players.chat', $player->playerId) }}" class="hlx-link">{{ __('Chat') }}</a>
-</div>
-
-<div class="hlx-surface" style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-    <x-ui.section-title :title="__('Event History')" />
+<section class="hlx-card" aria-labelledby="player-events">
+    <div class="hlx-card__header">
+        <h2 id="player-events" class="hlx-card__title"><x-ui.icon name="activity" /> {{ __('Event History') }}</h2>
+        @if($events->total())
+            <span class="hlx-badge">{{ format_number($events->total()) }}</span>
+        @endif
+    </div>
     @if($events->isEmpty())
-        <div class="hlx-muted" style="padding:16px; font-size:13px;">{{ __('No events found.') }}</div>
+        <div class="hlx-empty">{{ __('No events found.') }}</div>
     @else
-        <table class="hlx-table">
+        <table class="hlx-table hlx-table--stack">
             <thead>
                 <tr>
-                    <th style="width:16%">{{ __('Date') }}</th>
-                    <th style="width:10%; text-align:center;">{{ __('Type') }}</th>
-                    <th>{{ __('Description') }}</th>
-                    <th style="width:22%">{{ __('Server') }}</th>
-                    <th style="width:12%">{{ __('Map') }}</th>
+                    <th scope="col">{{ __('Date') }}</th>
+                    <th scope="col">{{ __('Type') }}</th>
+                    <th scope="col">{{ __('Description') }}</th>
+                    <th scope="col">{{ __('Server') }}</th>
+                    <th scope="col">{{ __('Map') }}</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($events as $ev)
+                    @php
+                        $typeClass = match($ev->eventType) {
+                            'Kill'    => 'hlx-badge--success',
+                            'Death'   => 'hlx-badge--error',
+                            'Connect' => 'hlx-badge--accent',
+                            default   => null,
+                        };
+                    @endphp
                     <tr>
-                        <td class="hlx-muted" style="font-size:11px; white-space:nowrap;">{{ $ev->eventTime }}</td>
-                        <td style="text-align:center;">
-                            @php
-                                $typeColor = match($ev->eventType) {
-                                    'Kill'       => '#4ade80',
-                                    'Death'      => '#f87171',
-                                    'Connect'    => '#60a5fa',
-                                    'Disconnect' => '#94a3b8',
-                                    default      => 'var(--text-secondary)',
-                                };
-                            @endphp
-                            <span style="font-size:10px; font-weight:600; color:{{ $typeColor }}; padding:1px 5px; border:1px solid {{ $typeColor }}; border-radius:3px; white-space:nowrap;">
-                                {{ $ev->eventType }}
+                        <td data-label="{{ __('Date') }}" class="hlx-muted hlx-mono" style="white-space:nowrap;">{{ $ev->eventTime }}</td>
+                        <td data-label="{{ __('Type') }}"><span @class(['hlx-badge', $typeClass])>{{ $ev->eventType }}</span></td>
+                        <td data-primary class="is-wrap">{{ $ev->eventDesc }}</td>
+                        <td data-label="{{ __('Server') }}" class="hlx-muted">
+                            <span class="hlx-row" style="flex-wrap:nowrap;">
+                                <x-ui.game-logo :game="$realgame" :size="14" />
+                                {{ $ev->serverName }}
                             </span>
                         </td>
-                        <td class="hlx-text" style="font-size:12px;">{{ $ev->eventDesc }}</td>
-                        <td class="hlx-muted" style="font-size:11px; white-space:nowrap;">
-                            <x-ui.game-logo :game="$realgame" :size="14" />
-                            {{ $ev->serverName }}
-                        </td>
-                        <td class="hlx-muted" style="font-size:11px;">{{ $ev->map }}</td>
+                        <td data-label="{{ __('Map') }}" class="hlx-muted">{{ $ev->map }}</td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
-        <div style="padding:10px 12px;">
-            {{ $events->links() }}
-        </div>
+        @if($events->hasPages())
+            <div class="hlx-card__footer"><x-ui.pagination :paginator="$events" /></div>
+        @endif
     @endif
-</div>
+</section>
 
 </x-layouts.app>

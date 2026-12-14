@@ -4,42 +4,47 @@
     :gameNav="$game"
     activeTab="actions">
 
-    <p class="hlx-muted" style="margin-bottom:1rem;">
-        From a total of <strong>{{ number_format($total) }}</strong> earned actions
-    </p>
+    <div class="hlx-page-head">
+        <div>
+            <h1 class="hlx-page-title">{{ __('Action Statistics') }}</h1>
+            <p class="hlx-page-subtitle">
+                {!! __('From a total of :count earned actions', ['count' => '<strong>' . format_number($total) . '</strong>']) !!}
+            </p>
+        </div>
+    </div>
 
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-        <table class="hlx-table">
+    <section class="hlx-card" aria-labelledby="actions-list">
+        <div class="hlx-card__header">
+            <h2 id="actions-list" class="hlx-card__title"><x-ui.icon name="target" /> {{ __('Actions') }}</h2>
+        </div>
+        <table class="hlx-table hlx-table--stack">
             <thead>
                 <tr>
-                    <th style="width:40px; text-align:center;">{{ __('Rank') }}</th>
-                    <th>{{ __('Actions') }}</th>
-                    <th style="width:130px; text-align:right;">{{ __('Earned') }}</th>
-                    <th style="width:80px; text-align:right;">{{ __('Reward') }}</th>
+                    <th scope="col">{{ __('Rank') }}</th>
+                    <th scope="col">{{ __('Actions') }}</th>
+                    <th scope="col" class="is-num">{{ __('Earned') }}</th>
+                    <th scope="col" class="is-num">{{ __('Reward') }}</th>
                 </tr>
             </thead>
             <tbody>
                 @php $rank = $actions->firstItem(); @endphp
                 @forelse($actions as $row)
                     <tr>
-                        <td style="text-align:center;" class="hlx-muted">{{ $rank++ }}</td>
-                        <td>
-                            <a href="{{ route('actions.show', [$row->id, 'game' => $game]) }}" class="hlx-link">
-                                {{ $row->description }}
-                            </a>
+                        <td data-label="{{ __('Rank') }}"><span @class(['hlx-rank', 'hlx-rank--' . $rank => $rank <= 3])>{{ $rank++ }}</span></td>
+                        <td data-primary class="is-wrap">
+                            <a href="{{ route('actions.show', [$row->id, 'game' => $game]) }}" class="hlx-link">{{ $row->description }}</a>
                         </td>
-                        <td class="hlx-text" style="text-align:right;">{{ number_format($row->count) }} times</td>
-                        <td class="hlx-text" style="text-align:right;">{{ $row->reward_player }}</td>
+                        <td data-label="{{ __('Earned') }}" class="is-num"><strong>{{ format_number($row->count) }}</strong> {{ __('times') }}</td>
+                        <td data-label="{{ __('Reward') }}" class="is-num">{{ $row->reward_player }}</td>
                     </tr>
                 @empty
-                    <tr>
-                        <td colspan="4" class="hlx-muted" style="text-align:center; padding:20px;">{{ __('No actions found.') }}</td>
-                    </tr>
+                    <tr><td colspan="4" class="hlx-empty">{{ __('No actions found.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>
-    </div>
-
-    <x-ui.pagination :paginator="$actions" />
+        @if($actions->hasPages())
+            <div class="hlx-card__footer"><x-ui.pagination :paginator="$actions" /></div>
+        @endif
+    </section>
 
 </x-layouts.app>

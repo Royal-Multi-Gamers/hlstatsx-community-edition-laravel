@@ -1,185 +1,392 @@
 import './bootstrap';
 
 import Alpine from 'alpinejs';
+import { initNavigation, navigate } from './navigation';
+
 window.Alpine = Alpine;
 
-import Chart from 'chart.js/auto';
-window.Chart = Chart;
+/* Chart.js and Leaflet are only downloaded by pages that show a chart or a
+   map (separate chunks). window.Chart / window.L stay available afterwards
+   for the admin dashboard's own scripts. */
+let chartLoader = null;
+window.hlxLoadChart = () => (chartLoader ??= import('chart.js/auto').then((m) => (window.Chart = m.default)));
 
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
-import markerIcon from 'leaflet/dist/images/marker-icon.png';
-import markerShadow from 'leaflet/dist/images/marker-shadow.png';
-window.L = L;
+let leafletLoader = null;
+function loadLeaflet() {
+    return (leafletLoader ??= Promise.all([
+        import('leaflet'),
+        import('leaflet/dist/images/marker-icon-2x.png'),
+        import('leaflet/dist/images/marker-icon.png'),
+        import('leaflet/dist/images/marker-shadow.png'),
+        import('leaflet/dist/leaflet.css'),
+    ]).then(([leaflet, icon2x, icon, shadow]) => {
+        const L = leaflet.default;
+        // Fix Leaflet icon paths when bundled with Vite
+        delete L.Icon.Default.prototype._getIconUrl;
+        L.Icon.Default.mergeOptions({ iconRetinaUrl: icon2x.default, iconUrl: icon.default, shadowUrl: shadow.default });
+        return (window.L = L);
+    }));
+}
 
-Alpine.start();
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Fix Leaflet icon paths when bundled with Vite
-delete L.Icon.Default.prototype._getIconUrl;
-L.Icon.Default.mergeOptions({
-    iconRetinaUrl: markerIcon2x,
-    iconUrl: markerIcon,
-    shadowUrl: markerShadow,
-});
+/* ------------------------------------------------------------------
+ * Theme colours for canvas libraries.
+ * Theme values may be var()/color-mix() expressions that canvas and
+ * Chart.js cannot parse, so resolve them to rgba through the browser.
+ * ------------------------------------------------------------------ */
+const probeCanvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
 
-/**
- * Initialize a Leaflet world map with server markers.
- */
-window.initServerMap = function (containerId, markers, tileUrl, playerMarkers, centerLat, centerLng, zoom) {
-    const map = L.map(containerId, { scrollWheelZoom: false }).setView([centerLat || 46.6, centerLng || 1.9], zoom || 5);
+export function themeColor(name, alpha = 1) {
+    const probe = document.createElement('span');
+    probe.style.color = `var(${name})`;
+    probe.style.display = 'none';
+    document.body.append(probe);
+    const computed = getComputedStyle(probe).color;
+    probe.remove();
 
-    L.tileLayer(tileUrl || 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors',
-        maxZoom: 18,
-    }).addTo(map);
+    probeCanvas.clearRect(0, 0, 1, 1);
+    probeCanvas.fillStyle = '#000';
+    probeCanvas.fillStyle = computed;
+    probeCanvas.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = probeCanvas.getImageData(0, 0, 1, 1).data;
+    return `rgba(${r}, ${g}, ${b}, ${((a / 255) * alpha).toFixed(3)})`;
+}
 
-    const onlineIcon  = L.divIcon({ className: '', html: '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--status-online);border:2px solid #fff;"></span>' });
-    const offlineIcon = L.divIcon({ className: '', html: '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--status-offline);border:2px solid #fff;"></span>' });
-    const playerIcon  = L.divIcon({ className: '', html: '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#58d9f0;border:1px solid #fff;opacity:0.85;"></span>' });
+function cssValue(name, fallback = '') {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
 
-    markers.forEach(function (m) {
-        const icon = m.online ? onlineIcon : offlineIcon;
-        L.marker([m.lat, m.lng], { icon })
-            .addTo(map)
-            .bindPopup('<strong>' + m.name + '</strong><br>' + m.address);
-    });
-
-    if (playerMarkers && playerMarkers.length) {
-        playerMarkers.forEach(function (p) {
-            L.marker([p.lat, p.lng], { icon: playerIcon })
-                .addTo(map)
-                .bindPopup('<strong>' + p.name + '</strong>' + (p.country ? '<br>' + p.country : ''));
-        });
-    }
-};
-
-/**
- * Initialize a Chart.js activity line chart.
- */
-window.initActivityChart = function (canvasId, labels, data, label) {
-    const ctx = document.getElementById(canvasId);
-    if (!ctx) return;
-
-    const style = getComputedStyle(document.documentElement);
-    const lineColor = style.getPropertyValue('--chart-line').trim() || '#3fb950';
-    const gridColor = style.getPropertyValue('--chart-grid').trim() || '#1e293b';
-
-    new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels,
-            datasets: [{
-                label: label || 'Activity',
-                data,
-                borderColor: lineColor,
-                backgroundColor: lineColor + '22',
-                borderWidth: 1.5,
-                fill: true,
-                tension: 0.3,
-                pointRadius: 2,
-            }],
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-                x: { ticks: { color: '#8b949e', font: { size: 10 }, maxTicksLimit: 12 }, grid: { color: gridColor } },
-                y: { ticks: { color: '#8b949e', font: { size: 10 } }, grid: { color: gridColor }, beginAtZero: true },
-            },
-        },
-    });
-};
-
-window.initSkillChart = function (canvasId, labels, data) {
-    window.initActivityChart(canvasId, labels, data, 'Skill');
-};
-
-function initSidebarNavigation() {
-    const shell = document.getElementById('hlxAppShell');
-    if (!shell) return;
-
-    const sidebar = shell.querySelector('.hlx-app-sidebar');
-    if (!sidebar) return;
-
-    const mobileQuery = window.matchMedia('(max-width: 768px)');
-    const storageKey = 'hlx_nav_collapsed';
-
-    const setCollapsed = (collapsed) => {
-        shell.classList.toggle('hlx-nav-collapsed', collapsed);
-        sidebar.classList.toggle('is-collapsed', collapsed);
-    };
-
-    const setMobileOpen = (open) => {
-        shell.classList.toggle('hlx-nav-open', open);
-        sidebar.classList.toggle('is-open', open);
-    };
-
-    let savedCollapsed = false;
-    try {
-        savedCollapsed = localStorage.getItem(storageKey) === 'true';
-    } catch {
-        savedCollapsed = false;
-    }
-
-    setCollapsed(savedCollapsed);
-    setMobileOpen(false);
-
-    shell.querySelectorAll('[data-nav-collapse-toggle]').forEach((button) => {
-        button.addEventListener('click', () => {
-            const collapsed = !shell.classList.contains('hlx-nav-collapsed');
-            setCollapsed(collapsed);
-            try {
-                localStorage.setItem(storageKey, collapsed ? 'true' : 'false');
-            } catch {
-                // Ignore storage failures (private mode, blocked storage).
-            }
-        });
-    });
-
-    shell.querySelectorAll('[data-nav-mobile-toggle]').forEach((button) => {
-        button.addEventListener('click', () => {
-            setMobileOpen(!shell.classList.contains('hlx-nav-open'));
-        });
-    });
-
-    shell.querySelectorAll('[data-nav-overlay]').forEach((overlay) => {
-        overlay.addEventListener('click', () => setMobileOpen(false));
-    });
-
-    shell.querySelectorAll('.hlx-app-sidebar a, .hlx-app-sidebar form button').forEach((item) => {
-        item.addEventListener('click', () => {
-            if (mobileQuery.matches) {
-                setMobileOpen(false);
-            }
-        });
-    });
-
-    const onViewportChange = (event) => {
-        if (!event.matches) {
-            setMobileOpen(false);
+/** Run `callback` once the element scrolls near the viewport (lazy init). */
+function whenVisible(el, callback) {
+    if (!('IntersectionObserver' in window)) return callback();
+    const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            callback();
         }
-    };
-
-    if (mobileQuery.addEventListener) {
-        mobileQuery.addEventListener('change', onViewportChange);
-    } else {
-        mobileQuery.addListener(onViewportChange);
-    }
+    }, { rootMargin: '200px' });
+    observer.observe(el);
+    return observer;
 }
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSidebarNavigation);
-} else {
-    initSidebarNavigation();
+/* ------------------------------------------------------------------
+ * Toast notifications: hlxToast('message', 'success' | 'error' | 'info')
+ * ------------------------------------------------------------------ */
+window.hlxToast = function (message, type = 'info') {
+    const host = document.querySelector('[data-hlx-toasts]');
+    if (!host) return;
+    const toast = document.createElement('div');
+    toast.className = `hlx-toast hlx-toast--${type}`;
+    toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    toast.textContent = message;
+    host.append(toast);
+    setTimeout(() => toast.remove(), 5000);
+};
+
+/* ------------------------------------------------------------------
+ * Charts:  <div x-data="hlxChart({ type, labels, series, ... })">
+ *            <canvas x-ref="canvas"></canvas></div>
+ * series: [{ label, data, color: '--chart-line', fill: true }]
+ * Colours follow the active theme and are rebuilt when it changes.
+ * ------------------------------------------------------------------ */
+const PALETTE = ['--chart-line', '--chart-line-2', '--chart-line-3', '--accent-primary', '--status-warning', '--status-error', '--accent-tertiary', '--status-info'];
+
+Alpine.data('hlxChart', (config) => ({
+    chart: null,
+    observer: null,
+
+    init() {
+        this.observer = whenVisible(this.$el, () => this.render());
+    },
+
+    destroy() {
+        this.observer?.disconnect?.();
+        this.chart?.destroy();
+    },
+
+    async render() {
+        const Chart = await window.hlxLoadChart();
+        if (!this.$el.isConnected) return; // navigated away while loading
+        this.chart?.destroy();
+        const text = themeColor('--chart-text');
+        const grid = themeColor('--chart-grid');
+        const circular = ['doughnut', 'pie', 'polarArea'].includes(config.type);
+
+        const datasets = (config.series || []).map((serie, index) => {
+            const colorVar = serie.color || PALETTE[index % PALETTE.length];
+            if (circular) {
+                return {
+                    label: serie.label,
+                    data: serie.data,
+                    backgroundColor: serie.data.map((_, i) => themeColor(PALETTE[i % PALETTE.length], 0.85)),
+                    borderColor: themeColor('--bg-surface'),
+                    borderWidth: 2,
+                };
+            }
+            const color = themeColor(colorVar);
+            return {
+                label: serie.label,
+                data: serie.data,
+                type: serie.type,
+                yAxisID: serie.axis,
+                borderColor: color,
+                backgroundColor: config.type === 'bar' || serie.type === 'bar' ? themeColor(colorVar, 0.75) : themeColor(colorVar, 0.12),
+                borderWidth: 2,
+                borderRadius: config.type === 'bar' ? 4 : 0,
+                fill: serie.fill ?? config.type === 'line',
+                tension: 0.35,
+                pointRadius: 0,
+                pointHoverRadius: 4,
+            };
+        });
+
+        const axis = {
+            ticks: { color: text, font: { size: 11 }, maxTicksLimit: 8, autoSkip: true },
+            grid: { color: grid, drawTicks: false },
+            border: { display: false },
+        };
+
+        this.chart = new Chart(this.$refs.canvas, {
+            type: config.type || 'line',
+            data: { labels: config.labels || [], datasets },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: reducedMotion() ? false : { duration: 500 },
+                interaction: { mode: circular ? 'nearest' : 'index', intersect: false },
+                plugins: {
+                    legend: {
+                        display: config.legend ?? (circular || datasets.length > 1),
+                        position: circular ? 'right' : 'bottom',
+                        labels: { color: text, boxWidth: 10, boxHeight: 10, usePointStyle: true },
+                    },
+                    tooltip: {
+                        backgroundColor: themeColor('--bg-tooltip'),
+                        titleColor: themeColor('--text-tooltip'),
+                        bodyColor: themeColor('--text-tooltip'),
+                        borderColor: grid,
+                        borderWidth: 1,
+                        padding: 10,
+                        cornerRadius: 6,
+                    },
+                },
+                scales: circular ? {} : {
+                    x: axis,
+                    y: { ...axis, beginAtZero: config.beginAtZero ?? true, ticks: { ...axis.ticks, precision: 0 } },
+                    ...(config.secondAxis ? { y2: { ...axis, position: 'right', grid: { display: false }, beginAtZero: true, ticks: { ...axis.ticks, precision: 0 } } } : {}),
+                },
+            },
+        });
+    },
+}));
+
+/* ------------------------------------------------------------------
+ * Maps:  <div x-data="hlxMap({ servers, players, tileUrl, lat, lng, zoom })"></div>
+ * ------------------------------------------------------------------ */
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-/**
- * Cookie notice. Only strictly necessary cookies are set by the application,
- * so this banner informs the visitor and records the acknowledgement; nothing
- * on the page is blocked while it is displayed.
- */
+Alpine.data('hlxMap', (config) => ({
+    map: null,
+    observer: null,
+
+    init() {
+        this.observer = whenVisible(this.$el, () => this.render());
+    },
+
+    destroy() {
+        this.observer?.disconnect?.();
+        this.map?.remove();
+    },
+
+    async render() {
+        const L = await loadLeaflet();
+        if (!this.$el.isConnected) return;
+        this.map = L.map(this.$el, { scrollWheelZoom: false }).setView([config.lat ?? 46.6, config.lng ?? 1.9], config.zoom ?? 5);
+
+        L.tileLayer(config.tileUrl || 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 18,
+        }).addTo(this.map);
+
+        const dot = (variable) => L.divIcon({ className: '', iconSize: [12, 12], html: `<span class="hlx-map-dot" style="background:var(${variable})"></span>` });
+        const online = dot('--status-online');
+        const offline = dot('--status-offline');
+        const player = L.divIcon({ className: '', iconSize: [8, 8], html: '<span class="hlx-map-dot hlx-map-dot--player"></span>' });
+
+        (config.players || []).forEach((p) => {
+            L.marker([p.lat, p.lng], { icon: player })
+                .addTo(this.map)
+                .bindPopup(`<strong>${escapeHtml(p.name)}</strong>${p.country ? '<br>' + escapeHtml(p.country) : ''}`);
+        });
+
+        (config.servers || []).forEach((s) => {
+            L.marker([s.lat, s.lng], { icon: s.online ? online : offline, zIndexOffset: 1000 })
+                .addTo(this.map)
+                .bindPopup(`<strong>${escapeHtml(s.name)}</strong><br>${escapeHtml(s.address)}`);
+        });
+    },
+}));
+
+/* ------------------------------------------------------------------
+ * Animated number:  <span x-data="hlxCount(12345)">12,345</span>
+ * ------------------------------------------------------------------ */
+Alpine.data('hlxCount', (target) => ({
+    init() {
+        const end = Number(target) || 0;
+        if (reducedMotion() || end === 0) return;
+        const format = new Intl.NumberFormat(document.documentElement.lang || undefined);
+        const start = performance.now();
+        const duration = 700;
+        const tick = (now) => {
+            const progress = Math.min(1, (now - start) / duration);
+            this.$el.textContent = format.format(Math.round(end * (1 - Math.pow(1 - progress, 3))));
+            if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    },
+}));
+
+/* ------------------------------------------------------------------
+ * Polling: refreshes `data` from `url` every `interval` seconds while
+ * the tab is visible and the component is on the page.
+ *   <div x-data="hlxPoll('/api/v1/live/servers', 30, @js($initial))">
+ * ------------------------------------------------------------------ */
+Alpine.data('hlxPoll', (url, interval = 30, initial = {}) => ({
+    data: initial,
+    loading: false,
+    failed: false,
+    timer: null,
+
+    init() {
+        this.onVisibility = () => {
+            if (document.hidden) {
+                this.stop();
+            } else {
+                this.refresh();
+                this.start();
+            }
+        };
+        document.addEventListener('visibilitychange', this.onVisibility);
+        this.start();
+    },
+
+    destroy() {
+        this.stop();
+        document.removeEventListener('visibilitychange', this.onVisibility);
+    },
+
+    start() {
+        this.stop();
+        this.timer = setInterval(() => this.refresh(), Math.max(10, interval) * 1000);
+    },
+
+    stop() {
+        clearInterval(this.timer);
+        this.timer = null;
+    },
+
+    async refresh() {
+        if (this.loading || document.hidden) return;
+        this.loading = true;
+        try {
+            const response = await fetch(url, { headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error(response.status);
+            this.data = await response.json();
+            this.failed = false;
+        } catch {
+            this.failed = true;
+        } finally {
+            this.loading = false;
+        }
+    },
+
+    server(id) {
+        return (this.data.servers || []).find((s) => s.id === id) || {};
+    },
+}));
+
+/* ------------------------------------------------------------------
+ * Global search with instant suggestions (debounced, cancellable).
+ * ------------------------------------------------------------------ */
+Alpine.data('hlxSearch', (endpoint, searchPage) => ({
+    q: '',
+    open: false,
+    loading: false,
+    error: false,
+    results: { players: [], clans: [], servers: [] },
+    active: -1,
+    timer: null,
+    controller: null,
+
+    get items() {
+        return [...this.results.players, ...this.results.clans, ...this.results.servers];
+    },
+
+    input() {
+        clearTimeout(this.timer);
+        this.active = -1;
+        if (this.q.trim().length < 2) {
+            this.controller?.abort();
+            this.results = { players: [], clans: [], servers: [] };
+            this.loading = false;
+            this.open = false;
+            return;
+        }
+        this.loading = true;
+        this.open = true;
+        this.timer = setTimeout(() => this.fetch(), 250);
+    },
+
+    async fetch() {
+        this.controller?.abort();
+        this.controller = new AbortController();
+        try {
+            const response = await fetch(`${endpoint}?q=${encodeURIComponent(this.q.trim())}`, {
+                headers: { Accept: 'application/json' },
+                signal: this.controller.signal,
+            });
+            if (!response.ok) throw new Error(response.status);
+            this.results = await response.json();
+            this.error = false;
+        } catch (error) {
+            if (error.name === 'AbortError') return;
+            this.error = true;
+        }
+        this.loading = false;
+    },
+
+    move(step) {
+        if (!this.items.length) return;
+        this.open = true;
+        this.active = (this.active + step + this.items.length) % this.items.length;
+    },
+
+    go(url) {
+        this.open = false;
+        this.q = '';
+        this.$dispatch('hlx-close-menus');
+        navigate(url);
+    },
+
+    submit() {
+        const item = this.items[this.active];
+        if (item) return this.go(item.url);
+        if (this.q.trim()) this.go(`${searchPage}?q=${encodeURIComponent(this.q.trim())}`);
+    },
+
+    index(group, i) {
+        const offsets = { players: 0, clans: this.results.players.length, servers: this.results.players.length + this.results.clans.length };
+        return offsets[group] + i;
+    },
+}));
+
+/* ------------------------------------------------------------------
+ * Cookie notice. Only strictly necessary cookies are set by the
+ * application, so the banner informs and records the acknowledgement.
+ * ------------------------------------------------------------------ */
 function initCookieBanner() {
     const banner = document.querySelector('[data-cookie-banner]');
     if (!banner) return;
@@ -187,11 +394,7 @@ function initCookieBanner() {
     const cookieName = 'hlx_consent';
     const maxAge = 60 * 60 * 24 * 180; // 180 days
 
-    const hasConsent = document.cookie
-        .split('; ')
-        .some((entry) => entry.startsWith(cookieName + '='));
-
-    if (!hasConsent) {
+    if (!document.cookie.split('; ').some((entry) => entry.startsWith(cookieName + '='))) {
         banner.hidden = false;
     }
 
@@ -203,17 +406,20 @@ function initCookieBanner() {
         });
     });
 
-    // Footer link that lets the visitor read the notice again.
-    document.querySelectorAll('[data-cookie-reopen]').forEach((link) => {
-        link.addEventListener('click', (event) => {
-            event.preventDefault();
-            banner.hidden = false;
-        });
+    // Footer link lets the visitor read the notice again (delegated: the
+    // footer link may be re-rendered by page navigation).
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('[data-cookie-reopen]')) return;
+        event.preventDefault();
+        banner.hidden = false;
     });
 }
 
+Alpine.start();
+
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCookieBanner);
+    document.addEventListener('DOMContentLoaded', () => { initCookieBanner(); initNavigation(); });
 } else {
     initCookieBanner();
+    initNavigation();
 }

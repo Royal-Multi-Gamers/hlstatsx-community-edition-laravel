@@ -1,26 +1,19 @@
 <x-layouts.admin title="Voice Servers">
-    <div style="margin-bottom:12px; text-align:right;">
-        <a href="{{ route('admin.voicecomm.create') }}" class="hlx-btn-gold">+ Add Voice Server</a>
-    </div>
+    <x-slot:actions><a href="{{ route('admin.voicecomm.create') }}" class="hlx-btn hlx-btn--primary"><x-ui.icon name="plus" /> {{ __('Add Voice Server') }}</a></x-slot:actions>
 
-    @if(session('success'))
-        <div style="background:var(--bg-surface-alt); border:1px solid var(--border); border-radius:var(--border-radius-sm); padding:8px 12px; margin-bottom:12px; font-size:var(--font-size-sm); color:#4ade80;">
-            {{ session('success') }}
-        </div>
-    @endif
 
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
+    <div class="hlx-card hlx-table-wrap">
         <table class="hlx-table">
             <thead>
                 <tr>
                     <th style="width:40px;">ID</th>
-                    <th style="width:80px;">Type</th>
-                    <th>Name</th>
-                    <th>Address / Guild ID</th>
-                    <th style="width:70px;">UDP Port</th>
-                    <th style="width:80px;">Query Port</th>
-                    <th>Notes</th>
-                    <th style="width:100px;">Actions</th>
+                    <th style="width:80px;">{{ __('Type') }}</th>
+                    <th>{{ __('Name') }}</th>
+                    <th>{{ __('Address / Guild ID') }}</th>
+                    <th style="width:70px;">{{ __('UDP Port') }}</th>
+                    <th style="width:80px;">{{ __('Query Port') }}</th>
+                    <th>{{ __('Notes') }}</th>
+                    <th style="width:100px;">{{ __('Actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -58,16 +51,16 @@
                         </td>
                         <td class="hlx-muted" style="font-size:11px;">{{ $server->descr }}</td>
                         <td style="white-space:nowrap;">
-                            <a href="{{ route('admin.voicecomm.edit', $server->serverId) }}" class="hlx-link" style="margin-right:8px;">Edit</a>
+                            <a href="{{ route('admin.voicecomm.edit', $server->serverId) }}" class="hlx-link" style="margin-right:8px;">{{ __('Edit') }}</a>
                             <form action="{{ route('admin.voicecomm.destroy', $server->serverId) }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete {{ addslashes($server->name) }}?')">
                                 @csrf @method('DELETE')
-                                <button type="submit" style="background:none; border:none; color:var(--status-offline); cursor:pointer; font-size:var(--font-size-sm); padding:0;">Delete</button>
+                                <button type="submit" class="hlx-link-btn is-danger">{{ __('Delete') }}</button>
                             </form>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="8" class="hlx-muted" style="text-align:center; padding:20px;">No voice servers configured.</td>
+                        <td colspan="8" class="hlx-muted" style="text-align:center; padding:20px;">{{ __('No voice servers configured.') }}</td>
                     </tr>
                 @endforelse
             </tbody>

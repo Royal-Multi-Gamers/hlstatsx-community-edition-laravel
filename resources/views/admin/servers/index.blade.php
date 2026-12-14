@@ -1,11 +1,9 @@
 <x-layouts.admin title="Servers">
-    <div style="margin-bottom:12px; text-align:right;">
-        <a href="{{ route('admin.servers.create') }}" class="hlx-btn-gold">+ Add Server</a>
-    </div>
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
+    <x-slot:actions><a href="{{ route('admin.servers.create') }}" class="hlx-btn hlx-btn--primary"><x-ui.icon name="plus" /> {{ __('Add Server') }}</a></x-slot:actions>
+    <div class="hlx-card hlx-table-wrap">
         <table class="hlx-table">
             <thead>
-                <tr><th>ID</th><th>Name</th><th>Address</th><th>Game</th><th>Actions</th></tr>
+                <tr><th>ID</th><th>{{ __('Name') }}</th><th>{{ __('Address') }}</th><th>{{ __('Game') }}</th><th>{{ __('Actions') }}</th></tr>
             </thead>
             <tbody>
                 @forelse($servers as $server)
@@ -15,16 +13,16 @@
                         <td class="hlx-muted" style="font-family:var(--font-family-mono); font-size:var(--font-size-sm);">{{ $server->full_address }}</td>
                         <td class="hlx-text">{{ $server->game }}</td>
                         <td style="white-space:nowrap;">
-                            <a href="{{ route('admin.servers.edit', $server->serverId) }}" class="hlx-link" style="margin-right:8px;">Edit</a>
+                            <a href="{{ route('admin.servers.edit', $server->serverId) }}" class="hlx-link" style="margin-right:8px;">{{ __('Edit') }}</a>
                             <form action="{{ route('admin.servers.destroy', $server->serverId) }}" method="POST" style="display:inline;"
                                   onsubmit="return confirm('Supprimer le serveur {{ addslashes($server->name) }} ?\n\n⚠ Toutes les données liées (config, événements) seront définitivement supprimées.')">
                                 @csrf @method('DELETE')
-                                <button type="submit" style="background:none; border:none; color:var(--status-offline); cursor:pointer; font-size:var(--font-size-sm); padding:0;">Delete</button>
+                                <button type="submit" class="hlx-link-btn is-danger">{{ __('Delete') }}</button>
                             </form>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="hlx-muted" style="text-align:center; padding:20px;">No servers configured.</td></tr>
+                    <tr><td colspan="6" class="hlx-muted" style="text-align:center; padding:20px;">{{ __('No servers configured.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>

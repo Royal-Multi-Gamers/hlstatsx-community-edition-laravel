@@ -87,6 +87,27 @@ class SteamService
         });
     }
 
+    /**
+     * Avatars already cached by getAvatar(), keyed by playerId. Never calls
+     * Steam, so ranking lists stay fast; players whose profile has not been
+     * viewed recently simply have no avatar yet.
+     */
+    public function cachedAvatars(iterable $playerIds): array
+    {
+        $avatars = [];
+        $uniqueIds = \Illuminate\Support\Facades\DB::table('hlstats_PlayerUniqueIds')
+            ->whereIn('playerId', collect($playerIds)->all())
+            ->pluck('uniqueId', 'playerId');
+
+        foreach ($uniqueIds as $playerId => $uniqueId) {
+            if ($url = Cache::get('steam.avatar.' . $this->steamId32to64((string) $uniqueId))) {
+                $avatars[$playerId] = $url;
+            }
+        }
+
+        return $avatars;
+    }
+
     public function steamId32to64(string $steamId32): string
     {
         // Full format: STEAM_X:Y:Z

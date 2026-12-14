@@ -2,78 +2,125 @@
     :title="__('Help') . ' — ' . config('services.hlstats.site_name')"
     :breadcrumb="['HLStatsX' => route('home'), __('Help') => null]">
 
-<div style="max-width:760px; margin:0 auto; line-height:1.7;">
-
-<x-ui.section-title :title="__('About HLStatsX')" />
-<div style="margin-bottom:24px;">
-    <p>{{ __('HLStatsX is a real-time stats tracking system for Half-Life and Source engine games. All statistics are generated in real time from game server logs.') }}</p>
+<div class="hlx-page-head">
+    <div>
+        <h1 class="hlx-page-title">{{ __('Help') }}</h1>
+        <p class="hlx-page-subtitle">{{ __('About HLStatsX') }}</p>
+    </div>
 </div>
 
-<x-ui.section-title :title="__('Navigation')" />
-<div style="margin-bottom:24px;">
-    <table class="hlx-table" style="font-size:12px;">
-        <thead><tr>
-            <th>{{ __('Section') }}</th>
-            <th>{{ __('Description') }}</th>
-        </tr></thead>
-        <tbody>
-            <tr><td><a href="{{ route('home') }}" class="hlx-link">{{ __('Home') }}</a></td><td>{{ __('Overview and general statistics') }}</td></tr>
-            <tr><td><a href="{{ route('players.index') }}" class="hlx-link">{{ __('Players') }}</a></td><td>{{ __('Ranked player list with kills, deaths, skill rating') }}</td></tr>
-            <tr><td><a href="{{ route('clans.index') }}" class="hlx-link">{{ __('Clans') }}</a></td><td>{{ __('Clan rankings and member stats') }}</td></tr>
-            <tr><td><a href="{{ route('maps.index') }}" class="hlx-link">{{ __('Maps') }}</a></td><td>{{ __('Map popularity and kill statistics') }}</td></tr>
-            <tr><td><a href="{{ route('weapons.index') }}" class="hlx-link">{{ __('Weapons') }}</a></td><td>{{ __('Weapon usage and efficiency') }}</td></tr>
-            <tr><td><a href="{{ route('awards.index') }}" class="hlx-link">{{ __('Awards') }}</a></td><td>{{ __('Daily/global awards, ranks and ribbons') }}</td></tr>
-            <tr><td><a href="{{ route('servers.index') }}" class="hlx-link">{{ __('Servers') }}</a></td><td>{{ __('Active server status and info') }}</td></tr>
-            <tr><td><a href="{{ route('countries.index') }}" class="hlx-link">{{ __('Countries') }}</a></td><td>{{ __('Player statistics grouped by country') }}</td></tr>
-            <tr><td><a href="{{ route('chat.index') }}" class="hlx-link">{{ __('Chat') }}</a></td><td>{{ __('In-game chat log') }}</td></tr>
-            <tr><td><a href="{{ route('bans.index') }}" class="hlx-link">{{ __('Bans') }}</a></td><td>{{ __('Player ban list') }}</td></tr>
-        </tbody>
-    </table>
-</div>
+<div class="hlx-stack" style="line-height:1.7;">
 
-<x-ui.section-title :title="__('Skill Rating')" />
-<div style="margin-bottom:24px;">
-    <p>{{ __('The skill rating is a dynamic score that increases when you get kills and decreases when you die. Kills against stronger opponents give more points; kills against weaker opponents give fewer points.') }}</p>
-</div>
+    <section class="hlx-card" aria-labelledby="help-about">
+        <div class="hlx-card__header">
+            <h2 id="help-about" class="hlx-card__title"><x-ui.icon name="help" /> {{ __('About HLStatsX') }}</h2>
+        </div>
+        <div class="hlx-card__body">
+            <p>{{ __('HLStatsX is a real-time stats tracking system for Half-Life and Source engine games. All statistics are generated in real time from game server logs.') }}</p>
+        </div>
+    </section>
 
-<x-ui.section-title :title="__('Player Account')" />
-<div style="margin-bottom:24px;">
-    <p>{{ __('An account lets you edit your public profile and manage your data. It is linked to your Steam account: no password to create.') }}</p>
+    <section class="hlx-card" aria-labelledby="help-nav">
+        <div class="hlx-card__header">
+            <h2 id="help-nav" class="hlx-card__title"><x-ui.icon name="menu" /> {{ __('Navigation') }}</h2>
+        </div>
+        <table class="hlx-table hlx-table--stack">
+            <thead>
+                <tr>
+                    <th scope="col">{{ __('Section') }}</th>
+                    <th scope="col">{{ __('Description') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach([
+                    ['home',      route('home'),           __('Home'),      __('Overview and general statistics')],
+                    ['users',     route('players.index'),  __('Players'),   __('Ranked player list with kills, deaths, skill rating')],
+                    ['shield',    route('clans.index'),    __('Clans'),     __('Clan rankings and member stats')],
+                    ['map',       route('maps.index'),     __('Maps'),      __('Map popularity and kill statistics')],
+                    ['crosshair', route('weapons.index'),  __('Weapons'),   __('Weapon usage and efficiency')],
+                    ['trophy',    route('awards.index'),   __('Awards'),    __('Daily/global awards, ranks and ribbons')],
+                    ['server',    route('servers.index'),  __('Servers'),   __('Active server status and info')],
+                    ['globe',     route('countries.index'), __('Countries'), __('Player statistics grouped by country')],
+                    ['chat',      route('chat.index'),     __('Chat'),      __('In-game chat log')],
+                    ['ban',       route('bans.index'),     __('Bans'),      __('Player ban list')],
+                ] as [$icon, $url, $label, $desc])
+                    <tr>
+                        <td data-primary><a href="{{ $url }}" class="hlx-link hlx-row" style="flex-wrap:nowrap;"><x-ui.icon :name="$icon" /> {{ $label }}</a></td>
+                        <td data-label="{{ __('Description') }}" class="is-wrap">{{ $desc }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </section>
 
-    <h3 style="margin:16px 0 6px; color:var(--text-heading); font-size:14px;">{{ __('Create your account') }}</h3>
-    <ol style="margin:0 0 0 20px;">
-        <li>{!! __('Click :link and sign in on the Steam website.', ['link' => '<a href="' . e(route('steam.login')) . '" class="hlx-link">' . e(__('Steam Login')) . '</a>']) !!}</li>
-        <li>{{ __('On your first sign-in, enter an e-mail address in My Account.') }}</li>
-        <li>{{ __('Click the confirmation link you receive by e-mail. Your account is then unlocked.') }}</li>
-    </ol>
-    <p class="hlx-muted" style="font-size:12px; margin-top:6px;">{{ __('Your statistics are found automatically from your Steam ID, on every server. If no profile appears, play at least once on one of our servers.') }}</p>
+    <section class="hlx-card" aria-labelledby="help-skill">
+        <div class="hlx-card__header">
+            <h2 id="help-skill" class="hlx-card__title"><x-ui.icon name="chart" /> {{ __('Skill Rating') }}</h2>
+        </div>
+        <div class="hlx-card__body">
+            <p>{{ __('The skill rating is a dynamic score that increases when you get kills and decreases when you die. Kills against stronger opponents give more points; kills against weaker opponents give fewer points.') }}</p>
+        </div>
+    </section>
 
-    <h3 style="margin:16px 0 6px; color:var(--text-heading); font-size:14px;">{{ __('Delete your account and data') }}</h3>
-    <ol style="margin:0 0 0 20px;">
-        <li>{!! __('Go to :link (signed in, with a confirmed e-mail).', ['link' => '<a href="' . e(route('account.index')) . '" class="hlx-link">' . e(__('My Account')) . '</a>']) !!}</li>
-        <li>{{ __('In "Delete my account", click "Send the confirmation e-mail".') }}</li>
-        <li>{{ __('Open the link received by e-mail (valid for 60 minutes) and confirm with "Delete permanently".') }}</li>
-    </ol>
-    <p class="hlx-muted" style="font-size:12px; margin-top:6px;">{{ __('This deletes your account and all your statistics on every server: profile, kills, chat, names, history and awards. It cannot be undone. Bans are kept. If you play again on our servers, a new statistics profile will be created.') }}</p>
-</div>
+    <section class="hlx-card" aria-labelledby="help-account">
+        <div class="hlx-card__header">
+            <h2 id="help-account" class="hlx-card__title"><x-ui.icon name="user" /> {{ __('Player Account') }}</h2>
+        </div>
+        <div class="hlx-card__body hlx-stack" style="--card-gap:10px;">
+            <p>{{ __('An account lets you edit your public profile and manage your data. It is linked to your Steam account: no password to create.') }}</p>
 
-<x-ui.section-title :title="__('In-game Commands')" />
-<div style="margin-bottom:24px;">
-    <p>{{ __('You can type the following commands in the game chat (prefix with ! or say):') }}</p>
-    <table class="hlx-table" style="font-size:12px;">
-        <thead><tr>
-            <th>{{ __('Command') }}</th>
-            <th>{{ __('Description') }}</th>
-        </tr></thead>
-        <tbody>
-            <tr><td><code>!statsme</code></td><td>{{ __('Show your own stats in chat') }}</td></tr>
-            <tr><td><code>!stats</code></td><td>{{ __('Show top 5 players') }}</td></tr>
-            <tr><td><code>!rank</code></td><td>{{ __('Show your current rank') }}</td></tr>
-            <tr><td><code>!session</code></td><td>{{ __('Show your current session stats') }}</td></tr>
-            <tr><td><code>!top10</code></td><td>{{ __('Show top 10 players') }}</td></tr>
-        </tbody>
-    </table>
-</div>
+            <div>
+                <h3 style="margin:0 0 6px; color:var(--text-heading); font-size:var(--font-size-base);">{{ __('Create your account') }}</h3>
+                <ol style="margin:0 0 0 20px; list-style:decimal;">
+                    <li>{!! __('Click :link and sign in on the Steam website.', ['link' => '<a href="' . e(route('steam.login')) . '" class="hlx-link">' . e(__('Steam Login')) . '</a>']) !!}</li>
+                    <li>{{ __('On your first sign-in, enter an e-mail address in My Account.') }}</li>
+                    <li>{{ __('Click the confirmation link you receive by e-mail. Your account is then unlocked.') }}</li>
+                </ol>
+                <p class="hlx-muted" style="font-size:var(--font-size-sm); margin-top:6px;">{{ __('Your statistics are found automatically from your Steam ID, on every server. If no profile appears, play at least once on one of our servers.') }}</p>
+            </div>
+
+            <div>
+                <h3 style="margin:0 0 6px; color:var(--text-heading); font-size:var(--font-size-base);">{{ __('Delete your account and data') }}</h3>
+                <ol style="margin:0 0 0 20px; list-style:decimal;">
+                    <li>{!! __('Go to :link (signed in, with a confirmed e-mail).', ['link' => '<a href="' . e(route('account.index')) . '" class="hlx-link">' . e(__('My Account')) . '</a>']) !!}</li>
+                    <li>{{ __('In "Delete my account", click "Send the confirmation e-mail".') }}</li>
+                    <li>{{ __('Open the link received by e-mail (valid for 60 minutes) and confirm with "Delete permanently".') }}</li>
+                </ol>
+                <div class="hlx-alert hlx-alert--warning" style="margin-top:8px; font-size:var(--font-size-sm);">{{ __('This deletes your account and all your statistics on every server: profile, kills, chat, names, history and awards. It cannot be undone. Bans are kept. If you play again on our servers, a new statistics profile will be created.') }}</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hlx-card" aria-labelledby="help-commands">
+        <div class="hlx-card__header">
+            <h2 id="help-commands" class="hlx-card__title"><x-ui.icon name="chat" /> {{ __('In-game Commands') }}</h2>
+        </div>
+        <div class="hlx-card__body" style="padding-bottom:0;">
+            <p>{{ __('You can type the following commands in the game chat (prefix with ! or say):') }}</p>
+        </div>
+        <table class="hlx-table hlx-table--stack">
+            <thead>
+                <tr>
+                    <th scope="col">{{ __('Command') }}</th>
+                    <th scope="col">{{ __('Description') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach([
+                    '!statsme' => __('Show your own stats in chat'),
+                    '!stats'   => __('Show top 5 players'),
+                    '!rank'    => __('Show your current rank'),
+                    '!session' => __('Show your current session stats'),
+                    '!top10'   => __('Show top 10 players'),
+                ] as $cmd => $desc)
+                    <tr>
+                        <td data-primary><code class="hlx-mono">{{ $cmd }}</code></td>
+                        <td data-label="{{ __('Description') }}" class="is-wrap">{{ $desc }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </section>
 
 </div>
 

@@ -50,6 +50,7 @@ class AdminThemeController extends Controller
             'colors.*'          => ['string', 'max:128', 'regex:/^[^<>{};@\\\\`]+$/'],
             'typography.*'      => ['string', 'max:128', 'regex:/^[^<>{};@\\\\`]+$/'],
             'layout.*'          => ['string', 'max:128', 'regex:/^[^<>{};@\\\\`]+$/'],
+            'components.*'      => ['string', 'max:128', 'regex:/^[^<>{};@\\\\`]+$/'],
         ]);
 
         $existing = $this->themes->load($slug);

@@ -19,6 +19,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Option extends Model
 {
@@ -30,6 +31,15 @@ class Option extends Model
 
     protected $fillable = ['keyname', 'value'];
 
+    /** Shared cache key: every page reads options, so they are kept out of the DB round-trip. */
+    public const CACHE_KEY = 'hlstats_options';
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => static::flushCache());
+        static::deleted(fn () => static::flushCache());
+    }
+
     /** In-process cache — populated with a single SELECT * on first access. */
     private static array $_cache = [];
     private static bool  $_loaded = false;
@@ -37,7 +47,8 @@ class Option extends Model
     public static function get(string $key, mixed $default = null): mixed
     {
         if (!self::$_loaded) {
-            self::$_cache  = static::all()->pluck('value', 'keyname')->all();
+            // shortcut: writes made outside Eloquent (daemon, raw DB::table) show up after the 10 min TTL.
+            self::$_cache  = Cache::remember(self::CACHE_KEY, 600, fn () => static::all()->pluck('value', 'keyname')->all());
             self::$_loaded = true;
         }
 
@@ -53,6 +64,7 @@ class Option extends Model
     /** Force a reload on next get() — useful in tests or after bulk imports. */
     public static function flushCache(): void
     {
+        Cache::forget(self::CACHE_KEY);
         self::$_loaded = false;
         self::$_cache  = [];
     }

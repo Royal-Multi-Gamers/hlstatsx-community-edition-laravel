@@ -4,45 +4,51 @@
     :gameNav="$game"
     activeTab="chat">
 
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-        <table class="hlx-table">
+    <div class="hlx-page-head">
+        <div>
+            <h1 class="hlx-page-title">{{ __('Chat Log') }}</h1>
+        </div>
+    </div>
+
+    <section class="hlx-card" aria-labelledby="chat-list">
+        <div class="hlx-card__header">
+            <h2 id="chat-list" class="hlx-card__title"><x-ui.icon name="chat" /> {{ __('Message') }}</h2>
+        </div>
+        <table class="hlx-table hlx-table--stack">
             <thead>
                 <tr>
-                    <th style="width:140px;">{{ __('Date') }}</th>
-                    <th style="width:200px;">{{ __('Player') }}</th>
-                    <th>{{ __('Message') }}</th>
-                    <th style="width:80px;">{{ __('Type') }}</th>
+                    <th scope="col" style="width:160px;">{{ __('Date') }}</th>
+                    <th scope="col" style="width:200px;">{{ __('Player') }}</th>
+                    <th scope="col">{{ __('Message') }}</th>
+                    <th scope="col" style="width:80px;">{{ __('Type') }}</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($messages as $msg)
                     <tr>
-                        <td class="hlx-muted" style="font-family:var(--font-family-mono); font-size:var(--font-size-sm); white-space:nowrap;">
+                        <td data-label="{{ __('Date') }}" class="hlx-mono hlx-muted" style="font-size:var(--font-size-sm); white-space:nowrap;">
                             {{ \Carbon\Carbon::parse($msg->eventTime)->format('Y-m-d H:i:s') }}
                         </td>
-                        <td>
+                        <td data-primary>
                             @if($msg->player)
                                 <x-ui.player-link :player="$msg->player" />
                             @else
-                                <span class="hlx-muted">Unknown</span>
+                                <span class="hlx-muted">{{ __('Unknown') }}</span>
                             @endif
                         </td>
-                        <td class="hlx-text" style="word-break:break-word; max-width:600px;">
-                            {{ $msg->message }}
-                        </td>
-                        <td class="hlx-muted" style="font-size:var(--font-size-sm);">
-                            {{ $msg->messageMode ? 'Team' : 'All' }}
+                        <td data-label="{{ __('Message') }}" class="is-wrap" style="word-break:break-word;">{{ $msg->message }}</td>
+                        <td data-label="{{ __('Type') }}">
+                            <span @class(['hlx-badge', 'hlx-badge--accent' => $msg->messageMode])>{{ $msg->messageMode ? __('Team') : __('All') }}</span>
                         </td>
                     </tr>
                 @empty
-                    <tr>
-                        <td colspan="4" class="hlx-muted" style="text-align:center; padding:20px;">No chat messages found.</td>
-                    </tr>
+                    <tr><td colspan="4" class="hlx-empty">{{ __('No chat messages found.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>
-    </div>
-
-    <x-ui.pagination :paginator="$messages" />
+        @if($messages->hasPages())
+            <div class="hlx-card__footer"><x-ui.pagination :paginator="$messages" /></div>
+        @endif
+    </section>
 
 </x-layouts.app>

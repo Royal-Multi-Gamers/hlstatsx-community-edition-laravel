@@ -69,7 +69,8 @@ class ThemeService
     {
         $lines = [];
 
-        foreach (['colors', 'typography', 'layout'] as $section) {
+        // Missing keys fall back to the defaults declared in resources/css/app.css (:root).
+        foreach (['colors', 'typography', 'layout', 'components'] as $section) {
             foreach ($theme[$section] ?? [] as $key => $value) {
                 if (! is_scalar($value)) {
                     continue;

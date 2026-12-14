@@ -3,78 +3,72 @@
     :breadcrumb="['HLStatsX' => route('home'), 'Voice Servers' => route('voicecomm.index'), $server->name => null]"
     activeTab="voicecomm">
 
-    <div style="max-width:700px;">
+    <div class="hlx-page-head">
+        <div class="hlx-row" style="flex-wrap:nowrap; min-width:0;">
+            @if($group && $group['avatar'])
+                <img src="{{ $group['avatar'] }}" alt="" class="hlx-avatar hlx-avatar--lg" width="64" height="64" style="border-radius:var(--border-radius-md); object-fit:cover;">
+            @endif
+            <div style="min-width:0;">
+                <h1 class="hlx-page-title">{{ $group['name'] ?? $server->name }}</h1>
+                @if($group && $group['headline'])
+                    <p class="hlx-page-subtitle">{{ $group['headline'] }}</p>
+                @endif
+            </div>
+        </div>
+        <div class="hlx-row">
+            @if($group && $group['url'])
+                <a href="https://steamcommunity.com/groups/{{ $group['url'] }}" target="_blank" rel="noopener noreferrer" class="hlx-btn hlx-btn--primary hlx-btn--sm" data-no-spa>
+                    <x-ui.icon name="external" /> {{ __('View on Steam') }}
+                </a>
+            @endif
+            <a href="{{ route('voicecomm.index') }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Back to Voice Servers') }}</a>
+        </div>
+    </div>
+
+    <div class="hlx-stack">
 
         @if($error)
-            <div style="background:rgba(240,71,71,.12); border:1px solid #f04747; border-radius:var(--border-radius-md); padding:14px 18px; color:#f04747; margin-bottom:20px; font-size:var(--font-size-sm);">
-                ⚠️ {{ $error }}
-            </div>
+            <div class="hlx-alert hlx-alert--error" role="alert">{{ $error }}</div>
         @endif
 
         @if($group)
-        {{-- Group Header --}}
-        <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px; padding:16px; background:var(--bg-widget); border:1px solid var(--border); border-radius:var(--border-radius-md);">
-            @if($group['avatar'])
-                <img src="{{ $group['avatar'] }}" alt="Group Avatar"
-                     style="width:80px; height:80px; border-radius:4px; flex-shrink:0; object-fit:cover;">
-            @else
-                <div style="width:80px; height:80px; border-radius:4px; background:var(--bg-body); display:flex; align-items:center; justify-content:center; font-size:32px; flex-shrink:0;">🎮</div>
-            @endif
-            <div style="flex:1; min-width:0;">
-                <div style="font-size:20px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">
-                    {{ $group['name'] }}
-                </div>
-                @if($group['headline'])
-                    <div style="font-size:var(--font-size-sm); color:var(--text-secondary); margin-bottom:8px;">
-                        {{ $group['headline'] }}
+            {{-- Stats --}}
+            <section class="hlx-grid hlx-grid--stats" aria-label="{{ __('Members') }}">
+                @foreach([
+                    ['icon' => 'users',   'label' => __('Members'), 'value' => $group['memberCount'],   'color' => 'var(--text-heading)'],
+                    ['icon' => 'signal',  'label' => __('Online'),  'value' => $group['membersOnline'], 'color' => 'var(--status-success)'],
+                    ['icon' => 'gamepad', 'label' => __('In-Game'), 'value' => $group['membersInGame'], 'color' => 'var(--accent-primary)'],
+                    ['icon' => 'chat',    'label' => __('In Chat'), 'value' => $group['membersInChat'], 'color' => 'var(--status-warning)'],
+                ] as $stat)
+                    <div class="hlx-stat">
+                        <span class="hlx-stat__icon" style="color:{{ $stat['color'] }};"><x-ui.icon :name="$stat['icon']" /></span>
+                        <div>
+                            <div class="hlx-stat__value">{{ format_number($stat['value']) }}</div>
+                            <div class="hlx-stat__label">{{ $stat['label'] }}</div>
+                        </div>
                     </div>
-                @endif
-                @if($group['url'])
-                    <a href="https://steamcommunity.com/groups/{{ $group['url'] }}"
-                       target="_blank" rel="noopener noreferrer"
-                       class="hlx-btn-blue" style="font-size:12px; padding:3px 12px; text-decoration:none;">
-                        🔗 View on Steam
-                    </a>
-                @endif
-            </div>
-        </div>
+                @endforeach
+            </section>
 
-        {{-- Stats Bar --}}
-        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:20px;">
-            @foreach([
-                ['label' => 'Members',    'value' => number_format($group['memberCount']),   'color' => 'var(--text-heading)'],
-                ['label' => 'Online',     'value' => number_format($group['membersOnline']),  'color' => '#43b581'],
-                ['label' => 'In-Game',    'value' => number_format($group['membersInGame']),  'color' => '#7289da'],
-                ['label' => 'In Chat',    'value' => number_format($group['membersInChat']),  'color' => '#faa61a'],
-            ] as $stat)
-            <div style="background:var(--bg-widget); border:1px solid var(--border); border-radius:var(--border-radius-md); padding:12px; text-align:center;">
-                <div style="font-size:22px; font-weight:700; color:{{ $stat['color'] }};">{{ $stat['value'] }}</div>
-                <div style="font-size:11px; color:var(--text-secondary); margin-top:2px;">{{ $stat['label'] }}</div>
-            </div>
-            @endforeach
-        </div>
-
-        {{-- Summary --}}
-        @if($group['summary'])
-        <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden; margin-bottom:20px;">
-            <x-ui.section-title title="About" />
-            <div style="padding:14px 18px; color:var(--text-primary); font-size:var(--font-size-sm); line-height:1.6;">
-                {!! nl2br(e($group['summary'])) !!}
-            </div>
-        </div>
-        @endif
-
+            {{-- Summary --}}
+            @if($group['summary'])
+                <section class="hlx-card" aria-labelledby="steam-about">
+                    <div class="hlx-card__header">
+                        <h2 id="steam-about" class="hlx-card__title"><x-ui.icon name="help" /> {{ __('About') }}</h2>
+                    </div>
+                    <div class="hlx-card__body" style="line-height:1.6; font-size:var(--font-size-sm);">
+                        {!! nl2br(e($group['summary'])) !!}
+                    </div>
+                </section>
+            @endif
         @elseif(!$error)
-            <div class="hlx-muted" style="text-align:center; padding:40px;">Loading group data…</div>
+            <div class="hlx-card hlx-empty"><span class="hlx-spinner" aria-hidden="true"></span> {{ __('Loading group data…') }}</div>
         @endif
 
         {{-- Notes --}}
         @if($server->descr)
-        <div style="font-size:var(--font-size-sm); color:var(--text-secondary); margin-top:4px;">
-            📝 {{ $server->descr }}
-        </div>
+            <p class="hlx-muted" style="font-size:var(--font-size-sm);"><strong>{{ __('Notes') }}:</strong> {{ $server->descr }}</p>
         @endif
-
     </div>
 
 </x-layouts.app>

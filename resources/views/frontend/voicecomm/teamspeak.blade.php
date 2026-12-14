@@ -3,48 +3,75 @@
     :breadcrumb="['HLStatsX' => route('home'), 'Voice Servers' => route('voicecomm.index'), $server->name => null]"
     activeTab="voicecomm">
 
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden; margin-bottom:16px;">
-        <x-ui.section-title title="TeamSpeak 3 — {{ $server->name }}" />
+    <div class="hlx-page-head">
+        <div style="min-width:0;">
+            <h1 class="hlx-page-title">TeamSpeak 3 — {{ $server->name }}</h1>
+        </div>
+        <div class="hlx-row">
+            @if(!$error && $data)
+                <a href="ts3server://{{ $server->addr }}?port={{ $server->UDPPort }}" class="hlx-btn hlx-btn--primary hlx-btn--sm" data-no-spa>
+                    <x-ui.icon name="external" /> {{ __('Connect') }}
+                </a>
+            @endif
+            <a href="{{ route('voicecomm.index') }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Back to Voice Servers') }}</a>
+        </div>
+    </div>
 
-        @if($error)
-            <div style="padding:20px; color:var(--text-secondary); font-size:13px;">
-                ⚠️ {{ $error }}
+    @if($error)
+        <div class="hlx-alert hlx-alert--warning" role="status">{{ $error }}</div>
+    @elseif(!$data)
+        <div class="hlx-card hlx-empty">{{ __('No data available.') }}</div>
+    @else
+        @php
+            $info             = $data['info'];
+            $channels         = $data['channels'];
+            $clientsByChannel = $data['clientsByChannel'];
+            $allClients       = $data['clients'];
+            $totalSlots       = (int)($info['virtualserver_maxclients'] ?? 0);
+            $usedSlots        = (int)($info['virtualserver_clientsonline'] ?? count($allClients));
+
+            // Client state -> [icon, label]; first matching state wins (same order as before).
+            $tsClientState = function (array $c): array {
+                if (($c['client_away'] ?? 0) == 1)            return ['clock', __('Away')];
+                if (($c['client_flag_talking'] ?? 0) == 1)    return ['signal', __('Talking')];
+                if (($c['client_output_hardware'] ?? 1) == 0) return ['close', __('Speakers muted')];
+                if (($c['client_output_muted'] ?? 0) == 1)    return ['close', __('Speakers muted')];
+                if (($c['client_input_hardware'] ?? 1) == 0)  return ['close', __('Microphone muted')];
+                if (($c['client_input_muted'] ?? 0) == 1)     return ['close', __('Microphone muted')];
+                return ['user', __('Online')];
+            };
+        @endphp
+
+        {{-- Server summary --}}
+        <section class="hlx-grid hlx-grid--stats" aria-label="{{ __('Server') }}" style="margin-bottom:var(--card-gap);">
+            <div class="hlx-stat">
+                <span class="hlx-stat__icon"><x-ui.icon name="users" /></span>
+                <div>
+                    <div class="hlx-stat__value">{{ $usedSlots }} / {{ $totalSlots }}</div>
+                    <div class="hlx-stat__label">{{ __('Slots used') }}</div>
+                </div>
             </div>
-        @elseif(!$data)
-            <div style="padding:20px; color:var(--text-secondary); font-size:13px;">
-                {{ __('No data available.') }}
+            <div class="hlx-stat">
+                <span class="hlx-stat__icon"><x-ui.icon name="server" /></span>
+                <div>
+                    <div class="hlx-stat__value" style="font-size:var(--font-size-lg);">{{ $info['virtualserver_platform'] ?? '-' }}</div>
+                    <div class="hlx-stat__label">{{ __('Platform') }}</div>
+                </div>
             </div>
-        @else
-            @php
-                $info             = $data['info'];
-                $channels         = $data['channels'];
-                $clientsByChannel = $data['clientsByChannel'];
-                $allClients       = $data['clients'];
-                $totalSlots       = (int)($info['virtualserver_maxclients'] ?? 0);
-                $usedSlots        = (int)($info['virtualserver_clientsonline'] ?? count($allClients));
-
-                function tsClientIcon(array $c): string
-                {
-                    if (($c['client_away'] ?? 0) == 1)                     return '😴';
-                    if (($c['client_flag_talking'] ?? 0) == 1)             return '🔊';
-                    if (($c['client_output_hardware'] ?? 1) == 0)          return '🔇';
-                    if (($c['client_output_muted'] ?? 0) == 1)             return '🔇';
-                    if (($c['client_input_hardware'] ?? 1) == 0)           return '🎤';
-                    if (($c['client_input_muted'] ?? 0) == 1)              return '🎤';
-                    return '🎧';
-                }
-            @endphp
-
-            {{-- Server summary --}}
-            <div style="padding:10px 14px; border-bottom:1px solid var(--border); font-size:12px; color:var(--text-secondary);">
-                {{ __('Slots:') }} <strong style="color:var(--text-heading);">{{ $usedSlots }} / {{ $totalSlots }}</strong>
-                &nbsp;&nbsp;
-                {{ __('Platform:') }} <strong style="color:var(--text-heading);">{{ $info['virtualserver_platform'] ?? '-' }}</strong>
-                &nbsp;&nbsp;
-                {{ __('Version:') }} <strong style="color:var(--text-heading);">{{ $info['virtualserver_version'] ?? '-' }}</strong>
+            <div class="hlx-stat">
+                <span class="hlx-stat__icon"><x-ui.icon name="settings" /></span>
+                <div>
+                    <div class="hlx-stat__value hlx-truncate" style="font-size:var(--font-size-lg);">{{ $info['virtualserver_version'] ?? '-' }}</div>
+                    <div class="hlx-stat__label">{{ __('Version') }}</div>
+                </div>
             </div>
+        </section>
 
-            <div style="padding:12px 14px;">
+        <section class="hlx-card" aria-labelledby="ts-channels">
+            <div class="hlx-card__header">
+                <h2 id="ts-channels" class="hlx-card__title"><x-ui.icon name="signal" /> {{ __('Voice Channels') }}</h2>
+            </div>
+            <ul class="hlx-list">
                 @forelse($channels as $channel)
                     @php
                         $cid      = (int)($channel['cid'] ?? 0);
@@ -53,39 +80,35 @@
                         $maxSlots = (int)($channel['channel_maxclients'] ?? -1);
                         $full     = $maxSlots > 0 && count($members) >= $maxSlots;
                     @endphp
-                    <div style="margin-bottom:8px;">
-                        <div style="font-size:12px; font-weight:600; color:{{ $full ? '#f87171' : 'var(--accent-primary)' }}; margin-bottom:3px;">
-                            🔊 {{ $name }}
-                            @if($maxSlots > 0)
-                                <span class="hlx-muted">({{ count($members) }}/{{ $maxSlots }})</span>
-                            @endif
-                        </div>
-                        @foreach($members as $client)
-                            <div style="display:flex; align-items:center; gap:6px; padding:2px 0 2px 14px; font-size:12px; color:var(--text-heading);">
-                                <span>{{ tsClientIcon($client) }}</span>
-                                <span>{{ $client['client_nickname'] ?? 'Unknown' }}</span>
-                                @if(!empty($client['client_country']))
-                                    <x-ui.flag :code="strtolower($client['client_country'])" />
+                    <li class="hlx-list__item">
+                        <div class="hlx-list__main">
+                            <div class="hlx-list__title hlx-row" style="font-weight:var(--font-weight-bold); color:{{ $full ? 'var(--status-error)' : 'var(--accent-primary)' }};">
+                                {{ $name }}
+                                @if($maxSlots > 0)
+                                    <span @class(['hlx-badge', 'hlx-badge--error' => $full])>{{ count($members) }}/{{ $maxSlots }}</span>
                                 @endif
                             </div>
-                        @endforeach
-                    </div>
+                            @if($members)
+                                <div class="hlx-row" style="margin-top:4px;">
+                                    @foreach($members as $client)
+                                        @php [$stateIcon, $stateLabel] = $tsClientState($client); @endphp
+                                        <span class="hlx-badge" data-tooltip="{{ $stateLabel }}">
+                                            <x-ui.icon :name="$stateIcon" /><span class="hlx-sr-only">{{ $stateLabel }}</span>
+                                            {{ $client['client_nickname'] ?? __('Unknown') }}
+                                            @if(!empty($client['client_country']))
+                                                <x-ui.flag :code="strtolower($client['client_country'])" />
+                                            @endif
+                                        </span>
+                                    @endforeach
+                                </div>
+                            @endif
+                        </div>
+                    </li>
                 @empty
-                    <div class="hlx-muted" style="font-size:12px;">{{ __('No channels available.') }}</div>
+                    <li class="hlx-empty">{{ __('No channels available.') }}</li>
                 @endforelse
-            </div>
-
-            {{-- Connect button --}}
-            <div style="padding:0 14px 12px;">
-                <a href="ts3server://{{ $server->addr }}?port={{ $server->UDPPort }}" class="hlx-btn-green" style="font-size:12px; padding:4px 14px;">
-                    🔗 {{ __('Connect') }}
-                </a>
-            </div>
-        @endif
-    </div>
-
-    <div style="text-align:right; font-size:11px; color:var(--text-secondary);">
-        <a href="{{ route('voicecomm.index') }}" class="hlx-link">&laquo; {{ __('Back to Voice Servers') }}</a>
-    </div>
+            </ul>
+        </section>
+    @endif
 
 </x-layouts.app>

@@ -60,7 +60,8 @@ class ClanController extends Controller
                                                  ->where('hideranking', 0),
             ])
             ->orderByDesc($sort)
-            ->paginate(50);
+            ->paginate(50)
+            ->withQueryString();
 
         return view('frontend.clans.index', compact('clans', 'game', 'sort'));
     }
@@ -69,7 +70,9 @@ class ClanController extends Controller
     {
         $clan     = Clan::findOrFail($id);
         $game     = $clan->game;
-        $realgame = DB::table('hlstats_Games')->where('code', $game)->value('realgame') ?? $game;
+        $gameRow  = DB::table('hlstats_Games')->where('code', $game)->first(['realgame', 'name']);
+        $realgame = $gameRow->realgame ?? $game;
+        $gameName = $gameRow->name ?? $game;
 
         $members = $clan->players()
             ->ranked()
@@ -157,7 +160,7 @@ class ClanController extends Controller
         ", [$id]);
 
         return view('frontend.clans.show', compact(
-            'clan', 'game', 'realgame', 'members',
+            'clan', 'game', 'realgame', 'gameName', 'members',
             'weapons', 'maps', 'teams', 'actions'
         ));
     }

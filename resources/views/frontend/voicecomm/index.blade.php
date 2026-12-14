@@ -3,105 +3,61 @@
     :breadcrumb="['HLStatsX' => route('home'), 'Voice Servers' => null]"
     activeTab="voicecomm">
 
-    {{-- Discord Servers --}}
-    @if($discordServers->isNotEmpty())
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden; margin-bottom:16px;">
-        <x-ui.section-title title="{{ __('Discord Servers') }}" />
-        <table class="hlx-table">
-            <thead>
-                <tr>
-                    <th>{{ __('Server Name') }}</th>
-                    <th>{{ __('Notes') }}</th>
-                    <th style="width:100px;"></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($discordServers as $server)
-                <tr>
-                    <td class="hlx-text" style="font-weight:600;">
-                        <span style="margin-right:6px;">💬</span>{{ $server->name }}
-                    </td>
-                    <td class="hlx-muted">{{ $server->descr }}</td>
-                    <td style="text-align:center;">
-                        <a href="{{ route('voicecomm.discord', $server->serverId) }}" class="hlx-btn-green" style="font-size:12px; padding:2px 10px;">
-                            {{ __('View') }}
-                        </a>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
-    @endif
+@php
+    $groups = [
+        ['id' => 'discord',   'title' => __('Discord Servers'),      'icon' => 'chat',   'servers' => $discordServers, 'route' => 'voicecomm.discord',
+         'addrLabel' => null, 'addr' => null],
+        ['id' => 'teamspeak', 'title' => __('TeamSpeak 3 Servers'),  'icon' => 'signal', 'servers' => $tsServers,      'route' => 'voicecomm.teamspeak',
+         'addrLabel' => __('Address'), 'addr' => fn ($s) => $s->addr . ':' . $s->UDPPort],
+        ['id' => 'steam',     'title' => __('Steam Groups'),         'icon' => 'users',  'servers' => $steamServers,   'route' => 'voicecomm.steam',
+         'addrLabel' => __('Steam URL'), 'addr' => fn ($s) => 'steamcommunity.com/groups/' . $s->addr],
+    ];
+@endphp
 
-    {{-- TeamSpeak Servers --}}
-    @if($tsServers->isNotEmpty())
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden; margin-bottom:16px;">
-        <x-ui.section-title title="{{ __('TeamSpeak 3 Servers') }}" />
-        <table class="hlx-table">
-            <thead>
-                <tr>
-                    <th>{{ __('Server Name') }}</th>
-                    <th>{{ __('Address') }}</th>
-                    <th>{{ __('Notes') }}</th>
-                    <th style="width:100px;"></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($tsServers as $server)
-                <tr>
-                    <td class="hlx-text" style="font-weight:600;">
-                        <span style="margin-right:6px;">🔊</span>{{ $server->name }}
-                    </td>
-                    <td class="hlx-muted" style="font-family:var(--font-family-mono); font-size:12px;">{{ $server->addr }}:{{ $server->UDPPort }}</td>
-                    <td class="hlx-muted">{{ $server->descr }}</td>
-                    <td style="text-align:center;">
-                        <a href="{{ route('voicecomm.teamspeak', $server->serverId) }}" class="hlx-btn-green" style="font-size:12px; padding:2px 10px;">
-                            {{ __('View') }}
-                        </a>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+    <div class="hlx-page-head">
+        <div>
+            <h1 class="hlx-page-title">{{ __('Voice Servers') }}</h1>
+        </div>
     </div>
-    @endif
 
-    {{-- Steam Groups --}}
-    @if($steamServers->isNotEmpty())
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden; margin-bottom:16px;">
-        <x-ui.section-title title="{{ __('Steam Groups') }}" />
-        <table class="hlx-table">
-            <thead>
-                <tr>
-                    <th>{{ __('Group Name') }}</th>
-                    <th>{{ __('Steam URL') }}</th>
-                    <th>{{ __('Notes') }}</th>
-                    <th style="width:100px;"></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($steamServers as $server)
-                <tr>
-                    <td class="hlx-text" style="font-weight:600;">
-                        <span style="margin-right:6px;">🎮</span>{{ $server->name }}
-                    </td>
-                    <td class="hlx-muted" style="font-family:var(--font-family-mono); font-size:12px;">steamcommunity.com/groups/{{ $server->addr }}</td>
-                    <td class="hlx-muted">{{ $server->descr }}</td>
-                    <td style="text-align:center;">
-                        <a href="{{ route('voicecomm.steam', $server->serverId) }}" class="hlx-btn-green" style="font-size:12px; padding:2px 10px;">
-                            {{ __('View') }}
-                        </a>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+    <div class="hlx-stack">
+        @foreach($groups as $group)
+            @continue($group['servers']->isEmpty())
+            <section class="hlx-card" aria-labelledby="voice-{{ $group['id'] }}">
+                <div class="hlx-card__header">
+                    <h2 id="voice-{{ $group['id'] }}" class="hlx-card__title"><x-ui.icon :name="$group['icon']" /> {{ $group['title'] }}</h2>
+                    <span class="hlx-badge">{{ $group['servers']->count() }}</span>
+                </div>
+                <table class="hlx-table hlx-table--stack">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{ $group['id'] === 'steam' ? __('Group Name') : __('Server Name') }}</th>
+                            @if($group['addr'])<th scope="col">{{ $group['addrLabel'] }}</th>@endif
+                            <th scope="col">{{ __('Notes') }}</th>
+                            <th scope="col"><span class="hlx-sr-only">{{ __('View') }}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($group['servers'] as $server)
+                            <tr>
+                                <td data-primary class="is-wrap">{{ $server->name }}</td>
+                                @if($group['addr'])
+                                    <td data-label="{{ $group['addrLabel'] }}" class="hlx-mono hlx-muted" style="font-size:var(--font-size-sm);">{{ $group['addr']($server) }}</td>
+                                @endif
+                                <td data-label="{{ __('Notes') }}" class="hlx-muted is-wrap">{{ $server->descr }}</td>
+                                <td class="is-num">
+                                    <a href="{{ route($group['route'], $server->serverId) }}" class="hlx-btn hlx-btn--primary hlx-btn--sm">{{ __('View') }}</a>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </section>
+        @endforeach
+
+        @if($discordServers->isEmpty() && $tsServers->isEmpty() && $steamServers->isEmpty())
+            <div class="hlx-card hlx-empty">{{ __('No voice servers configured.') }}</div>
+        @endif
     </div>
-    @endif
-
-    @if($discordServers->isEmpty() && $tsServers->isEmpty() && $steamServers->isEmpty())
-        <div class="hlx-muted" style="text-align:center; padding:32px;">{{ __('No voice servers configured.') }}</div>
-    @endif
 
 </x-layouts.app>

@@ -7,8 +7,8 @@
 <tr>
     <td class="muted">{{ $i + 1 }}</td>
     <td><a href="{{ route('weapons.show', [$w->weaponId, 'game' => $game]) }}" target="_top">{{ $w->name }}</a></td>
-    <td class="num">{{ number_format($w->kills) }}</td>
-    <td class="num">{{ number_format($w->headshots) }}</td>
+    <td class="num">{{ format_number($w->kills) }}</td>
+    <td class="num">{{ format_number($w->headshots) }}</td>
 </tr>
 @endforeach
 </tbody>

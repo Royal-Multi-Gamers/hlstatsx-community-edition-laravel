@@ -4,47 +4,57 @@
     :gameNav="$game"
     activeTab="awards">
 
-<div style="margin-bottom:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-    <img src="{{ asset('hlstatsimg/ranks/'.$rank->image.'.png') }}"
-         alt="{{ $rank->rankName }}" style="width:56px;height:56px;object-fit:contain;"
-         onerror="this.onerror=null;this.src='{{ asset('hlstatsimg/ranks/default.png') }}'">
-    <div>
-        <div style="font-size:20px; font-weight:700; color:var(--text-heading);">{{ $rank->rankName }}</div>
-        <div class="hlx-muted" style="font-size:12px;">{{ number_format($rank->minKills) }} – {{ number_format($rank->maxKills) }} {{ __('kills') }}</div>
+<div class="hlx-page-head">
+    <div class="hlx-row" style="flex-wrap:nowrap; min-width:0;">
+        <img src="{{ asset('hlstatsimg/ranks/'.$rank->image.'.png') }}"
+             alt="" width="56" height="56" style="object-fit:contain; flex-shrink:0;"
+             onerror="this.onerror=null;this.src='{{ asset('hlstatsimg/ranks/default.png') }}'">
+        <div style="min-width:0;">
+            <h1 class="hlx-page-title">{{ $rank->rankName }}</h1>
+            <p class="hlx-page-subtitle">{{ format_number($rank->minKills) }} – {{ format_number($rank->maxKills) }} {{ __('kills') }}</p>
+        </div>
     </div>
+    <a href="{{ route('awards.index', ['game' => $game, 'tab' => 'ranks']) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Ranks') }}</a>
 </div>
 
-<div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-    <x-ui.section-title :title="__('Players with this rank') . ' (' . $players->total() . ')'" />
+<section class="hlx-card" aria-labelledby="rank-players">
+    <div class="hlx-card__header">
+        <h2 id="rank-players" class="hlx-card__title"><x-ui.icon name="users" /> {{ __('Players with this rank') }}</h2>
+        <span class="hlx-badge hlx-badge--accent">{{ format_number($players->total()) }}</span>
+    </div>
     @if($players->isEmpty())
-        <div class="hlx-muted" style="padding:20px;text-align:center;">{{ __('No players found.') }}</div>
+        <div class="hlx-empty">{{ __('No players found.') }}</div>
     @else
-    <table class="hlx-table" style="font-size:12px;">
-        <thead><tr>
-            <th>#</th>
-            <th>{{ __('Player') }}</th>
-            <th style="text-align:right;">{{ __('Kills') }}</th>
-            <th style="text-align:right;">{{ __('Skill') }}</th>
-        </tr></thead>
-        <tbody>
-            @php $i = $players->firstItem(); @endphp
-            @foreach($players as $player)
-            <tr>
-                <td class="hlx-muted">{{ $i++ }}</td>
-                <td>
-                    <span style="display:inline-flex;align-items:center;gap:5px;">
-                        <x-ui.flag :code="$player->flag ?? ''" />
-                        <a href="{{ route('players.show', $player->playerId) }}" class="hlx-link">{{ $player->lastName }}</a>
-                    </span>
-                </td>
-                <td class="hlx-text" style="text-align:right;">{{ number_format($player->kills) }}</td>
-                <td class="hlx-text" style="text-align:right;">{{ number_format($player->skill) }}</td>
-            </tr>
-            @endforeach
-        </tbody>
-    </table>
-    <x-ui.pagination :paginator="$players" />
+        <table class="hlx-table hlx-table--stack">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">{{ __('Player') }}</th>
+                    <th scope="col" class="is-num">{{ __('Kills') }}</th>
+                    <th scope="col" class="is-num">{{ __('Skill') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @php $i = $players->firstItem(); @endphp
+                @foreach($players as $player)
+                    <tr>
+                        <td data-label="#"><span @class(['hlx-rank', 'hlx-rank--' . $i => $i <= 3])>{{ $i++ }}</span></td>
+                        <td data-primary>
+                            <span class="hlx-row" style="flex-wrap:nowrap;">
+                                <x-ui.flag :code="$player->flag ?? ''" />
+                                <a href="{{ route('players.show', $player->playerId) }}" class="hlx-link hlx-truncate">{{ $player->lastName }}</a>
+                            </span>
+                        </td>
+                        <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($player->kills) }}</td>
+                        <td data-label="{{ __('Skill') }}" class="is-num"><strong>{{ format_number($player->skill) }}</strong></td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+        @if($players->hasPages())
+            <div class="hlx-card__footer"><x-ui.pagination :paginator="$players" /></div>
+        @endif
     @endif
-</div>
+</section>
 
 </x-layouts.app>

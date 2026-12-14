@@ -110,8 +110,8 @@
     {{-- Vite assets --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    {{-- Inject active theme CSS variables --}}
-    <style>
+    {{-- CSS variables of the theme activated in Admin > Themes --}}
+    <style id="hlx-theme-vars">
       :root {
         {!! app(\App\Services\ThemeService::class)->getCssVariables(app(\App\Services\ThemeService::class)->getActive()) !!}
       }
@@ -121,33 +121,36 @@
 </head>
 <body class="hlx-app-body">
 
+<a href="#main-content" class="hlx-skip-link" data-no-spa>{{ __('Skip to content') }}</a>
+
 <div id="hlxAppShell" class="hlx-app-shell">
 
-{{-- Header --}}
+{{-- Header (persistent across in-app navigation) --}}
 <x-layout.header />
 
 <div class="hlx-layout-shell">
-    {{-- Breadcrumb --}}
-    @if($breadcrumb)
-        <x-layout.breadcrumb :crumbs="$breadcrumb" />
-    @endif
+    {{-- Swapped on in-app navigation (resources/js/navigation.js) --}}
+    <div id="hlx-page">
+        @if($breadcrumb)
+            <x-layout.breadcrumb :crumbs="$breadcrumb" />
+        @endif
 
-    {{-- Game navigation tabs --}}
-    @if($gameNav)
-        <x-layout.game-nav :game="$gameNav" :active="$activeTab" />
-    @endif
+        @if($gameNav)
+            <x-layout.game-nav :game="$gameNav" :active="$activeTab" />
+        @endif
 
-    {{-- Main content --}}
-    <main class="hlx-container hlx-main-content">
-        {{ $slot }}
-    </main>
+        <main id="main-content" class="hlx-container hlx-main-content" tabindex="-1">
+            {{ $slot }}
+        </main>
+    </div>
 
-    {{-- Footer --}}
     <x-layout.footer />
 </div>
 
-{{-- Cookie notice --}}
 <x-layout.cookie-banner />
+
+<div class="hlx-toasts" data-hlx-toasts aria-live="polite"></div>
+<div class="hlx-sr-only" data-hlx-announcer aria-live="polite" aria-atomic="true"></div>
 
 </div>
 

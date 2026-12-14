@@ -5,54 +5,59 @@
     activeTab="weapons">
 
     @php $wImgPath = 'hlstatsimg/games/' . $realgame . '/weapons/' . strtolower($weapon->code) . '.png'; @endphp
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-        <div style="display:flex; align-items:center; gap:12px;">
-            <img src="{{ asset($wImgPath) }}" alt="{{ $weapon->name }}" style="width:64px; height:64px; object-fit:contain;" onerror="this.style.display='none'">
-            <p class="hlx-muted" style="margin:0;">
-                From a total of <strong>{{ number_format($totals->total_kills ?? 0) }}</strong> kills
-                with <strong>{{ number_format($totals->total_headshots ?? 0) }}</strong> headshots
-            </p>
+    <div class="hlx-page-head">
+        <div class="hlx-row" style="flex-wrap:nowrap; min-width:0;">
+            <img src="{{ asset($wImgPath) }}" alt="" style="width:64px; height:64px; object-fit:contain; flex-shrink:0;" onerror="this.style.display='none'">
+            <div style="min-width:0;">
+                <h1 class="hlx-page-title">{{ $weapon->name }}</h1>
+                <p class="hlx-page-subtitle">
+                    {!! __('From a total of :kills kills with :headshots headshots', [
+                        'kills' => '<strong>' . format_number($totals->total_kills ?? 0) . '</strong>',
+                        'headshots' => '<strong>' . format_number($totals->total_headshots ?? 0) . '</strong>',
+                    ]) !!}
+                </p>
+            </div>
         </div>
-        <a href="{{ route('weapons.index', ['game' => $game]) }}" class="hlx-link" style="font-size:var(--font-size-sm); white-space:nowrap;">
-            &larr; Back to Weapon Statistics
-        </a>
+        <a href="{{ route('weapons.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Back to Weapon Statistics') }}</a>
     </div>
 
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-        <table class="hlx-table">
+    <section class="hlx-card" aria-labelledby="weapon-players">
+        <div class="hlx-card__header">
+            <h2 id="weapon-players" class="hlx-card__title"><x-ui.icon name="users" /> {{ __('Players') }}</h2>
+        </div>
+        <table class="hlx-table hlx-table--stack">
             <thead>
                 <tr>
-                    <th style="width:40px; text-align:center;">{{ __('Rank') }}</th>
-                    <th>{{ __('Player') }}</th>
-                    <th style="width:120px; text-align:right;">{{ $weapon->name }} kills</th>
-                    <th style="width:100px; text-align:right;">{{ __('Headshots') }}</th>
-                    <th style="width:70px; text-align:right;">{{ __('Hpk') }}</th>
+                    <th scope="col">{{ __('Rank') }}</th>
+                    <th scope="col">{{ __('Player') }}</th>
+                    <th scope="col" class="is-num">{{ __(':weapon kills', ['weapon' => $weapon->name]) }}</th>
+                    <th scope="col" class="is-num">{{ __('Headshots') }}</th>
+                    <th scope="col" class="is-num">{{ __('Hpk') }}</th>
                 </tr>
             </thead>
             <tbody>
                 @php $rank = $players->firstItem(); @endphp
                 @forelse($players as $row)
                     <tr>
-                        <td style="text-align:center;" class="hlx-muted">{{ $rank++ }}</td>
-                        <td>
-                            <x-ui.flag :code="$row->flag ?? ''" />
-                            <a href="{{ route('players.show', $row->playerId) }}" class="hlx-link">
-                                {{ $row->lastName }}
-                            </a>
+                        <td data-label="{{ __('Rank') }}"><span @class(['hlx-rank', 'hlx-rank--' . $rank => $rank <= 3])>{{ $rank++ }}</span></td>
+                        <td data-primary>
+                            <span class="hlx-row" style="flex-wrap:nowrap;">
+                                <x-ui.flag :code="$row->flag ?? ''" />
+                                <a href="{{ route('players.show', $row->playerId) }}" class="hlx-link hlx-truncate">{{ $row->lastName }}</a>
+                            </span>
                         </td>
-                        <td class="hlx-text" style="text-align:right;">{{ number_format($row->frags) }}</td>
-                        <td class="hlx-text" style="text-align:right;">{{ number_format($row->headshots) }}</td>
-                        <td class="hlx-text" style="text-align:right; font-family:var(--font-family-mono);">{{ $row->hpk }}</td>
+                        <td data-label="{{ __('Kills') }}" class="is-num"><strong>{{ format_number($row->frags) }}</strong></td>
+                        <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($row->headshots) }}</td>
+                        <td data-label="{{ __('Hpk') }}" class="is-num hlx-mono">{{ $row->hpk }}</td>
                     </tr>
                 @empty
-                    <tr>
-                        <td colspan="5" class="hlx-muted" style="text-align:center; padding:20px;">{{ __('No players found.') }}</td>
-                    </tr>
+                    <tr><td colspan="5" class="hlx-empty">{{ __('No players found.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>
-    </div>
-
-    <x-ui.pagination :paginator="$players" />
+        @if($players->hasPages())
+            <div class="hlx-card__footer"><x-ui.pagination :paginator="$players" /></div>
+        @endif
+    </section>
 
 </x-layouts.app>

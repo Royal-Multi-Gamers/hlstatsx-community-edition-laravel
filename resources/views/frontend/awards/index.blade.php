@@ -4,147 +4,156 @@
     :gameNav="$game"
     activeTab="awards">
 
-<div x-data="{ tab: '{{ $tab }}' }">
+@php
+    $tileClass = 'hlx-tile';
+    $tileStyle = 'display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 10px; text-align:center; height:100%;';
+    $tileGrid  = 'grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); --card-gap:12px;';
+@endphp
+
+<div x-data="{ tab: @js($tab) }">
+
+    <div class="hlx-page-head">
+        <div>
+            <h1 class="hlx-page-title">{{ __('Awards') }}</h1>
+        </div>
+    </div>
 
     {{-- Tab bar --}}
-    <div style="margin-bottom:16px; display:flex; gap:6px; flex-wrap:wrap; font-size:12px; align-items:center;">
+    <div class="hlx-tabs" role="tablist" aria-label="{{ __('Awards') }}" style="margin-bottom:var(--card-gap);">
         @foreach(['daily' => __('Daily Awards'), 'global' => __('Global Awards'), 'ranks' => __('Ranks'), 'ribbons' => __('Ribbons')] as $key => $label)
-            @unless($loop->first)<span class="hlx-muted">|</span>@endunless
-            <button
-                @click="tab = '{{ $key }}'"
-                style="background:none; border:none; padding:0; cursor:pointer; font-size:12px; transition:color .15s;"
-                :style="tab === '{{ $key }}' ? 'color:var(--accent-primary); font-weight:600;' : 'color:var(--link);'">
-                {{ $label }}
-            </button>
+            <button type="button" class="hlx-tab" role="tab" id="awards-tab-{{ $key }}" aria-controls="awards-panel-{{ $key }}"
+                    aria-selected="{{ $tab === $key ? 'true' : 'false' }}"
+                    :aria-selected="(tab === @js($key)).toString()"
+                    x-on:click="tab = @js($key)">{{ $label }}</button>
         @endforeach
     </div>
 
     {{-- ======================== DAILY AWARDS ======================== --}}
-    <div x-show="tab === 'daily'" x-cloak>
+    <section id="awards-panel-daily" role="tabpanel" aria-labelledby="awards-tab-daily" x-show="tab === 'daily'" @if($tab !== 'daily') x-cloak @endif>
         @if($dailyAwards->isEmpty())
-            <div class="hlx-muted" style="padding:20px; text-align:center;">{{ __('No daily awards configured.') }}</div>
+            <div class="hlx-card hlx-empty">{{ __('No daily awards configured.') }}</div>
         @else
-            <div style="margin-bottom:6px; font-size:11px; color:var(--text-secondary);">{{ __('Daily Awards') }} — {{ now()->locale(app()->getLocale())->translatedFormat('l d F') }}</div>
-            <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px;">
+            <p class="hlx-muted" style="margin-bottom:10px; font-size:var(--font-size-sm);"><x-ui.icon name="clock" /> {{ __('Daily Awards') }} — {{ now()->locale(app()->getLocale())->translatedFormat('l d F') }}</p>
+            <div class="hlx-grid" style="{{ $tileGrid }}">
                 @foreach($dailyAwards as $award)
                     @php
                         $img      = asset('hlstatsimg/games/' . $realgame . '/dawards/' . strtolower($award->awardType . '_' . $award->code) . '.png');
                         $fallback = asset('hlstatsimg/games/' . $realgame . '/dawards/w_standard.png');
                         $hasWin   = $award->d_winner_id > 0 && $award->dailyWinner;
+                        $url      = route('awards.detail', [$award->awardId, 'game' => $game]);
                     @endphp
-                    <div onclick="window.location='{{ route('awards.detail', [$award->awardId, 'game' => $game]) }}'" style="background:var(--bg-surface-alt); border:1px solid var(--border); border-radius:var(--border-radius-md); padding:12px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:5px; transition:border-color .15s; cursor:pointer;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border)'">
-                        <div style="font-size:12px; font-weight:700; color:{{ $hasWin ? 'var(--accent-secondary,#facc15)' : 'var(--text-heading)' }};">{{ $award->name }}</div>
-                        <img src="{{ $img }}" alt="{{ $award->name }}" style="width:72px;height:72px;object-fit:contain;" onerror="this.onerror=null;this.src='{{ $fallback }}'">
+                    <article class="{{ $tileClass }}" style="{{ $tileStyle }}">
+                        <a href="{{ $url }}" class="hlx-link" style="font-weight:var(--font-weight-bold); color:{{ $hasWin ? 'var(--accent-secondary)' : 'var(--text-heading)' }};">{{ $award->name }}</a>
+                        <a href="{{ $url }}" tabindex="-1" aria-hidden="true">
+                            <img src="{{ $img }}" alt="" width="72" height="72" loading="lazy" style="object-fit:contain;" onerror="this.onerror=null;this.src='{{ $fallback }}'">
+                        </a>
                         @if($hasWin)
-                            <div style="font-size:11px;"><x-ui.player-link :player="$award->dailyWinner" /></div>
+                            <div style="font-size:var(--font-size-sm);"><x-ui.player-link :player="$award->dailyWinner" /></div>
                         @else
-                            <div style="font-size:11px;font-style:italic;color:var(--text-secondary);">{{ __('No Award Winner') }}</div>
+                            <div class="hlx-muted" style="font-size:var(--font-size-sm); font-style:italic;">{{ __('No Award Winner') }}</div>
                         @endif
-                        <div style="font-size:10px;color:var(--text-secondary);">{{ $award->d_winner_count ?? 0 }} {{ $award->verb }}</div>
-                    </div>
+                        <span class="hlx-badge">{{ $award->d_winner_count ?? 0 }} {{ $award->verb }}</span>
+                    </article>
                 @endforeach
             </div>
         @endif
-    </div>
+    </section>
 
     {{-- ======================== GLOBAL AWARDS ======================== --}}
-    <div x-show="tab === 'global'" x-cloak>
+    <section id="awards-panel-global" role="tabpanel" aria-labelledby="awards-tab-global" x-show="tab === 'global'" @if($tab !== 'global') x-cloak @endif>
         @if($globalAwards->isEmpty())
-            <div class="hlx-muted" style="padding:20px; text-align:center;">{{ __('No global awards configured.') }}</div>
+            <div class="hlx-card hlx-empty">{{ __('No global awards configured.') }}</div>
         @else
-            <div style="font-size:11px; font-weight:600; color:var(--text-secondary); text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;">{{ __('Global Awards') }}</div>
-            <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px;">
+            <div class="hlx-grid" style="{{ $tileGrid }}">
                 @foreach($globalAwards as $award)
                     @php
                         $img      = asset('hlstatsimg/games/' . $realgame . '/gawards/' . strtolower($award->awardType . '_' . $award->code) . '.png');
                         $fallback = asset('hlstatsimg/games/' . $realgame . '/dawards/w_standard.png');
                         $hasWin   = ($award->g_winner_id ?? 0) > 0 && $award->globalWinner;
+                        $url      = route('awards.detail', [$award->awardId, 'game' => $game]);
                     @endphp
-                    <div onclick="window.location='{{ route('awards.detail', [$award->awardId, 'game' => $game]) }}'" style="background:var(--bg-surface-alt); border:1px solid var(--border); border-radius:var(--border-radius-md); padding:12px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:5px; transition:border-color .15s; cursor:pointer;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border)'">
-                        <div style="font-size:12px; font-weight:700; color:{{ $hasWin ? 'var(--accent-secondary,#facc15)' : 'var(--text-heading)' }};">{{ $award->name }}</div>
-                        <img src="{{ $img }}" alt="{{ $award->name }}" style="width:72px;height:72px;object-fit:contain;" onerror="this.onerror=null;this.src='{{ $fallback }}'">
+                    <article class="{{ $tileClass }}" style="{{ $tileStyle }}">
+                        <a href="{{ $url }}" class="hlx-link" style="font-weight:var(--font-weight-bold); color:{{ $hasWin ? 'var(--accent-secondary)' : 'var(--text-heading)' }};">{{ $award->name }}</a>
+                        <a href="{{ $url }}" tabindex="-1" aria-hidden="true">
+                            <img src="{{ $img }}" alt="" width="72" height="72" loading="lazy" style="object-fit:contain;" onerror="this.onerror=null;this.src='{{ $fallback }}'">
+                        </a>
                         @if($hasWin)
-                            <div style="font-size:11px;"><x-ui.player-link :player="$award->globalWinner" /></div>
+                            <div style="font-size:var(--font-size-sm);"><x-ui.player-link :player="$award->globalWinner" /></div>
                         @else
-                            <div style="font-size:11px;font-style:italic;color:var(--text-secondary);">{{ __('No Award Winner') }}</div>
+                            <div class="hlx-muted" style="font-size:var(--font-size-sm); font-style:italic;">{{ __('No Award Winner') }}</div>
                         @endif
-                        <div style="font-size:10px;color:var(--text-secondary);">{{ $award->g_winner_count ?? 0 }} {{ $award->verb }}</div>
-                    </div>
+                        <span class="hlx-badge">{{ $award->g_winner_count ?? 0 }} {{ $award->verb }}</span>
+                    </article>
                 @endforeach
             </div>
         @endif
-    </div>
+    </section>
 
     {{-- ======================== RANKS ======================== --}}
-    <div x-show="tab === 'ranks'" x-cloak>
+    <section id="awards-panel-ranks" role="tabpanel" aria-labelledby="awards-tab-ranks" x-show="tab === 'ranks'" @if($tab !== 'ranks') x-cloak @endif>
         @if($ranks->isEmpty())
-            <div class="hlx-muted" style="padding:20px; text-align:center;">{{ __('No ranks configured.') }}</div>
+            <div class="hlx-card hlx-empty">{{ __('No ranks configured.') }}</div>
         @else
-            <div style="font-size:11px; font-weight:600; color:var(--text-secondary); text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;">{{ __('Ranks') }}</div>
-            <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px;">
+            <div class="hlx-grid" style="{{ $tileGrid }}">
                 @foreach($ranks as $rank)
                     @php
                         $count    = $rankCounts[$rank->rankId] ?? 0;
                         $img      = asset('hlstatsimg/ranks/' . $rank->image . '.png');
                         $fallback = asset('hlstatsimg/ranks/default.png');
                     @endphp
-                    <a href="{{ route('awards.rank', [$rank->rankId, 'game' => $game]) }}" style="text-decoration:none;">
-                    <div style="background:var(--bg-surface-alt); border:1px solid var(--border); border-radius:var(--border-radius-md); padding:12px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; transition:border-color .15s;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border)'">
-                        <div style="font-size:12px; font-weight:700; color:var(--text-heading);">{{ $rank->rankName }}</div>
-                        <div style="font-size:10px; color:var(--text-secondary);">({{ number_format($rank->minKills) }}–{{ number_format($rank->maxKills) }} {{ __('kills') }})</div>
+                    <a href="{{ route('awards.rank', [$rank->rankId, 'game' => $game]) }}" class="{{ $tileClass }}" style="{{ $tileStyle }} text-decoration:none;">
+                        <strong style="color:var(--text-heading);">{{ $rank->rankName }}</strong>
+                        <span class="hlx-muted" style="font-size:var(--font-size-xs);">({{ format_number($rank->minKills) }}–{{ format_number($rank->maxKills) }} {{ __('kills') }})</span>
+                        <img src="{{ $img }}" alt="" width="56" height="56" loading="lazy" style="object-fit:contain;" onerror="this.onerror=null;this.src='{{ $fallback }}'">
                         @if($count > 0)
-                            <div style="font-size:10px; color:var(--accent-primary);">{{ __('Achieved by :count players', ['count' => $count]) }}</div>
-                        @else
-                            <div style="font-size:10px; color:var(--text-secondary);">&nbsp;</div>
+                            <span class="hlx-badge hlx-badge--accent">{{ __('Achieved by :count players', ['count' => $count]) }}</span>
                         @endif
-                        <img src="{{ $img }}" alt="{{ $rank->rankName }}" style="width:56px;height:56px;object-fit:contain;margin-top:4px;" onerror="this.onerror=null;this.src='{{ $fallback }}'">
-                    </div>
                     </a>
                 @endforeach
             </div>
         @endif
-    </div>
+    </section>
 
     {{-- ======================== RIBBONS ======================== --}}
-    <div x-show="tab === 'ribbons'" x-cloak>
+    <section id="awards-panel-ribbons" role="tabpanel" aria-labelledby="awards-tab-ribbons" x-show="tab === 'ribbons'" @if($tab !== 'ribbons') x-cloak @endif>
         @if(empty($ribbons))
-            <div class="hlx-muted" style="padding:20px; text-align:center;">{{ __('No ribbons configured.') }}</div>
+            <div class="hlx-card hlx-empty">{{ __('No ribbons configured.') }}</div>
         @else
             @php
                 $ribbonGroups = collect($ribbons)->groupBy('awardCount');
                 $classNum     = 0;
             @endphp
-            @foreach($ribbonGroups as $awardCount => $group)
-                @php $classNum++ @endphp
-                <div style="margin-bottom:20px;">
-                    <div style="font-size:11px; font-weight:600; color:var(--text-secondary); border-bottom:1px solid var(--border); padding-bottom:5px; margin-bottom:10px;">
-                        {{ __('Ribbon Class') }} #{{ $classNum }} ({{ $awardCount }} {{ $awardCount != 1 ? __('awards required') : __('award required') }})
-                    </div>
-                    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px;">
-                        @foreach($group as $ribbon)
-                            @php
-                                $img      = asset('hlstatsimg/games/' . $realgame . '/ribbons/' . $ribbon->image);
-                                $fallback = asset('hlstatsimg/award.png');
-                            @endphp
-                            <a href="{{ route('awards.ribbon', [$ribbon->ribbonId, 'game' => $game]) }}" style="text-decoration:none;">
-                            <div style="background:var(--bg-surface-alt); border:1px solid var(--border); border-radius:var(--border-radius-md); padding:10px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:5px; transition:border-color .15s;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border)'">
-                                <div style="font-size:12px; font-weight:700; color:var(--text-heading);">{{ $ribbon->ribbonName }}</div>
-                                @if($ribbon->achievedcount > 0)
-                                    <div style="font-size:10px; color:var(--accent-primary);">{{ __('Achieved by :count players', ['count' => $ribbon->achievedcount]) }}</div>
-                                @else
-                                    <div style="font-size:10px; color:var(--text-secondary);">&nbsp;</div>
-                                @endif
-                                <img src="{{ $img }}" alt="{{ $ribbon->ribbonName }}" style="width:64px;height:64px;object-fit:contain;" onerror="this.onerror=null;this.src='{{ $fallback }}'">
+            <div class="hlx-stack">
+                @foreach($ribbonGroups as $awardCount => $group)
+                    @php $classNum++ @endphp
+                    <section class="hlx-card" aria-labelledby="ribbon-class-{{ $classNum }}">
+                        <div class="hlx-card__header">
+                            <h2 id="ribbon-class-{{ $classNum }}" class="hlx-card__title"><x-ui.icon name="star" /> {{ __('Ribbon Class') }} #{{ $classNum }}</h2>
+                            <span class="hlx-badge">{{ $awardCount }} {{ $awardCount != 1 ? __('awards required') : __('award required') }}</span>
+                        </div>
+                        <div class="hlx-card__body">
+                            <div class="hlx-grid" style="{{ $tileGrid }}">
+                                @foreach($group as $ribbon)
+                                    @php
+                                        $img      = asset('hlstatsimg/games/' . $realgame . '/ribbons/' . $ribbon->image);
+                                        $fallback = asset('hlstatsimg/award.png');
+                                    @endphp
+                                    <a href="{{ route('awards.ribbon', [$ribbon->ribbonId, 'game' => $game]) }}" class="{{ $tileClass }}" style="{{ $tileStyle }} text-decoration:none;">
+                                        <strong style="color:var(--text-heading);">{{ $ribbon->ribbonName }}</strong>
+                                        <img src="{{ $img }}" alt="" width="64" height="64" loading="lazy" style="object-fit:contain;" onerror="this.onerror=null;this.src='{{ $fallback }}'">
+                                        @if($ribbon->achievedcount > 0)
+                                            <span class="hlx-badge hlx-badge--accent">{{ __('Achieved by :count players', ['count' => $ribbon->achievedcount]) }}</span>
+                                        @endif
+                                    </a>
+                                @endforeach
                             </div>
-                            </a>
-                        @endforeach
-                    </div>
-                </div>
-            @endforeach
+                        </div>
+                    </section>
+                @endforeach
+            </div>
         @endif
-    </div>
+    </section>
 
 </div>
 
 </x-layouts.app>
-

@@ -1,22 +1,21 @@
 @php
     $footerPages = \App\Models\Page::footerLinks();
 @endphp
-<footer style="background-color:var(--bg-header); border-top:1px solid var(--border); padding:16px; text-align:center; margin-top:24px;">
-    <div style="color:var(--text-secondary); font-size:var(--font-size-sm);">
-        <strong style="color:var(--accent-secondary);">HLX:CE</strong>
-        &mdash;
-        <a href="https://github.com/Royal-Multi-Gamers/hlstatsx-community-edition-laravel" target="_blank" class="hlx-link" style="font-size:var(--font-size-sm);">HLStatsX Community Edition Laravel</a>
-        &mdash; GPL-2.0
-    </div>
-
-    @if($footerPages->isNotEmpty())
-        <div style="margin-top:8px; color:var(--text-secondary); font-size:var(--font-size-sm);">
-            @foreach($footerPages as $footerPage)
-                @if(!$loop->first)<span style="opacity:0.5;"> &middot; </span>@endif
-                <a href="{{ route('pages.show', $footerPage->slug) }}" class="hlx-link" style="font-size:var(--font-size-sm);">{{ $footerPage->renderedTitle() }}</a>
-            @endforeach
-            <span style="opacity:0.5;"> &middot; </span>
-            <a href="{{ route('cookies') }}" data-cookie-reopen class="hlx-link" style="font-size:var(--font-size-sm);">{{ __('Cookie settings') }}</a>
+<footer class="hlx-footer">
+    <div class="hlx-footer__inner">
+        <div>
+            <strong style="color:var(--accent-secondary);">HLX:CE</strong>
+            &mdash;
+            <a href="https://github.com/Royal-Multi-Gamers/hlstatsx-community-edition-laravel" target="_blank" rel="noopener">HLStatsX Community Edition Laravel</a>
+            &mdash; GPL-2.0
         </div>
-    @endif
+
+        <nav class="hlx-footer__links" aria-label="{{ __('Footer') }}">
+            @foreach($footerPages as $footerPage)
+                <a href="{{ route('pages.show', $footerPage->slug) }}">{{ $footerPage->renderedTitle() }}</a>
+            @endforeach
+            <a href="{{ route('help') }}">{{ __('Help') }}</a>
+            <a href="{{ route('cookies') }}" data-cookie-reopen>{{ __('Cookie settings') }}</a>
+        </nav>
+    </div>
 </footer>

@@ -4,38 +4,50 @@
     :gameNav="$game"
     activeTab="countries">
 
-@if(empty($countryClanRows))
-    <div class="hlx-muted" style="padding:40px; text-align:center;">{{ __('No data found.') }}</div>
-@else
-<div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-    <table class="hlx-table" style="font-size:12px;">
-        <thead><tr>
-            <th style="width:30px;">#</th>
-            <th>{{ __('Country') }}</th>
-            <th style="text-align:right;">{{ __('Clans') }}</th>
-            <th style="text-align:right;">{{ __('Players') }}</th>
-            <th style="text-align:right;">{{ __('Kills') }}</th>
-            <th style="text-align:right;">{{ __('Deaths') }}</th>
-        </tr></thead>
-        <tbody>
-            @foreach($countryClanRows as $i => $row)
-            <tr>
-                <td class="hlx-muted">{{ $i + 1 }}</td>
-                <td>
-                    <a href="{{ route('countries.clan-detail', [$row->flag, 'game' => $game]) }}" class="hlx-link" style="display:inline-flex;align-items:center;gap:6px;">
-                        <x-ui.flag :code="$row->flag ?? ''" />
-                        {{ $row->country ?: ($row->flag ?: __('Unknown')) }}
-                    </a>
-                </td>
-                <td class="hlx-text" style="text-align:right;">{{ number_format($row->clan_count) }}</td>
-                <td class="hlx-text" style="text-align:right;">{{ number_format($row->player_count) }}</td>
-                <td class="hlx-text" style="text-align:right;">{{ number_format($row->kills) }}</td>
-                <td class="hlx-text" style="text-align:right;">{{ number_format($row->deaths) }}</td>
-            </tr>
-            @endforeach
-        </tbody>
-    </table>
+<div class="hlx-page-head">
+    <div>
+        <h1 class="hlx-page-title">{{ __('Country Clans') }}</h1>
+    </div>
+    <a href="{{ route('countries.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Country Rankings') }}</a>
 </div>
+
+@if(empty($countryClanRows))
+    <div class="hlx-card hlx-empty">{{ __('No data found.') }}</div>
+@else
+    <section class="hlx-card" aria-labelledby="country-clans-list">
+        <div class="hlx-card__header">
+            <h2 id="country-clans-list" class="hlx-card__title"><x-ui.icon name="shield" /> {{ __('Clans') }}</h2>
+        </div>
+        <table class="hlx-table hlx-table--stack">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">{{ __('Country') }}</th>
+                    <th scope="col" class="is-num">{{ __('Clans') }}</th>
+                    <th scope="col" class="is-num">{{ __('Players') }}</th>
+                    <th scope="col" class="is-num">{{ __('Kills') }}</th>
+                    <th scope="col" class="is-num">{{ __('Deaths') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($countryClanRows as $i => $row)
+                    <tr>
+                        <td data-label="#"><span @class(['hlx-rank', 'hlx-rank--' . ($i + 1) => $i < 3])>{{ $i + 1 }}</span></td>
+                        <td data-primary>
+                            <a href="{{ route('countries.clan-detail', [$row->flag, 'game' => $game]) }}" class="hlx-link hlx-row" style="flex-wrap:nowrap;">
+                                <x-ui.flag :code="$row->flag ?? ''" />
+                                <span class="hlx-truncate">{{ $row->country ?: ($row->flag ?: __('Unknown')) }}</span>
+                            </a>
+                        </td>
+                        <td data-label="{{ __('Clans') }}" class="is-num"><strong>{{ format_number($row->clan_count) }}</strong></td>
+                        <td data-label="{{ __('Players') }}" class="is-num">{{ format_number($row->player_count) }}</td>
+                        <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($row->kills) }}</td>
+                        <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($row->deaths) }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </section>
 @endif
 
 </x-layouts.app>

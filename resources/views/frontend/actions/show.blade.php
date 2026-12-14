@@ -4,49 +4,51 @@
     :gameNav="$game"
     activeTab="actions">
 
-    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
-        <p class="hlx-muted">
-            <strong>{{ $action->description }}</strong>
-            from a total of <strong>{{ number_format($total) }}</strong> achievements
-        </p>
-        <a href="{{ route('actions.index', ['game' => $game]) }}" class="hlx-link" style="font-size:var(--font-size-sm);">
-            &larr; Back to Action Statistics
-        </a>
+    <div class="hlx-page-head">
+        <div style="min-width:0;">
+            <h1 class="hlx-page-title">{{ $action->description }}</h1>
+            <p class="hlx-page-subtitle">
+                {!! __('From a total of :count achievements', ['count' => '<strong>' . format_number($total) . '</strong>']) !!}
+            </p>
+        </div>
+        <a href="{{ route('actions.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Back to Action Statistics') }}</a>
     </div>
 
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-        <table class="hlx-table">
+    <section class="hlx-card" aria-labelledby="action-players">
+        <div class="hlx-card__header">
+            <h2 id="action-players" class="hlx-card__title"><x-ui.icon name="users" /> {{ __('Players') }}</h2>
+        </div>
+        <table class="hlx-table hlx-table--stack">
             <thead>
                 <tr>
-                    <th style="width:40px; text-align:center;">{{ __('Rank') }}</th>
-                    <th>{{ __('Player') }}</th>
-                    <th style="width:100px; text-align:right;">{{ __('Achieved') }}</th>
-                    <th style="width:130px; text-align:right;">{{ __('Skill Bonus Total') }}</th>
+                    <th scope="col">{{ __('Rank') }}</th>
+                    <th scope="col">{{ __('Player') }}</th>
+                    <th scope="col" class="is-num">{{ __('Achieved') }}</th>
+                    <th scope="col" class="is-num">{{ __('Skill Bonus Total') }}</th>
                 </tr>
             </thead>
             <tbody>
                 @php $rank = $players->firstItem(); @endphp
                 @forelse($players as $row)
                     <tr>
-                        <td style="text-align:center;" class="hlx-muted">{{ $rank++ }}</td>
-                        <td>
-                            <x-ui.flag :code="$row->flag ?? ''" />
-                            <a href="{{ route('players.show', $row->playerId) }}" class="hlx-link">
-                                {{ $row->lastName }}
-                            </a>
+                        <td data-label="{{ __('Rank') }}"><span @class(['hlx-rank', 'hlx-rank--' . $rank => $rank <= 3])>{{ $rank++ }}</span></td>
+                        <td data-primary>
+                            <span class="hlx-row" style="flex-wrap:nowrap;">
+                                <x-ui.flag :code="$row->flag ?? ''" />
+                                <a href="{{ route('players.show', $row->playerId) }}" class="hlx-link hlx-truncate">{{ $row->lastName }}</a>
+                            </span>
                         </td>
-                        <td class="hlx-text" style="text-align:right;">{{ number_format($row->achieved) }}</td>
-                        <td class="hlx-text" style="text-align:right;">{{ number_format($row->skill_bonus) }}</td>
+                        <td data-label="{{ __('Achieved') }}" class="is-num"><strong>{{ format_number($row->achieved) }}</strong></td>
+                        <td data-label="{{ __('Skill Bonus Total') }}" class="is-num">{{ format_number($row->skill_bonus) }}</td>
                     </tr>
                 @empty
-                    <tr>
-                        <td colspan="4" class="hlx-muted" style="text-align:center; padding:20px;">{{ __('No players found.') }}</td>
-                    </tr>
+                    <tr><td colspan="4" class="hlx-empty">{{ __('No players found.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>
-    </div>
-
-    <x-ui.pagination :paginator="$players" />
+        @if($players->hasPages())
+            <div class="hlx-card__footer"><x-ui.pagination :paginator="$players" /></div>
+        @endif
+    </section>
 
 </x-layouts.app>

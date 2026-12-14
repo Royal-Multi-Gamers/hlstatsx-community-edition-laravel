@@ -4,65 +4,68 @@
     :gameNav="$game"
     activeTab="maps">
 
-    <p class="hlx-muted" style="margin-bottom:1rem;">
-        From a total of <strong>{{ number_format($totalKills) }}</strong> kills
-        with <strong>{{ number_format($totalHeadshots) }}</strong> headshots
-    </p>
+    <div class="hlx-page-head">
+        <div>
+            <h1 class="hlx-page-title">{{ __('Map Statistics') }}</h1>
+            <p class="hlx-page-subtitle">
+                {!! __('From a total of :kills kills with :headshots headshots', [
+                    'kills' => '<strong>' . format_number($totalKills) . '</strong>',
+                    'headshots' => '<strong>' . format_number($totalHeadshots) . '</strong>',
+                ]) !!}
+            </p>
+        </div>
+    </div>
 
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-        <table class="hlx-table">
+    <section class="hlx-card" aria-labelledby="maps-list">
+        <div class="hlx-card__header">
+            <h2 id="maps-list" class="hlx-card__title"><x-ui.icon name="map" /> {{ __('Maps') }}</h2>
+        </div>
+        <table class="hlx-table hlx-table--stack">
             <thead>
                 <tr>
-                    <th style="width:40px; text-align:center;">{{ __('Rank') }}</th>
-                    <th>{{ __('Map') }}</th>
-                    <th style="width:75px; text-align:right;">{{ __('Kills') }}</th>
-                    <th style="width:55px; text-align:right;">%</th>
-                    <th style="width:160px;">{{ __('Ratio') }}</th>
-                    <th style="width:85px; text-align:right;">{{ __('Headshots') }}</th>
-                    <th style="width:55px; text-align:right;">%</th>
-                    <th style="width:160px;">{{ __('Ratio') }}</th>
-                    <th style="width:55px; text-align:right;">{{ __('HS:K') }}</th>
+                    <th scope="col">{{ __('Rank') }}</th>
+                    <th scope="col">{{ __('Map') }}</th>
+                    <th scope="col" class="is-num">{{ __('Kills') }}</th>
+                    <th scope="col" class="is-num">%</th>
+                    <th scope="col" style="width:140px;">{{ __('Ratio') }}</th>
+                    <th scope="col" class="is-num">{{ __('Headshots') }}</th>
+                    <th scope="col" class="is-num">%</th>
+                    <th scope="col" style="width:140px;">{{ __('Ratio') }}</th>
+                    <th scope="col" class="is-num">{{ __('HS:K') }}</th>
                 </tr>
             </thead>
             <tbody>
                 @php $rank = $maps->firstItem(); @endphp
                 @forelse($maps as $m)
-                    @php
-                        $kColor = $m->kpercent >= 50 ? '#facc15'
-                                : ($m->kpercent >= 25 ? '#fb923c' : '#f87171');
-                        $hColor = $m->hpercent >= 50 ? '#facc15'
-                                : ($m->hpercent >= 25 ? '#fb923c' : '#f87171');
-                    @endphp
                     <tr>
-                        <td style="text-align:center;" class="hlx-muted">{{ $rank++ }}</td>
-                        <td class="hlx-text" style="font-weight:600;">
+                        <td data-label="{{ __('Rank') }}"><span @class(['hlx-rank', 'hlx-rank--' . $rank => $rank <= 3])>{{ $rank++ }}</span></td>
+                        <td data-primary class="is-wrap">
                             <a href="{{ route('maps.show', [$m->map, 'game' => $game]) }}" class="hlx-link">{{ $m->map }}</a>
                         </td>
-                        <td class="hlx-text" style="text-align:right;">{{ number_format($m->kills) }}</td>
-                        <td class="hlx-muted" style="text-align:right;">{{ $m->kpercent }}%</td>
-                        <td>
-                            <div style="background:var(--bg-surface-alt); border-radius:3px; height:8px; overflow:hidden;">
-                                <div style="width:{{ min(100, $m->kpercent) }}%; height:100%; background:{{ $kColor }}; border-radius:3px;"></div>
+                        <td data-label="{{ __('Kills') }}" class="is-num"><strong>{{ format_number($m->kills) }}</strong></td>
+                        <td data-label="{{ __('Kills') }} %" class="is-num hlx-muted">{{ $m->kpercent }}%</td>
+                        <td data-label="{{ __('Ratio') }}">
+                            <div class="hlx-progress" style="width:100%; min-width:80px;" role="progressbar" aria-label="{{ __('Kills') }} %" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ (int) min(100, $m->kpercent) }}">
+                                <div class="hlx-progress__bar" style="width:{{ min(100, $m->kpercent) }}%;"></div>
                             </div>
                         </td>
-                        <td class="hlx-text" style="text-align:right;">{{ number_format($m->headshots) }}</td>
-                        <td class="hlx-muted" style="text-align:right;">{{ $m->hpercent }}%</td>
-                        <td>
-                            <div style="background:var(--bg-surface-alt); border-radius:3px; height:8px; overflow:hidden;">
-                                <div style="width:{{ min(100, $m->hpercent) }}%; height:100%; background:{{ $hColor }}; border-radius:3px;"></div>
+                        <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($m->headshots) }}</td>
+                        <td data-label="{{ __('Headshots') }} %" class="is-num hlx-muted">{{ $m->hpercent }}%</td>
+                        <td data-label="{{ __('Ratio') }}">
+                            <div class="hlx-progress" style="width:100%; min-width:80px;" role="progressbar" aria-label="{{ __('Headshots') }} %" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ (int) min(100, $m->hpercent) }}">
+                                <div class="hlx-progress__bar" style="width:{{ min(100, $m->hpercent) }}%;"></div>
                             </div>
                         </td>
-                        <td class="hlx-text" style="text-align:right; font-family:var(--font-family-mono);">{{ $m->hpk }}</td>
+                        <td data-label="{{ __('HS:K') }}" class="is-num hlx-mono">{{ $m->hpk }}</td>
                     </tr>
                 @empty
-                    <tr>
-                        <td colspan="9" class="hlx-muted" style="text-align:center; padding:20px;">{{ __('No maps found.') }}</td>
-                    </tr>
+                    <tr><td colspan="9" class="hlx-empty">{{ __('No maps found.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>
-    </div>
-
-    <x-ui.pagination :paginator="$maps" />
+        @if($maps->hasPages())
+            <div class="hlx-card__footer"><x-ui.pagination :paginator="$maps" /></div>
+        @endif
+    </section>
 
 </x-layouts.app>

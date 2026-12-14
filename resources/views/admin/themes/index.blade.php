@@ -25,18 +25,18 @@
                         @if(!$isActive)
                             <form action="{{ route('admin.themes.activate', $slug) }}" method="POST" style="display:inline;">
                                 @csrf
-                                <button type="submit" class="hlx-btn-gold" style="font-size:11px; padding:3px 8px;">{{ __('Activate') }}</button>
+                                <button type="submit" class="hlx-btn hlx-btn--primary" style="font-size:11px; padding:3px 8px;">{{ __('Activate') }}</button>
                             </form>
                         @endif
-                        <a href="{{ route('admin.themes.edit', $slug) }}" class="hlx-btn-green" style="font-size:11px; padding:3px 8px; text-decoration:none;">{{ __('Edit') }}</a>
+                        <a href="{{ route('admin.themes.edit', $slug) }}" class="hlx-btn hlx-btn--secondary" style="font-size:11px; padding:3px 8px; text-decoration:none;">{{ __('Edit') }}</a>
                         <form action="{{ route('admin.themes.duplicate', $slug) }}" method="POST" style="display:inline;">
                             @csrf
-                                <button type="submit" style="background:none; border:1px solid var(--border); color:var(--text-secondary); border-radius:var(--border-radius-sm); cursor:pointer; font-size:11px; padding:3px 8px;">{{ __('Copy') }}</button>
+                                <button type="submit" class="hlx-btn hlx-btn--sm hlx-btn--secondary">{{ __('Copy') }}</button>
                         </form>
                         @if(!$isActive)
                             <form action="{{ route('admin.themes.destroy', $slug) }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete this theme?')">
                                 @csrf @method('DELETE')
-                                <button type="submit" style="background:none; border:1px solid var(--status-offline); color:var(--status-offline); border-radius:var(--border-radius-sm); cursor:pointer; font-size:11px; padding:3px 8px;">{{ __('Delete') }}</button>
+                                <button type="submit" class="hlx-btn hlx-btn--sm hlx-btn--danger">{{ __('Delete') }}</button>
                             </form>
                         @endif
                     </div>

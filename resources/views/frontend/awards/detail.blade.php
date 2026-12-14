@@ -4,44 +4,53 @@
     :gameNav="$game"
     activeTab="awards">
 
-<div style="margin-bottom:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-    <img src="{{ asset('hlstatsimg/games/'.$realgame.'/dawards/'.strtolower($award->awardType.'_'.$award->code).'.png') }}"
-         alt="{{ $award->name }}" style="width:64px;height:64px;object-fit:contain;"
-         onerror="this.onerror=null;this.src='{{ asset('hlstatsimg/games/'.$realgame.'/dawards/w_standard.png') }}'">
-    <div>
-        <div style="font-size:20px; font-weight:700; color:var(--text-heading);">{{ $award->name }}</div>
-        <div class="hlx-muted" style="font-size:12px;">{{ $award->verb }}</div>
+<div class="hlx-page-head">
+    <div class="hlx-row" style="flex-wrap:nowrap; min-width:0;">
+        <img src="{{ asset('hlstatsimg/games/'.$realgame.'/dawards/'.strtolower($award->awardType.'_'.$award->code).'.png') }}"
+             alt="" width="64" height="64" style="object-fit:contain; flex-shrink:0;"
+             onerror="this.onerror=null;this.src='{{ asset('hlstatsimg/games/'.$realgame.'/dawards/w_standard.png') }}'">
+        <div style="min-width:0;">
+            <h1 class="hlx-page-title">{{ $award->name }}</h1>
+            <p class="hlx-page-subtitle">{{ $award->verb }}</p>
+        </div>
     </div>
+    <a href="{{ route('awards.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Awards') }}</a>
 </div>
 
-<div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-    <x-ui.section-title :title="__('Award History')" />
+<section class="hlx-card" aria-labelledby="award-history">
+    <div class="hlx-card__header">
+        <h2 id="award-history" class="hlx-card__title"><x-ui.icon name="trophy" /> {{ __('Award History') }}</h2>
+    </div>
     @if($history->isEmpty())
-        <div class="hlx-muted" style="padding:20px;text-align:center;">{{ __('No award history found.') }}</div>
+        <div class="hlx-empty">{{ __('No award history found.') }}</div>
     @else
-    <table class="hlx-table" style="font-size:12px;">
-        <thead><tr>
-            <th>{{ __('Date') }}</th>
-            <th>{{ __('Player') }}</th>
-            <th style="text-align:right;">{{ __('Count') }}</th>
-        </tr></thead>
-        <tbody>
-            @foreach($history as $row)
-            <tr>
-                <td class="hlx-muted">{{ \Carbon\Carbon::parse($row->awardTime)->locale(app()->getLocale())->translatedFormat('d F Y') }}</td>
-                <td>
-                    <span style="display:inline-flex;align-items:center;gap:5px;">
-                        <x-ui.flag :code="$row->flag ?? ''" />
-                        <a href="{{ route('players.show', $row->playerId) }}" class="hlx-link">{{ $row->lastName }}</a>
-                    </span>
-                </td>
-                <td class="hlx-text" style="text-align:right;">{{ number_format($row->count) }} {{ $award->verb }}</td>
-            </tr>
-            @endforeach
-        </tbody>
-    </table>
-    <x-ui.pagination :paginator="$history" />
+        <table class="hlx-table hlx-table--stack">
+            <thead>
+                <tr>
+                    <th scope="col">{{ __('Date') }}</th>
+                    <th scope="col">{{ __('Player') }}</th>
+                    <th scope="col" class="is-num">{{ __('Count') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($history as $row)
+                    <tr>
+                        <td data-label="{{ __('Date') }}" class="hlx-muted">{{ \Carbon\Carbon::parse($row->awardTime)->locale(app()->getLocale())->translatedFormat('d F Y') }}</td>
+                        <td data-primary>
+                            <span class="hlx-row" style="flex-wrap:nowrap;">
+                                <x-ui.flag :code="$row->flag ?? ''" />
+                                <a href="{{ route('players.show', $row->playerId) }}" class="hlx-link hlx-truncate">{{ $row->lastName }}</a>
+                            </span>
+                        </td>
+                        <td data-label="{{ __('Count') }}" class="is-num">{{ format_number($row->count) }} {{ $award->verb }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+        @if($history->hasPages())
+            <div class="hlx-card__footer"><x-ui.pagination :paginator="$history" /></div>
+        @endif
     @endif
-</div>
+</section>
 
 </x-layouts.app>

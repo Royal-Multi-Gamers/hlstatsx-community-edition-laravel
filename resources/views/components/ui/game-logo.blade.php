@@ -1,6 +1,6 @@
 @props(['game' => '', 'size' => 16])
 @if($game)
     <img src="{{ asset('hlstatsimg/games/' . $game . '/game.png') }}" alt="{{ $game }}" title="{{ $game }}"
-         style="width:{{ $size }}px; height:{{ $size }}px; object-fit:contain; vertical-align:middle; flex-shrink:0;"
+         {{ $attributes->merge(['class' => 'hlx-game-logo', 'style' => 'width:' . (int) $size . 'px; height:' . (int) $size . 'px;']) }}
          onerror="this.style.display='none'">
 @endif

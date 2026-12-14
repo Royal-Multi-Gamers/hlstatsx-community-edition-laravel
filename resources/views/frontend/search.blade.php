@@ -2,48 +2,59 @@
     :title="__('Search') . ' — ' . config('services.hlstats.site_name')"
     :breadcrumb="['HLStatsX' => route('home'), 'Search' => null]">
 
+    <div class="hlx-page-head">
+        <div>
+            <h1 class="hlx-page-title">{{ __('Search') }}</h1>
+            @if($query)
+                <p class="hlx-page-subtitle" aria-live="polite">{{ __(':count result(s) for ":query"', ['count' => $results->count(), 'query' => $query]) }}</p>
+            @endif
+        </div>
+    </div>
+
     {{-- Search form --}}
-    <form method="GET" action="{{ route('search') }}" style="margin-bottom:16px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <input type="hidden" name="game" value="{{ $game }}">
-        <input type="text" name="q" value="{{ $query }}"
-               style="background-color:var(--bg-surface); color:var(--text-primary); border:1px solid var(--border); border-radius:var(--border-radius-sm); padding:6px 12px; font-size:var(--font-size-sm); width:300px;"
-               placeholder="Search player name..." autofocus>
-        <button type="submit" class="hlx-btn-green" style="padding:6px 16px;">Search</button>
-    </form>
+    <section class="hlx-card" style="margin-bottom:var(--card-gap);" aria-label="{{ __('Search') }}">
+        <form method="GET" action="{{ route('search') }}" class="hlx-card__body hlx-toolbar" role="search">
+            <input type="hidden" name="game" value="{{ $game }}">
+            <div class="hlx-toolbar__field hlx-toolbar__field--grow">
+                <label class="hlx-label" for="search-q">{{ __('Player') }}</label>
+                <input type="search" id="search-q" name="q" value="{{ $query }}" class="hlx-input"
+                       placeholder="{{ __('Search player name...') }}" autofocus>
+            </div>
+            <button type="submit" class="hlx-btn hlx-btn--primary"><x-ui.icon name="search" /> {{ __('Search') }}</button>
+        </form>
+    </section>
 
     @if($query)
-        <div class="hlx-muted" style="font-size:var(--font-size-sm); margin-bottom:8px;">
-            {{ $results->count() }} result(s) for <strong class="hlx-text">"{{ $query }}"</strong>
-        </div>
-
-        <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-            <table class="hlx-table">
+        <section class="hlx-card" aria-labelledby="search-results">
+            <div class="hlx-card__header">
+                <h2 id="search-results" class="hlx-card__title"><x-ui.icon name="users" /> {{ __('Players') }}</h2>
+                <span class="hlx-badge">{{ $results->count() }}</span>
+            </div>
+            <table class="hlx-table hlx-table--stack">
                 <thead>
                     <tr>
-                        <th>{{ __('Player') }}</th>
-                        <th style="width:80px;">{{ __('Skill') }}</th>
-                        <th style="width:80px;">{{ __('Kills') }}</th>
-                        <th style="width:80px;">{{ __('Deaths') }}</th>
-                        <th style="width:55px;">{{ __('K:D') }}</th>
+                        <th scope="col">{{ __('Player') }}</th>
+                        <th scope="col" class="is-num" aria-sort="descending">{{ __('Skill') }}</th>
+                        <th scope="col" class="is-num">{{ __('Kills') }}</th>
+                        <th scope="col" class="is-num">{{ __('Deaths') }}</th>
+                        <th scope="col" class="is-num">{{ __('K:D') }}</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($results as $player)
                         <tr>
-                            <td><x-ui.player-link :player="$player" /></td>
-                            <td class="hlx-text">{{ number_format($player->skill) }}</td>
-                            <td class="hlx-text">{{ number_format($player->kills) }}</td>
-                            <td class="hlx-text">{{ number_format($player->deaths) }}</td>
-                            <td class="hlx-text">{{ $player->kd_ratio }}</td>
+                            <td data-primary><x-ui.player-link :player="$player" /></td>
+                            <td data-label="{{ __('Skill') }}" class="is-num"><strong>{{ format_number($player->skill) }}</strong></td>
+                            <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($player->kills) }}</td>
+                            <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($player->deaths) }}</td>
+                            <td data-label="{{ __('K:D') }}" class="is-num">{{ $player->kd_ratio }}</td>
                         </tr>
                     @empty
-                        <tr>
-                            <td colspan="5" class="hlx-muted" style="text-align:center; padding:20px;">{{ __('No players found.') }}</td>
-                        </tr>
+                        <tr><td colspan="5" class="hlx-empty">{{ __('No players found.') }}</td></tr>
                     @endforelse
                 </tbody>
             </table>
-        </div>
+        </section>
     @endif
 
 </x-layouts.app>

@@ -4,51 +4,53 @@
     :gameNav="$game"
     activeTab="maps">
 
-    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
-        <p class="hlx-muted">
-            <strong>{{ $map }}</strong>: From a total of
-            <strong>{{ number_format($totals->total_kills ?? 0) }}</strong> kills
-        </p>
-        <a href="{{ route('maps.index', ['game' => $game]) }}" class="hlx-link" style="font-size:var(--font-size-sm);">
-            &larr; Back to Map Statistics
-        </a>
+    <div class="hlx-page-head">
+        <div style="min-width:0;">
+            <h1 class="hlx-page-title hlx-truncate">{{ $map }}</h1>
+            <p class="hlx-page-subtitle">
+                {!! __('From a total of :kills kills', ['kills' => '<strong>' . format_number($totals->total_kills ?? 0) . '</strong>']) !!}
+            </p>
+        </div>
+        <a href="{{ route('maps.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Back to Map Statistics') }}</a>
     </div>
 
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-        <table class="hlx-table">
+    <section class="hlx-card" aria-labelledby="map-players">
+        <div class="hlx-card__header">
+            <h2 id="map-players" class="hlx-card__title"><x-ui.icon name="users" /> {{ __('Players') }}</h2>
+        </div>
+        <table class="hlx-table hlx-table--stack">
             <thead>
                 <tr>
-                    <th style="width:40px; text-align:center;">{{ __('Rank') }}</th>
-                    <th>{{ __('Player') }}</th>
-                    <th style="width:160px; text-align:right;">{{ __('Kills') }} on {{ $map }}</th>
-                    <th style="width:100px; text-align:right;">{{ __('Headshots') }}</th>
-                    <th style="width:70px; text-align:right;">{{ __('Hpk') }}</th>
+                    <th scope="col">{{ __('Rank') }}</th>
+                    <th scope="col">{{ __('Player') }}</th>
+                    <th scope="col" class="is-num">{{ __('Kills on :map', ['map' => $map]) }}</th>
+                    <th scope="col" class="is-num">{{ __('Headshots') }}</th>
+                    <th scope="col" class="is-num">{{ __('Hpk') }}</th>
                 </tr>
             </thead>
             <tbody>
                 @php $rank = $players->firstItem(); @endphp
                 @forelse($players as $row)
                     <tr>
-                        <td style="text-align:center;" class="hlx-muted">{{ $rank++ }}</td>
-                        <td>
-                            <x-ui.flag :code="$row->flag ?? ''" />
-                            <a href="{{ route('players.show', $row->playerId) }}" class="hlx-link">
-                                {{ $row->lastName }}
-                            </a>
+                        <td data-label="{{ __('Rank') }}"><span @class(['hlx-rank', 'hlx-rank--' . $rank => $rank <= 3])>{{ $rank++ }}</span></td>
+                        <td data-primary>
+                            <span class="hlx-row" style="flex-wrap:nowrap;">
+                                <x-ui.flag :code="$row->flag ?? ''" />
+                                <a href="{{ route('players.show', $row->playerId) }}" class="hlx-link hlx-truncate">{{ $row->lastName }}</a>
+                            </span>
                         </td>
-                        <td class="hlx-text" style="text-align:right;">{{ number_format($row->frags) }}</td>
-                        <td class="hlx-text" style="text-align:right;">{{ number_format($row->headshots) }}</td>
-                        <td class="hlx-text" style="text-align:right; font-family:var(--font-family-mono);">{{ $row->hpk }}</td>
+                        <td data-label="{{ __('Kills') }}" class="is-num"><strong>{{ format_number($row->frags) }}</strong></td>
+                        <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($row->headshots) }}</td>
+                        <td data-label="{{ __('Hpk') }}" class="is-num hlx-mono">{{ $row->hpk }}</td>
                     </tr>
                 @empty
-                    <tr>
-                        <td colspan="5" class="hlx-muted" style="text-align:center; padding:20px;">{{ __('No players found.') }}</td>
-                    </tr>
+                    <tr><td colspan="5" class="hlx-empty">{{ __('No players found.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>
-    </div>
-
-    <x-ui.pagination :paginator="$players" />
+        @if($players->hasPages())
+            <div class="hlx-card__footer"><x-ui.pagination :paginator="$players" /></div>
+        @endif
+    </section>
 
 </x-layouts.app>

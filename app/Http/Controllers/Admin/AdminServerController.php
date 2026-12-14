@@ -123,6 +123,12 @@ class AdminServerController extends Controller
     {
         $server = Server::findOrFail($id);
         $data   = $this->validated($request);
+        // The edit form never echoes the RCON password: blank keeps it, the checkbox clears it.
+        if ($request->boolean('rcon_clear')) {
+            $data['rcon_password'] = '';
+        } elseif (($data['rcon_password'] ?? '') === '') {
+            unset($data['rcon_password']);
+        }
         $server->update($data);
 
         // Met Ã  jour le paramÃ¨tre Mod si fourni

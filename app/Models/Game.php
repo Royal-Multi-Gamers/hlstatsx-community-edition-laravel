@@ -21,6 +21,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 
 class Game extends Model
@@ -59,6 +60,23 @@ class Game extends Model
         return $this->hasMany(Player::class, 'game', 'code');
     }
 
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget('nav_games'));
+        static::deleted(fn () => Cache::forget('nav_games'));
+    }
+
+    /**
+     * Visible games for the site navigation (header, menus), cached as plain rows.
+     * shortcut: query-builder deletes (admin game purge) show up after the 10 min TTL.
+     */
+    public static function navList(): \Illuminate\Database\Eloquent\Collection
+    {
+        return static::hydrate(Cache::remember('nav_games', 600, fn () =>
+            static::visible()->ordered()->get(['code', 'name', 'realgame'])->map->getAttributes()->all()
+        ));
+    }
+
     public function scopeVisible(Builder $query): Builder
     {
         // hidden is ENUM('0','1'); use string comparison
@@ -70,7 +88,8 @@ class Game extends Model
         static $hasSortOrder = null;
 
         if ($hasSortOrder === null) {
-            $hasSortOrder = Schema::hasColumn($this->getTable(), 'sortorder');
+            // schema check costs a DB round-trip on every request; the schema changes only on upgrade
+            $hasSortOrder = Cache::remember('hlstats_games_has_sortorder', 86400, fn () => Schema::hasColumn($this->getTable(), 'sortorder'));
         }
 
         if ($hasSortOrder) {

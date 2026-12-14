@@ -7,6 +7,6 @@
 @endphp
 
 <img src="{{ $src }}" alt="{{ $alt }}" title="{{ $alt }}"
-     width="{{ $size }}" height="{{ (int)($size * 0.6875) }}"
+     width="{{ (int) $size }}" height="{{ (int) round((int) $size * 0.6875) }}"
      style="vertical-align:middle; display:inline-block;"
      onerror="this.style.display='none'">

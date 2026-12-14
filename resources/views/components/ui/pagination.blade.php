@@ -1,33 +1,29 @@
 @props(['paginator'])
 
 @if($paginator->hasPages())
-    <div style="display:flex; gap:4px; justify-content:center; padding:12px 0;">
-
-        {{-- Previous --}}
+    <nav class="hlx-pagination" aria-label="{{ __('Page navigation') }}">
         @if($paginator->onFirstPage())
-            <span class="hlx-page-link" style="opacity:0.4;">&laquo;</span>
+            <span class="hlx-page-link is-disabled" aria-hidden="true">&laquo;</span>
         @else
-            <a href="{{ $paginator->previousPageUrl() }}" class="hlx-page-link">&laquo;</a>
+            <a href="{{ $paginator->previousPageUrl() }}" class="hlx-page-link" rel="prev" aria-label="{{ __('Previous') }}">&laquo;</a>
         @endif
 
-        {{-- Page numbers --}}
-        @foreach($paginator->getUrlRange(max(1, $paginator->currentPage() - 4), min($paginator->lastPage(), $paginator->currentPage() + 4)) as $page => $url)
+        @foreach($paginator->getUrlRange(max(1, $paginator->currentPage() - 3), min($paginator->lastPage(), $paginator->currentPage() + 3)) as $page => $url)
             @if($page == $paginator->currentPage())
-                <span class="hlx-page-link active" style="color:var(--link); font-weight:600;">{{ $page }}</span>
+                <span class="hlx-page-link active" aria-current="page">{{ $page }}</span>
             @else
                 <a href="{{ $url }}" class="hlx-page-link">{{ $page }}</a>
             @endif
         @endforeach
 
-        {{-- Next --}}
         @if($paginator->hasMorePages())
-            <a href="{{ $paginator->nextPageUrl() }}" class="hlx-page-link">&raquo;</a>
+            <a href="{{ $paginator->nextPageUrl() }}" class="hlx-page-link" rel="next" aria-label="{{ __('Next') }}">&raquo;</a>
         @else
-            <span class="hlx-page-link" style="opacity:0.4;">&raquo;</span>
+            <span class="hlx-page-link is-disabled" aria-hidden="true">&raquo;</span>
         @endif
 
-        <span style="color:var(--text-secondary); font-size:var(--font-size-sm); margin-left:8px; align-self:center;">
-            {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} of {{ number_format($paginator->total()) }}
+        <span class="hlx-pagination__summary">
+            {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} / {{ format_number($paginator->total()) }}
         </span>
-    </div>
+    </nav>
 @endif

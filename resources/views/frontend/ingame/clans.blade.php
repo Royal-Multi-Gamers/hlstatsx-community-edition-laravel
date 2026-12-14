@@ -7,9 +7,9 @@
 <tr>
     <td class="muted">{{ $i + 1 }}</td>
     <td><a href="{{ route('clans.show', [$c->clanId, 'game' => $game]) }}" target="_top">@if($c->tag)[{{ $c->tag }}] @endif{{ $c->name }}</a></td>
-    <td class="num">{{ number_format($c->members) }}</td>
-    <td class="num">{{ number_format($c->kills) }}</td>
-    <td class="num">{{ number_format($c->deaths) }}</td>
+    <td class="num">{{ format_number($c->members) }}</td>
+    <td class="num">{{ format_number($c->kills) }}</td>
+    <td class="num">{{ format_number($c->deaths) }}</td>
 </tr>
 @endforeach
 </tbody>

@@ -1,15 +1,15 @@
 <x-layouts.admin title="Bans">
 
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden; margin-bottom:24px;">
+    <div class="hlx-card hlx-table-wrap" style="margin-bottom:24px;">
         <table class="hlx-table">
             <thead>
                 <tr>
                     <th>{{ __('Date') }}</th>
                     <th>{{ __('Player') }}</th>
                     <th>{{ __('Reason') }}</th>
-                    <th>Expires</th>
-                    <th>Status</th>
-                    <th>Actions</th>
+                    <th>{{ __('Expires') }}</th>
+                    <th>{{ __('Status') }}</th>
+                    <th>{{ __('Actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -31,23 +31,23 @@
                         </td>
                         <td style="font-size:var(--font-size-sm);">
                             @if($ban->is_active)
-                                <span style="color:var(--status-offline);">Active</span>
+                                <span style="color:var(--status-offline);">{{ __('Active') }}</span>
                             @else
-                                <span style="color:var(--status-online);">Expired</span>
+                                <span style="color:var(--status-online);">{{ __('Expired') }}</span>
                             @endif
                         </td>
                         <td>
                             @if($ban->is_active)
                                 <form action="{{ route('admin.bans.destroy', $ban->banId) }}" method="POST" style="display:inline;">
                                     @csrf @method('DELETE')
-                                    <button type="submit" style="background:none; border:none; color:var(--status-offline); cursor:pointer; font-size:var(--font-size-sm); padding:0;">Remove</button>
+                                    <button type="submit" class="hlx-link-btn is-danger">{{ __('Remove') }}</button>
                                 </form>
                             @endif
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="hlx-muted" style="text-align:center; padding:20px;">No bans found.</td>
+                        <td colspan="6" class="hlx-muted" style="text-align:center; padding:20px;">{{ __('No bans found.') }}</td>
                     </tr>
                 @endforelse
             </tbody>

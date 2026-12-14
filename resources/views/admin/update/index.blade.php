@@ -15,7 +15,7 @@
     @endif
 
     {{-- Current status --}}
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); padding:20px; margin-bottom:20px; background:var(--bg-surface);">
+    <div class="hlx-card hlx-form-card" style="margin-bottom:20px;">
         <h2 style="margin:0 0 16px; font-size:var(--font-size-lg); color:var(--text-primary);">{{ __('Version status') }}</h2>
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:16px;">
@@ -64,7 +64,7 @@
     {{-- Release notes --}}
     @if($versionInfo['latest'] && ! $versionInfo['upToDate'])
         @php $release = $versionInfo['latest']; @endphp
-        <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); padding:20px; margin-bottom:20px; background:var(--bg-surface);">
+        <div class="hlx-card hlx-form-card" style="margin-bottom:20px;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; gap:12px; flex-wrap:wrap;">
                 <div>
                     <h2 style="margin:0 0 4px; font-size:var(--font-size-lg); color:var(--text-primary);">
@@ -77,7 +77,7 @@
                     @endif
                 </div>
                 <a href="{{ $release['html_url'] ?? '#' }}" target="_blank" rel="noopener"
-                   class="hlx-btn-secondary" style="font-size:var(--font-size-sm);">
+                   class="hlx-btn hlx-btn--secondary" style="font-size:var(--font-size-sm);">
                     {{ __('View on GitHub') }} ↗
                 </a>
             </div>
@@ -101,7 +101,7 @@
                 <li>{{ __('A database backup beforehand is strongly recommended') }}</li>
             </ul>
 
-            <button type="button" id="hlx-update-start" class="hlx-btn-gold" style="font-size:var(--font-size-base);">
+            <button type="button" id="hlx-update-start" class="hlx-btn hlx-btn--primary" style="font-size:var(--font-size-base);">
                 {{ __('↑ Update to :version', ['version' => $versionInfo['latestTag']]) }}
             </button>
 
@@ -120,7 +120,7 @@
                 @foreach($steps as $key => $label)
                     <div data-step="{{ $key }}" style="margin-bottom:10px; opacity:.4;" class="hlx-step">
                         <div style="display:flex; justify-content:space-between; font-size:var(--font-size-sm); margin-bottom:4px;">
-                            <span><span class="hlx-step-icon">○</span> {{ $label }}</span>
+                            <span><span class="hlx-step-icon">○</span> {{ __($label) }}</span>
                             <span class="hlx-step-pct" style="font-family:var(--font-family-mono); color:var(--text-muted);">—</span>
                         </div>
                         <div style="height:6px; background:var(--bg-surface-alt); border-radius:3px; overflow:hidden;">

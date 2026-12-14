@@ -20,8 +20,10 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Game;
+use App\Models\Player;
 use App\Models\Server;
 use App\Services\StatsService;
+use App\Services\SteamService;
 use App\Services\ThemeService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -32,6 +34,7 @@ class HomeController extends Controller
     public function __construct(
         private StatsService $stats,
         private ThemeService $theme,
+        private SteamService $steam,
     ) {}
 
     public function index()
@@ -110,7 +113,25 @@ class HomeController extends Controller
 
         $voiceServers = $this->getVoiceServers();
 
-        return view('frontend.home', compact('globalStats', 'games', 'serverMarkers', 'playerMarkers', 'tileUrl', 'voiceServers'));
+        // Cached as plain arrays: the cache store only unserializes scalar data.
+        $topPlayers = collect(Cache::remember('home_top_players', 300, fn() => Player::ranked()
+            ->orderByDesc('skill')
+            ->limit(10)
+            ->get(['playerId', 'lastName', 'country', 'flag', 'skill', 'kills', 'deaths', 'connection_time', 'game'])
+            ->toArray()))->map(fn(array $p) => (object) $p);
+        $avatars     = $this->steam->cachedAvatars($topPlayers->pluck('playerId'));
+        $gameNames   = $games->mapWithKeys(fn($row) => [$row['game']->code => $row['game']->name]);
+        $live        = [
+            'servers'  => $this->stats->getLiveServers(),
+            'activity' => $this->stats->getRecentActivity(),
+        ];
+        $live['online'] = array_sum(array_column($live['servers'], 'players'));
+        $trend       = $this->stats->getTrend();
+
+        return view('frontend.home', compact(
+            'globalStats', 'games', 'serverMarkers', 'playerMarkers', 'tileUrl', 'voiceServers',
+            'topPlayers', 'avatars', 'gameNames', 'live', 'trend'
+        ));
     }
 
     private function getVoiceServers(): array

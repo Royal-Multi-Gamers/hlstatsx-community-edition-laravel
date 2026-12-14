@@ -163,13 +163,16 @@ class ServerStatusService
      */
     private function resolveGame(Server $server): ?Game
     {
-        static $gameCache = [];
+        static $games = null;
         $code = (string) $server->getAttribute('game');
         if ($code === '') {
             return null;
         }
 
-        return $gameCache[$code] ??= Game::find($code);
+        // The games table is tiny: one query for all of them instead of one per server.
+        $games ??= Game::all()->keyBy('code');
+
+        return $games->get($code);
     }
 
     /**

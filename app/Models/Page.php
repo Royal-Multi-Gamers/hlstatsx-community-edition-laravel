@@ -21,6 +21,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * An editable static page (privacy policy, cookie policy, legal notice, ...).
@@ -47,6 +48,12 @@ class Page extends Model
 
     public const FALLBACK_LOCALE = 'en';
 
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget('footer_pages'));
+        static::deleted(fn () => Cache::forget('footer_pages'));
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true);
@@ -70,10 +77,15 @@ class Page extends Model
     {
         $locale = $locale ?? app()->getLocale();
 
-        return static::published()
+        // Shown on every page: cache the rows (all locales) and pick the locale in PHP.
+        $rows = Cache::remember('footer_pages', 600, fn () => static::published()
             ->where('show_in_footer', true)
             ->orderBy('sort_order')
             ->get()
+            ->map->getAttributes()
+            ->all());
+
+        return static::hydrate($rows)
             ->groupBy('slug')
             ->map(fn (Collection $translations) => $translations->firstWhere('locale', $locale)
                 ?? $translations->firstWhere('locale', self::FALLBACK_LOCALE)

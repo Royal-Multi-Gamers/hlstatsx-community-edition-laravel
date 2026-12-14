@@ -7,52 +7,51 @@
 
 @php
     $links = [
-        ['label' => __('Home'),    'url' => route('home')],
-        ['label' => __('Players'), 'url' => route('players.index')],
-        ['label' => __('Servers'), 'url' => route('servers.index')],
-        ['label' => __('Clans'),   'url' => route('clans.index')],
-        ['label' => __('Maps'),    'url' => route('maps.index')],
-        ['label' => __('Awards'),  'url' => route('awards.index')],
+        ['icon' => 'home',   'label' => __('Home'),    'url' => route('home')],
+        ['icon' => 'users',  'label' => __('Players'), 'url' => route('players.index')],
+        ['icon' => 'server', 'label' => __('Servers'), 'url' => route('servers.index')],
+        ['icon' => 'shield', 'label' => __('Clans'),   'url' => route('clans.index')],
+        ['icon' => 'map',    'label' => __('Maps'),    'url' => route('maps.index')],
+        ['icon' => 'trophy', 'label' => __('Awards'),  'url' => route('awards.index')],
     ];
+    $icon = match ((string) $code) {
+        '403'        => 'shield',
+        '404', '410' => 'search',
+        '419', '429' => 'clock',
+        default      => 'help',
+    };
 @endphp
 
-<div style="max-width:640px; margin:48px auto; text-align:center;">
+<section class="hlx-card hlx-reveal" style="max-width:640px; margin:48px auto; text-align:center;">
+    <div class="hlx-card__body hlx-stack" style="align-items:center; padding:40px var(--card-padding);">
 
-    <div style="font-size:84px; line-height:1; font-weight:700; color:var(--accent-primary); letter-spacing:-.04em;">
-        {{ $code }}
+        <span class="hlx-stat__icon" style="width:56px; height:56px;"><x-ui.icon :name="$icon" size="28" /></span>
+
+        <div class="hlx-num" style="font-size:72px; line-height:1; font-weight:var(--font-weight-bold); color:var(--accent-primary); letter-spacing:-.04em;" aria-hidden="true">
+            {{ $code }}
+        </div>
+
+        <div>
+            <h1 class="hlx-page-title">{{ $title }}</h1>
+            <p class="hlx-page-subtitle" style="margin-top:8px; line-height:1.7;">{{ $message }}</p>
+        </div>
+
+        @if($showSearch)
+            <form action="{{ route('search') }}" method="get" class="hlx-toolbar" role="search" style="width:100%; max-width:420px; justify-content:center;">
+                <div class="hlx-toolbar__field hlx-toolbar__field--grow">
+                    <label for="error-search" class="hlx-sr-only">{{ __('Search') }}</label>
+                    <input id="error-search" type="search" name="q" value="{{ request()->query('q') }}" class="hlx-input"
+                           placeholder="{{ __('Search for a player, clan or server…') }}">
+                </div>
+                <button type="submit" class="hlx-btn hlx-btn--primary"><x-ui.icon name="search" /> {{ __('Search') }}</button>
+            </form>
+        @endif
+
+        <nav class="hlx-row" style="justify-content:center;" aria-label="{{ __('Navigation') }}">
+            @foreach($links as $link)
+                <a href="{{ $link['url'] }}" class="hlx-btn hlx-btn--secondary hlx-btn--sm"><x-ui.icon :name="$link['icon']" /> {{ $link['label'] }}</a>
+            @endforeach
+        </nav>
+
     </div>
-
-    <h1 style="margin:12px 0 0; font-size:22px; font-weight:600; color:var(--text-heading);">
-        {{ $title }}
-    </h1>
-
-    <p style="margin:12px 0 0; font-size:13px; line-height:1.7; color:var(--text-secondary);">
-        {{ $message }}
-    </p>
-
-    @if($showSearch)
-        <form action="{{ route('search') }}" method="get"
-              style="display:flex; gap:6px; justify-content:center; margin-top:24px;">
-            <input type="text" name="q" value="{{ request()->query('q') }}"
-                   placeholder="{{ __('Search for a player, clan or server…') }}"
-                   style="flex:1; max-width:340px; font-size:13px; padding:7px 10px;
-                          background:var(--bg-surface-alt); border:1px solid var(--border);
-                          border-radius:var(--border-radius-sm); color:var(--text-primary);">
-            <button type="submit" class="hlx-btn-gold" style="padding:7px 14px; font-size:13px;">
-                {{ __('Search') }}
-            </button>
-        </form>
-    @endif
-
-    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:28px;">
-        @foreach($links as $link)
-            <a href="{{ $link['url'] }}"
-               style="font-size:12px; padding:6px 14px; text-decoration:none;
-                      background:var(--bg-surface-alt); border:1px solid var(--border);
-                      border-radius:var(--border-radius-pill); color:var(--link);">
-                {{ $link['label'] }}
-            </a>
-        @endforeach
-    </div>
-
-</div>
+</section>

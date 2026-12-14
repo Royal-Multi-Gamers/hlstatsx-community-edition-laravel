@@ -34,8 +34,9 @@ class ServerController extends Controller
             ->when($game, fn($q) => $q->forGame($game))
             ->with('game')
             ->get();
+        $live = $this->liveSnapshot();
 
-        return view('frontend.servers.index', compact('servers', 'game'));
+        return view('frontend.servers.index', compact('servers', 'game', 'live'));
     }
 
     public function show(int $id)
@@ -45,8 +46,17 @@ class ServerController extends Controller
         $chart         = $this->stats->getActivityChart($id);
         $chartLabels   = $chart['labels'] ?? [];
         $chartData     = $chart['kills']  ?? [];
+        $live          = $this->liveSnapshot();
 
-        return view('frontend.servers.show', compact('server', 'onlinePlayers', 'chartLabels', 'chartData'));
+        return view('frontend.servers.show', compact('server', 'onlinePlayers', 'chartLabels', 'chartData', 'live'));
+    }
+
+    /** Initial payload for the hlxPoll component (same shape as /api/v1/live/servers). */
+    private function liveSnapshot(): array
+    {
+        $servers = $this->stats->getLiveServers();
+
+        return ['servers' => $servers, 'online' => array_sum(array_column($servers, 'players'))];
     }
 
     public function status(int $id)

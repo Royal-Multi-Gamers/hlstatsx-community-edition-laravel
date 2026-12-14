@@ -9,44 +9,51 @@
     $fallback = asset('hlstatsimg/games/' . $realgame . '/roles/default.png');
 @endphp
 
-<div style="margin-bottom:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-    <img src="{{ $img }}" alt="{{ $role->name }}" style="width:64px;height:64px;object-fit:contain;"
-         onerror="this.onerror=null;this.src='{{ $fallback }}'">
-    <div>
-        <div style="font-size:20px; font-weight:700; color:var(--text-heading);">{{ $role->name }}</div>
-        <div class="hlx-muted" style="font-size:12px;">{{ $role->code }}</div>
+<div class="hlx-page-head">
+    <div class="hlx-row" style="flex-wrap:nowrap; min-width:0;">
+        <img src="{{ $img }}" alt="" width="64" height="64" style="object-fit:contain; flex-shrink:0;"
+             onerror="this.onerror=null;this.src='{{ $fallback }}'">
+        <div style="min-width:0;">
+            <h1 class="hlx-page-title">{{ $role->name }}</h1>
+            <p class="hlx-page-subtitle hlx-mono">{{ $role->code }}</p>
+        </div>
     </div>
+    <a href="{{ route('roles.index', ['game' => $game]) }}" class="hlx-btn hlx-btn--ghost hlx-btn--sm">&larr; {{ __('Roles') }}</a>
 </div>
 
-<div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-    <x-ui.section-title :title="__('Top Players')" />
+<section class="hlx-card" aria-labelledby="role-players">
+    <div class="hlx-card__header">
+        <h2 id="role-players" class="hlx-card__title"><x-ui.icon name="trophy" /> {{ __('Top Players') }}</h2>
+    </div>
     @if($players->isEmpty())
-        <div class="hlx-muted" style="padding:20px;text-align:center;">{{ __('No players found.') }}</div>
+        <div class="hlx-empty">{{ __('No players found.') }}</div>
     @else
-    <table class="hlx-table" style="font-size:12px;">
-        <thead><tr>
-            <th>#</th>
-            <th>{{ __('Player') }}</th>
-            <th style="text-align:right;">{{ __('Kills') }}</th>
-            <th style="text-align:right;">{{ __('Skill') }}</th>
-        </tr></thead>
-        <tbody>
-            @foreach($players as $i => $player)
-            <tr>
-                <td class="hlx-muted">{{ $i + 1 }}</td>
-                <td>
-                    <span style="display:inline-flex;align-items:center;gap:5px;">
-                        <x-ui.flag :code="$player->flag ?? ''" />
-                        <a href="{{ route('players.show', $player->playerId) }}" class="hlx-link">{{ $player->lastName }}</a>
-                    </span>
-                </td>
-                <td class="hlx-text" style="text-align:right;">{{ number_format($player->kills) }}</td>
-                <td class="hlx-text" style="text-align:right;">{{ number_format($player->skill) }}</td>
-            </tr>
-            @endforeach
-        </tbody>
-    </table>
+        <table class="hlx-table hlx-table--stack">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">{{ __('Player') }}</th>
+                    <th scope="col" class="is-num">{{ __('Kills') }}</th>
+                    <th scope="col" class="is-num">{{ __('Skill') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($players as $i => $player)
+                    <tr>
+                        <td data-label="#"><span @class(['hlx-rank', 'hlx-rank--' . ($i + 1) => $i < 3])>{{ $i + 1 }}</span></td>
+                        <td data-primary>
+                            <span class="hlx-row" style="flex-wrap:nowrap;">
+                                <x-ui.flag :code="$player->flag ?? ''" />
+                                <a href="{{ route('players.show', $player->playerId) }}" class="hlx-link hlx-truncate">{{ $player->lastName }}</a>
+                            </span>
+                        </td>
+                        <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($player->kills) }}</td>
+                        <td data-label="{{ __('Skill') }}" class="is-num"><strong>{{ format_number($player->skill) }}</strong></td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
     @endif
-</div>
+</section>
 
 </x-layouts.app>

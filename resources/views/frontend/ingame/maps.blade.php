@@ -7,7 +7,7 @@
 <tr>
     <td class="muted">{{ $i + 1 }}</td>
     <td><a href="{{ route('maps.show', [$m->map, 'game' => $game]) }}" target="_top">{{ $m->map }}</a></td>
-    <td class="num">{{ number_format($m->kills) }}</td>
+    <td class="num">{{ format_number($m->kills) }}</td>
 </tr>
 @endforeach
 </tbody>

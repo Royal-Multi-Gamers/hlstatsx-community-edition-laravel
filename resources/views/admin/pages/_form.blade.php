@@ -11,13 +11,8 @@
     </div>
 @endif
 
-@if(session('success'))
-    <div style="background:var(--bg-surface-alt); border:1px solid var(--border); border-radius:var(--border-radius-sm); padding:8px 12px; margin-bottom:12px; font-size:var(--font-size-sm); color:#4ade80;">
-        {{ session('success') }}
-    </div>
-@endif
 
-<div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden; margin-bottom:16px;">
+<div class="hlx-card hlx-table-wrap" style="margin-bottom:16px;">
     <table class="hlx-table" style="margin:0;">
         <tr>
             <td style="width:30%; color:var(--text-secondary); font-size:var(--font-size-sm); padding:8px 14px;">{{ __('Slug') }}</td>
@@ -56,7 +51,7 @@
                           style="{{ $inputStyle }} max-width:100%; font-family:var(--font-family-mono); font-size:12px; line-height:1.5;" required>{{ old('body', $page->body) }}</textarea>
                 <div class="hlx-muted" style="font-size:11px; margin-top:4px;">
                     {{ __('HTML is allowed. Placeholders replaced when the page is displayed:') }}
-                    <code>%SITE_NAME%</code>, <code>%SITE_URL%</code>, <code>%CONTACT%</code>.
+                    <code>{{ __('%SITE_NAME%') }}</code>, <code>{{ __('%SITE_URL%') }}</code>, <code>{{ __('%CONTACT%') }}</code>.
                 </div>
             </td>
         </tr>

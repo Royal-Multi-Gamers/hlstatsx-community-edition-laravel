@@ -31,7 +31,8 @@ class BanController extends Controller
         $bans = Ban::with(['player'])
             ->when($game, fn($q) => $q->whereHas('player', fn($pq) => $pq->where('game', $game)))
             ->orderByDesc('created')
-            ->paginate(50);
+            ->paginate(50)
+            ->withQueryString();
 
         return view('frontend.bans.index', compact('bans', 'game'));
     }

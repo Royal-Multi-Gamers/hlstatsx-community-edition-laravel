@@ -4,55 +4,64 @@
     :gameNav="$game"
     activeTab="bans">
 
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-        <table class="hlx-table">
+    <div class="hlx-page-head">
+        <div>
+            <h1 class="hlx-page-title">{{ __('Bans') }}</h1>
+            <p class="hlx-page-subtitle">{{ format_number($bans->total(), 0, ',', ' ') }} {{ __('Bans') }}</p>
+        </div>
+    </div>
+
+    <section class="hlx-card" aria-labelledby="bans-list">
+        <div class="hlx-card__header">
+            <h2 id="bans-list" class="hlx-card__title"><x-ui.icon name="ban" /> {{ __('Bans') }}</h2>
+        </div>
+        <table class="hlx-table hlx-table--stack">
             <thead>
                 <tr>
-                    <th style="width:140px;">{{ __('Date') }}</th>
-                    <th>{{ __('Player') }}</th>
-                    <th>{{ __('Reason') }}</th>
-                    <th style="width:100px;">{{ __('Expires') }}</th>
-                    <th style="width:70px;">{{ __('Status') }}</th>
+                    <th scope="col" aria-sort="descending">{{ __('Date') }}</th>
+                    <th scope="col">{{ __('Player') }}</th>
+                    <th scope="col">{{ __('Reason') }}</th>
+                    <th scope="col">{{ __('Expires') }}</th>
+                    <th scope="col">{{ __('Status') }}</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($bans as $ban)
                     <tr>
-                        <td class="hlx-muted" style="font-family:var(--font-family-mono); font-size:var(--font-size-sm); white-space:nowrap;">
-                            {{ \Carbon\Carbon::parse($ban->created)->format('Y-m-d H:i') }}
-                        </td>
-                        <td>
+                        <td data-label="{{ __('Date') }}" class="hlx-mono hlx-muted">{{ \Carbon\Carbon::parse($ban->created)->format('Y-m-d H:i') }}</td>
+                        <td data-primary>
                             @if($ban->player)
                                 <x-ui.player-link :player="$ban->player" />
                             @else
                                 <span class="hlx-muted">—</span>
                             @endif
                         </td>
-                        <td class="hlx-text" style="word-break:break-word; max-width:400px;">{{ $ban->reason ?: '—' }}</td>
-                        <td class="hlx-muted" style="font-size:var(--font-size-sm); white-space:nowrap;">
-                            @if($ban->is_permanent)
-                                <span style="color:var(--status-offline);">Permanent</span>
+                        <td data-label="{{ __('Reason') }}" class="is-wrap" style="max-width:400px; word-break:break-word;">{{ $ban->reason ?: '—' }}</td>
+                        <td data-label="{{ __('Expires') }}">
+                            @if($ban->isPermanent())
+                                <span class="hlx-badge hlx-badge--error">{{ __('Permanent') }}</span>
                             @else
-                                {{ \Carbon\Carbon::parse($ban->ban_end)->format('Y-m-d') }}
+                                <span class="hlx-mono">{{ \Carbon\Carbon::parse($ban->expires)->format('Y-m-d') }}</span>
                             @endif
                         </td>
-                        <td>
-                            @if($ban->is_active)
-                                <span style="color:var(--status-offline); font-size:var(--font-size-sm);">Active</span>
+                        <td data-label="{{ __('Status') }}">
+                            @if($ban->isActive())
+                                <span class="hlx-badge hlx-badge--error">{{ __('Active') }}</span>
                             @else
-                                <span style="color:var(--status-online); font-size:var(--font-size-sm);">Expired</span>
+                                <span class="hlx-badge hlx-badge--success">{{ __('Expired') }}</span>
                             @endif
                         </td>
                     </tr>
                 @empty
-                    <tr>
-                        <td colspan="5" class="hlx-muted" style="text-align:center; padding:20px;">No bans found.</td>
-                    </tr>
+                    <tr><td colspan="5" class="hlx-empty">{{ __('No bans found.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>
-    </div>
-
-    <x-ui.pagination :paginator="$bans" />
+        @if($bans->hasPages())
+            <div class="hlx-card__footer">
+                <x-ui.pagination :paginator="$bans" />
+            </div>
+        @endif
+    </section>
 
 </x-layouts.app>

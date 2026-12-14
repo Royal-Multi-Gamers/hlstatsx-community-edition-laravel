@@ -14,212 +14,259 @@
         ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) !!}</script>
     </x-slot:head>
 
-<div x-data="{ tab: 'members' }">
+@php
+    $fmt = fn ($n) => format_number($n);
+    $totalKills  = (int) $members->sum('kills');
+    $totalDeaths = (int) $members->sum('deaths');
+    $totalHS     = (int) $members->sum('headshots');
+
+    // Only http(s) links are rendered; a bare domain gets a scheme, anything else is dropped.
+    $homepage = trim((string) ($clan->homepage ?? ''));
+    if ($homepage !== '' && !preg_match('#^https?://#i', $homepage)) {
+        $homepage = preg_match('#^[a-z][a-z0-9+.-]*:#i', $homepage) ? '' : 'http://' . $homepage;
+    }
+
+    $tabs = ['members' => __('Members'), 'weapons' => __('Weapons'), 'maps' => __('Maps'), 'teams' => __('Teams'), 'actions' => __('Actions')];
+@endphp
 
 {{-- Clan header --}}
-<div class="hlx-surface" style="border:1px solid var(--border); border-radius:var(--border-radius-md); padding:16px; margin-bottom:16px;">
-    <h2 style="margin:0 0 4px; color:var(--text-heading);">{{ $clan->name }}</h2>
-    <div class="hlx-muted" style="font-size:var(--font-size-sm);">
-        {{ __('Tag') }}: <strong class="hlx-text">{{ $clan->tag }}</strong> &nbsp;&bull;&nbsp;
-        {{ __('Game') }}: <strong class="hlx-text">{{ $game }}</strong>
-    </div>
-    @php $totalKillsHeader = $members->sum('kills'); $totalDeathsHeader = $members->sum('deaths'); $totalHSHeader = $members->sum('headshots'); @endphp
-    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(100px, 1fr)); gap:8px; margin-top:12px;">
-        @foreach([__('Kills') => number_format($totalKillsHeader), __('Deaths') => number_format($totalDeathsHeader), __('Headshots') => number_format($totalHSHeader)] as $label => $value)
-            <div style="background-color:var(--bg-surface-alt); border:1px solid var(--border); border-radius:var(--border-radius-sm); padding:6px 8px; text-align:center;">
-                <div class="hlx-muted" style="font-size:10px; text-transform:uppercase; margin-bottom:2px;">{{ $label }}</div>
-                <div class="hlx-text" style="font-size:14px; font-weight:600; font-family:var(--font-family-mono);">{{ $value }}</div>
+<div class="hlx-page-head">
+    <div class="hlx-row" style="flex-wrap:nowrap; align-items:center; gap:14px; min-width:0;">
+        <span class="hlx-avatar hlx-avatar--lg" aria-hidden="true"><x-ui.icon name="shield" /></span>
+        <div style="min-width:0;">
+            <h1 class="hlx-page-title" style="word-break:break-word;">{{ $clan->name }}</h1>
+            <div class="hlx-page-subtitle hlx-row" style="gap:6px 12px;">
+                @if($clan->tag !== null && $clan->tag !== '')
+                    <span><span class="hlx-muted">{{ __('Tag') }}:</span> <span class="hlx-badge hlx-mono">{{ $clan->tag }}</span></span>
+                @endif
+                <span class="hlx-row" style="gap:6px;"><span class="hlx-muted">{{ __('Game') }}:</span> <x-ui.game-logo :game="$realgame" :size="16" /> <a href="{{ route('game.show', $game) }}" class="hlx-link">{{ $gameName }}</a></span>
+                @if($homepage !== '')
+                    <a href="{{ $homepage }}" class="hlx-link hlx-row" style="gap:4px;" target="_blank" rel="noopener nofollow" data-no-spa>
+                        <x-ui.icon name="external" /> {{ __('Homepage') }}
+                    </a>
+                @endif
             </div>
+        </div>
+    </div>
+</div>
+
+{{-- Key figures --}}
+<section class="hlx-grid hlx-grid--stats" aria-label="{{ __('General Statistics') }}" style="margin-bottom:var(--card-gap);">
+    @foreach([
+        ['icon' => 'users',     'value' => $fmt(count($members)), 'label' => __('Members')],
+        ['icon' => 'star',      'value' => $fmt($members->avg('skill') ?? 0), 'label' => __('Avg Points')],
+        ['icon' => 'crosshair', 'value' => $fmt($totalKills),  'label' => __('Kills')],
+        ['icon' => 'skull',     'value' => $fmt($totalDeaths), 'label' => __('Deaths')],
+        ['icon' => 'target',    'value' => $totalDeaths > 0 ? format_number($totalKills / $totalDeaths, 2) : $totalKills, 'label' => __('K:D')],
+        ['icon' => 'trophy',    'value' => $fmt($totalHS),     'label' => __('Headshots')],
+    ] as $stat)
+        <div class="hlx-stat hlx-reveal">
+            <span class="hlx-stat__icon"><x-ui.icon :name="$stat['icon']" /></span>
+            <div>
+                <div class="hlx-stat__value">{{ $stat['value'] }}</div>
+                <div class="hlx-stat__label">{{ $stat['label'] }}</div>
+            </div>
+        </div>
+    @endforeach
+</section>
+
+<div x-data="{ tab: 'members' }">
+
+    {{-- Tab bar --}}
+    <div class="hlx-tabs" role="tablist" aria-label="{{ __('Clan') }}" style="margin-bottom:var(--card-gap);">
+        @foreach($tabs as $key => $label)
+            <button type="button" class="hlx-tab" role="tab" id="clan-tab-{{ $key }}" aria-controls="clan-panel-{{ $key }}"
+                    aria-selected="{{ $loop->first ? 'true' : 'false' }}"
+                    :aria-selected="(tab === '{{ $key }}').toString()"
+                    x-on:click="tab = '{{ $key }}'">{{ $label }}</button>
         @endforeach
     </div>
-</div>
 
-{{-- Tab bar --}}
-<div style="margin-bottom:16px; display:flex; gap:6px; flex-wrap:wrap; font-size:12px; align-items:center;">
-    @foreach(['members' => __('Members'), 'weapons' => __('Weapons'), 'maps' => __('Maps'), 'teams' => __('Teams'), 'actions' => __('Actions')] as $key => $label)
-        @unless($loop->first)<span class="hlx-muted">|</span>@endunless
-        <button @click="tab='{{ $key }}'"
-            style="background:none;border:none;padding:0;cursor:pointer;font-size:12px;transition:color .15s;"
-            :style="tab==='{{ $key }}' ? 'color:var(--accent-primary);font-weight:600;' : 'color:var(--link);'">
-            {{ $label }}
-        </button>
-    @endforeach
-</div>
-
-{{-- ============ MEMBERS ============ --}}
-<div x-show="tab==='members'" x-cloak>
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-        <x-ui.section-title :title="__('Members') . ' (' . count($members) . ')'" />
-        <table class="hlx-table">
-            <thead><tr>
-                <th>{{ __('Player') }}</th><th>{{ __('Skill') }}</th><th>{{ __('Kills') }}</th>
-                <th>{{ __('Deaths') }}</th><th>{{ __('K:D') }}</th><th>{{ __('HS%') }}</th>
-            </tr></thead>
-            <tbody>
-                @forelse($members as $player)
+    {{-- ============ MEMBERS ============ --}}
+    <section class="hlx-card" id="clan-panel-members" role="tabpanel" aria-labelledby="clan-tab-members" x-show="tab === 'members'">
+        <div class="hlx-card__header">
+            <h2 class="hlx-card__title"><x-ui.icon name="users" /> {{ __('Members') }} ({{ count($members) }})</h2>
+        </div>
+        <table class="hlx-table hlx-table--stack">
+            <thead>
                 <tr>
-                    <td><x-ui.player-link :player="$player" /></td>
-                    <td class="hlx-text">{{ number_format($player->skill) }}</td>
-                    <td class="hlx-text">{{ number_format($player->kills) }}</td>
-                    <td class="hlx-text">{{ number_format($player->deaths) }}</td>
-                    <td class="hlx-text">{{ $player->deaths > 0 ? number_format($player->kills / $player->deaths, 2) : $player->kills }}</td>
-                    <td class="hlx-text">{{ $player->kills > 0 ? number_format($player->headshots / $player->kills * 100, 1) : 0 }}%</td>
+                    <th scope="col">#</th>
+                    <th scope="col">{{ __('Player') }}</th>
+                    <th scope="col" class="is-num" aria-sort="descending">{{ __('Skill') }}</th>
+                    <th scope="col" class="is-num">{{ __('Kills') }}</th>
+                    <th scope="col" class="is-num">{{ __('Deaths') }}</th>
+                    <th scope="col" class="is-num">{{ __('K:D') }}</th>
+                    <th scope="col" class="is-num">{{ __('HS%') }}</th>
                 </tr>
+            </thead>
+            <tbody>
+                @forelse($members as $i => $player)
+                    <tr>
+                        <td data-label="#"><span @class(['hlx-rank', 'hlx-rank--' . ($i + 1) => $i < 3])>{{ $i + 1 }}</span></td>
+                        <td data-primary><x-ui.player-link :player="$player" /></td>
+                        <td data-label="{{ __('Skill') }}" class="is-num"><strong>{{ format_number($player->skill) }}</strong></td>
+                        <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($player->kills) }}</td>
+                        <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($player->deaths) }}</td>
+                        <td data-label="{{ __('K:D') }}" class="is-num">{{ $player->deaths > 0 ? format_number($player->kills / $player->deaths, 2) : $player->kills }}</td>
+                        <td data-label="{{ __('HS%') }}" class="is-num">{{ $player->kills > 0 ? format_number($player->headshots / $player->kills * 100, 1) : 0 }}%</td>
+                    </tr>
                 @empty
-                    <tr><td colspan="6" class="hlx-muted" style="text-align:center;padding:20px;">{{ __('No members found.') }}</td></tr>
+                    <tr><td colspan="7" class="hlx-empty">{{ __('No members found.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>
-    </div>
-</div>
+    </section>
 
-{{-- ============ WEAPONS ============ --}}
-<div x-show="tab==='weapons'" x-cloak>
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-        <x-ui.section-title :title="__('Weapons')" />
+    {{-- ============ WEAPONS ============ --}}
+    <section class="hlx-card" id="clan-panel-weapons" role="tabpanel" aria-labelledby="clan-tab-weapons" x-show="tab === 'weapons'" x-cloak>
+        <div class="hlx-card__header">
+            <h2 class="hlx-card__title"><x-ui.icon name="crosshair" /> {{ __('Weapons') }}</h2>
+        </div>
         @if($weapons->isEmpty())
-            <div class="hlx-muted" style="padding:20px;text-align:center;">{{ __('No data.') }}</div>
+            <div class="hlx-empty">{{ __('No data.') }}</div>
         @else
-        <table class="hlx-table" style="font-size:12px;">
-            <thead><tr>
-                <th style="width:40px;"></th>
-                <th>{{ __('Weapon') }}</th>
-                <th style="text-align:right;">{{ __('Kills') }}</th>
-                <th style="text-align:right;width:90px;">{{ __('Kill%') }}</th>
-                <th style="text-align:right;">{{ __('Headshots') }}</th>
-                <th style="text-align:right;width:60px;">{{ __('Hpk') }}</th>
-            </tr></thead>
-            <tbody>
-                @foreach($weapons as $w)
-                <tr>
-                    <td style="text-align:center;">
-                        <img src="{{ asset('hlstatsimg/games/'.$realgame.'/weapon_'.strtolower($w->weapon).'.png') }}"
-                             alt="{{ $w->weapon_name }}" style="height:20px;max-width:60px;object-fit:contain;"
-                             onerror="this.onerror=null;this.style.display='none'">
-                    </td>
-                    <td><a href="{{ route('weapons.show', [$w->weapon, 'game' => $game]) }}" class="hlx-link">{{ $w->weapon_name }}</a></td>
-                    <td class="hlx-text" style="text-align:right;">{{ number_format($w->kills) }}</td>
-                    <td style="text-align:right;">
-                        <div style="display:flex;align-items:center;gap:4px;justify-content:flex-end;">
-                            <div style="width:50px;background:#1a1a2e;border-radius:2px;height:8px;overflow:hidden;">
-                                <div style="background:var(--accent-primary);height:100%;width:{{ min(100,$w->kpercent) }}%;"></div>
-                            </div>
-                            <span class="hlx-muted" style="font-size:10px;width:34px;text-align:right;">{{ $w->kpercent }}%</span>
-                        </div>
-                    </td>
-                    <td class="hlx-text" style="text-align:right;">{{ number_format($w->headshots) }}</td>
-                    <td class="hlx-muted" style="text-align:right;font-size:11px;">{{ $w->hpk }}</td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+            <table class="hlx-table hlx-table--stack">
+                <thead>
+                    <tr>
+                        <th scope="col"><span class="hlx-sr-only">{{ __('Image') }}</span></th>
+                        <th scope="col">{{ __('Weapon') }}</th>
+                        <th scope="col" class="is-num" aria-sort="descending">{{ __('Kills') }}</th>
+                        <th scope="col">{{ __('Kill%') }}</th>
+                        <th scope="col" class="is-num">{{ __('Headshots') }}</th>
+                        <th scope="col" class="is-num">{{ __('Hpk') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($weapons as $w)
+                        @php $img = 'hlstatsimg/games/' . $realgame . '/weapons/' . strtolower($w->weapon) . '.png'; @endphp
+                        <tr>
+                            <td data-label="">
+                                @if(is_file(public_path($img)))
+                                    <img src="{{ asset($img) }}" alt="{{ $w->weapon_name }}" style="height:20px; max-width:60px; object-fit:contain;" loading="lazy">
+                                @endif
+                            </td>
+                            <td data-primary><a href="{{ route('weapons.show', [$w->weapon, 'game' => $game]) }}" class="hlx-link">{{ $w->weapon_name }}</a></td>
+                            <td data-label="{{ __('Kills') }}" class="is-num"><strong>{{ format_number($w->kills) }}</strong></td>
+                            <td data-label="{{ __('Kill%') }}">
+                                <span class="hlx-row" style="flex-wrap:nowrap; gap:8px; justify-content:flex-end;">
+                                    <span class="hlx-progress" style="width:60px;" aria-hidden="true"><span class="hlx-progress__bar" style="display:block; width:{{ min(100, $w->kpercent) }}%;"></span></span>
+                                    <span class="hlx-num hlx-muted" style="font-size:var(--font-size-xs); min-width:44px; text-align:right;">{{ $w->kpercent }}%</span>
+                                </span>
+                            </td>
+                            <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($w->headshots) }}</td>
+                            <td data-label="{{ __('Hpk') }}" class="is-num hlx-muted">{{ $w->hpk }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         @endif
-    </div>
-</div>
+    </section>
 
-{{-- ============ MAPS ============ --}}
-<div x-show="tab==='maps'" x-cloak>
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-        <x-ui.section-title :title="__('Maps')" />
+    {{-- ============ MAPS ============ --}}
+    <section class="hlx-card" id="clan-panel-maps" role="tabpanel" aria-labelledby="clan-tab-maps" x-show="tab === 'maps'" x-cloak>
+        <div class="hlx-card__header">
+            <h2 class="hlx-card__title"><x-ui.icon name="map" /> {{ __('Maps') }}</h2>
+        </div>
         @if($maps->isEmpty())
-            <div class="hlx-muted" style="padding:20px;text-align:center;">{{ __('No data.') }}</div>
+            <div class="hlx-empty">{{ __('No data.') }}</div>
         @else
-        <table class="hlx-table" style="font-size:12px;">
-            <thead><tr>
-                <th>{{ __('Map') }}</th>
-                <th style="text-align:right;">{{ __('Kills') }}</th>
-                <th style="text-align:right;width:90px;">{{ __('Kill%') }}</th>
-                <th style="text-align:right;">{{ __('Deaths') }}</th>
-                <th style="text-align:right;">{{ __('K:D') }}</th>
-                <th style="text-align:right;">{{ __('Headshots') }}</th>
-                <th style="text-align:right;width:60px;">{{ __('Hpk') }}</th>
-            </tr></thead>
-            <tbody>
-                @foreach($maps as $m)
-                <tr>
-                    <td><a href="{{ route('maps.show', [$m->map, 'game' => $game]) }}" class="hlx-link">{{ $m->map }}</a></td>
-                    <td class="hlx-text" style="text-align:right;">{{ number_format($m->kills) }}</td>
-                    <td style="text-align:right;">
-                        <div style="display:flex;align-items:center;gap:4px;justify-content:flex-end;">
-                            <div style="width:50px;background:#1a1a2e;border-radius:2px;height:8px;overflow:hidden;">
-                                <div style="background:var(--accent-primary);height:100%;width:{{ min(100,$m->kpercent) }}%;"></div>
-                            </div>
-                            <span class="hlx-muted" style="font-size:10px;">{{ $m->kpercent }}%</span>
-                        </div>
-                    </td>
-                    <td class="hlx-text" style="text-align:right;">{{ number_format($m->deaths) }}</td>
-                    <td class="hlx-muted" style="text-align:right;">{{ $m->kd }}</td>
-                    <td class="hlx-text" style="text-align:right;">{{ number_format($m->headshots) }}</td>
-                    <td class="hlx-muted" style="text-align:right;font-size:11px;">{{ $m->hpk }}</td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+            <table class="hlx-table hlx-table--stack">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ __('Map') }}</th>
+                        <th scope="col" class="is-num" aria-sort="descending">{{ __('Kills') }}</th>
+                        <th scope="col">{{ __('Kill%') }}</th>
+                        <th scope="col" class="is-num">{{ __('Deaths') }}</th>
+                        <th scope="col" class="is-num">{{ __('K:D') }}</th>
+                        <th scope="col" class="is-num">{{ __('Headshots') }}</th>
+                        <th scope="col" class="is-num">{{ __('Hpk') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($maps as $m)
+                        <tr>
+                            <td data-primary><a href="{{ route('maps.show', [$m->map, 'game' => $game]) }}" class="hlx-link">{{ $m->map }}</a></td>
+                            <td data-label="{{ __('Kills') }}" class="is-num"><strong>{{ format_number($m->kills) }}</strong></td>
+                            <td data-label="{{ __('Kill%') }}">
+                                <span class="hlx-row" style="flex-wrap:nowrap; gap:8px; justify-content:flex-end;">
+                                    <span class="hlx-progress" style="width:60px;" aria-hidden="true"><span class="hlx-progress__bar" style="display:block; width:{{ min(100, $m->kpercent) }}%;"></span></span>
+                                    <span class="hlx-num hlx-muted" style="font-size:var(--font-size-xs); min-width:44px; text-align:right;">{{ $m->kpercent }}%</span>
+                                </span>
+                            </td>
+                            <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($m->deaths) }}</td>
+                            <td data-label="{{ __('K:D') }}" class="is-num">{{ $m->kd }}</td>
+                            <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($m->headshots) }}</td>
+                            <td data-label="{{ __('Hpk') }}" class="is-num hlx-muted">{{ $m->hpk }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         @endif
-    </div>
-</div>
+    </section>
 
-{{-- ============ TEAMS ============ --}}
-<div x-show="tab==='teams'" x-cloak>
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-        <x-ui.section-title :title="__('Teams')" />
+    {{-- ============ TEAMS ============ --}}
+    <section class="hlx-card" id="clan-panel-teams" role="tabpanel" aria-labelledby="clan-tab-teams" x-show="tab === 'teams'" x-cloak>
+        <div class="hlx-card__header">
+            <h2 class="hlx-card__title"><x-ui.icon name="flag" /> {{ __('Teams') }}</h2>
+        </div>
         @if($teams->isEmpty())
-            <div class="hlx-muted" style="padding:20px;text-align:center;">{{ __('No data.') }}</div>
+            <div class="hlx-empty">{{ __('No data.') }}</div>
         @else
-        <table class="hlx-table" style="font-size:12px;">
-            <thead><tr>
-                <th>{{ __('Team') }}</th>
-                <th style="text-align:right;">{{ __('Joined') }}</th>
-                <th style="text-align:right;width:90px;">{{ __('%') }}</th>
-            </tr></thead>
-            <tbody>
-                @foreach($teams as $t)
-                <tr>
-                    <td class="hlx-text">{{ $t->name ?: '—' }}</td>
-                    <td class="hlx-text" style="text-align:right;">{{ number_format($t->teamcount) }}</td>
-                    <td style="text-align:right;">
-                        <div style="display:flex;align-items:center;gap:4px;justify-content:flex-end;">
-                            <div style="width:60px;background:#1a1a2e;border-radius:2px;height:8px;overflow:hidden;">
-                                <div style="background:var(--accent-primary);height:100%;width:{{ min(100,$t->percent) }}%;"></div>
-                            </div>
-                            <span class="hlx-muted" style="font-size:10px;">{{ $t->percent }}%</span>
-                        </div>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+            <table class="hlx-table hlx-table--stack">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ __('Team') }}</th>
+                        <th scope="col" class="is-num" aria-sort="descending">{{ __('Joined') }}</th>
+                        <th scope="col">{{ __('%') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($teams as $t)
+                        <tr>
+                            <td data-primary>{{ $t->name ?: '—' }}</td>
+                            <td data-label="{{ __('Joined') }}" class="is-num">{{ format_number($t->teamcount) }}</td>
+                            <td data-label="{{ __('%') }}">
+                                <span class="hlx-row" style="flex-wrap:nowrap; gap:8px; justify-content:flex-end;">
+                                    <span class="hlx-progress" style="width:80px;" aria-hidden="true"><span class="hlx-progress__bar" style="display:block; width:{{ min(100, $t->percent) }}%;"></span></span>
+                                    <span class="hlx-num hlx-muted" style="font-size:var(--font-size-xs); min-width:44px; text-align:right;">{{ $t->percent }}%</span>
+                                </span>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         @endif
-    </div>
-</div>
+    </section>
 
-{{-- ============ ACTIONS ============ --}}
-<div x-show="tab==='actions'" x-cloak>
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
-        <x-ui.section-title :title="__('Actions')" />
+    {{-- ============ ACTIONS ============ --}}
+    <section class="hlx-card" id="clan-panel-actions" role="tabpanel" aria-labelledby="clan-tab-actions" x-show="tab === 'actions'" x-cloak>
+        <div class="hlx-card__header">
+            <h2 class="hlx-card__title"><x-ui.icon name="target" /> {{ __('Actions') }}</h2>
+        </div>
         @if(empty($actions))
-            <div class="hlx-muted" style="padding:20px;text-align:center;">{{ __('No data.') }}</div>
+            <div class="hlx-empty">{{ __('No data.') }}</div>
         @else
-        <table class="hlx-table" style="font-size:12px;">
-            <thead><tr>
-                <th>{{ __('Action') }}</th>
-                <th style="text-align:right;">{{ __('Achieved') }}</th>
-                <th style="text-align:right;">{{ __('Points Bonus') }}</th>
-            </tr></thead>
-            <tbody>
-                @foreach($actions as $a)
-                <tr>
-                    <td><a href="{{ route('actions.show', $a->action_id) . '?game=' . $game }}" class="hlx-link">{{ $a->description }}</a></td>
-                    <td class="hlx-text" style="text-align:right;">{{ number_format($a->obj_count) }}</td>
-                    <td class="hlx-text" style="text-align:right;">{{ number_format($a->obj_bonus ?? 0) }}</td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+            <table class="hlx-table hlx-table--stack">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ __('Action') }}</th>
+                        <th scope="col" class="is-num" aria-sort="descending">{{ __('Achieved') }}</th>
+                        <th scope="col" class="is-num">{{ __('Points Bonus') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($actions as $a)
+                        <tr>
+                            <td data-primary class="is-wrap"><a href="{{ route('actions.show', $a->action_id) . '?game=' . urlencode($game) }}" class="hlx-link">{{ $a->description }}</a></td>
+                            <td data-label="{{ __('Achieved') }}" class="is-num">{{ format_number($a->obj_count) }}</td>
+                            <td data-label="{{ __('Points Bonus') }}" class="is-num">{{ format_number($a->obj_bonus ?? 0) }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         @endif
-    </div>
+    </section>
+
 </div>
 
-</div>{{-- end x-data --}}
 </x-layouts.app>
-

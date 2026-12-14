@@ -73,6 +73,12 @@ class Server extends Model
         return $query->where('game', $gameCode);
     }
 
+    /** Same 5-minute rule as scopeOnline(). */
+    public function getIsOnlineAttribute(): bool
+    {
+        return (int) $this->last_event >= now()->subMinutes(5)->timestamp;
+    }
+
     public function getFullAddressAttribute(): string
     {
         return !empty($this->publicaddress) ? $this->publicaddress : $this->address . ':' . $this->port;

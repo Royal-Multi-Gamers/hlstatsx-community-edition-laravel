@@ -20,7 +20,6 @@ namespace App\Providers;
 
 use App\Mail\PhpMailTransport;
 use App\Services\ThemeService;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\ServiceProvider;
 
@@ -36,9 +35,7 @@ class AppServiceProvider extends ServiceProvider
         Mail::extend('php', fn () => new PhpMailTransport());
 
         try {
-            $siteName = DB::table('hlstats_Options')
-                ->where('keyname', 'sitename')
-                ->value('value');
+            $siteName = \App\Models\Option::get('sitename');
 
             if ($siteName) {
                 config(['services.hlstats.site_name' => $siteName]);

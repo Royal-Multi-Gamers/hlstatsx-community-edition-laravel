@@ -1,13 +1,8 @@
 <x-layouts.admin title="Pages">
     <div style="margin-bottom:12px; text-align:right;">
-        <a href="{{ route('admin.pages.create') }}" class="hlx-btn-gold">+ {{ __('New page') }}</a>
+        <a href="{{ route('admin.pages.create') }}" class="hlx-btn hlx-btn--primary">+ {{ __('New page') }}</a>
     </div>
 
-    @if(session('success'))
-        <div style="background:var(--bg-surface-alt); border:1px solid var(--border); border-radius:var(--border-radius-sm); padding:8px 12px; margin-bottom:12px; font-size:var(--font-size-sm); color:#4ade80;">
-            {{ session('success') }}
-        </div>
-    @endif
 
     @if($errors->any())
         <div style="background:var(--bg-surface-alt); border:1px solid var(--status-offline); border-radius:var(--border-radius-sm); padding:8px 12px; margin-bottom:12px; font-size:var(--font-size-sm); color:var(--status-offline);">
@@ -15,7 +10,7 @@
         </div>
     @endif
 
-    <div style="border:1px solid var(--border); border-radius:var(--border-radius-md); overflow:hidden;">
+    <div class="hlx-card hlx-table-wrap">
         <table class="hlx-table">
             <thead>
                 <tr>
@@ -26,7 +21,7 @@
                     <th style="width:90px;">{{ __('Published') }}</th>
                     <th style="width:110px;">{{ __('Show in footer') }}</th>
                     <th style="width:70px;">{{ __('Sort order') }}</th>
-                    <th style="width:130px;">Actions</th>
+                    <th style="width:130px;">{{ __('Actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -53,7 +48,7 @@
                                 <form method="POST" action="{{ route('admin.pages.destroy', $page->id) }}" style="display:inline;"
                                       onsubmit="return confirm('{{ __('Delete this page?') }}');">
                                     @csrf @method('DELETE')
-                                    <button type="submit" style="background:none; border:none; padding:0; cursor:pointer; color:var(--status-offline); font-size:var(--font-size-sm);">{{ __('Delete') }}</button>
+                                    <button type="submit" class="hlx-link-btn is-danger">{{ __('Delete') }}</button>
                                 </form>
                             @endunless
                         </td>
