@@ -1071,7 +1071,9 @@
   .hlx-server__players { display: flex; flex-wrap: wrap; gap: 4px; }
   .hlx-server--nested { box-shadow: none; background: var(--bg-surface-alt); border: 1px solid var(--border); }
   .hlx-server__meta > span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
-  .hlx-live-players__list { display: grid; gap: 2px; max-height: 208px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+  .hlx-live-players__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .hlx-live-players__head { display: flex; justify-content: space-between; padding: 0 8px 2px; color: var(--text-muted); font-size: var(--font-size-xs); }
+  .hlx-live-players__more { display: inline-block; padding: 4px 8px 0; font-size: var(--font-size-sm); }
   .hlx-live-players__item { display: flex; align-items: center; gap: 8px; min-height: 26px; padding: 2px 8px; border-radius: var(--border-radius-sm); background: color-mix(in srgb, var(--text-muted) 10%, transparent); font-size: var(--font-size-sm); }
   .hlx-live-players__item img { flex-shrink: 0; }
   .hlx-live-players__name { flex: 1; min-width: 0; overflow: hidden; color: var(--text-primary); text-overflow: ellipsis; white-space: nowrap; }

@@ -129,9 +129,9 @@
                         <tr>
                             <td data-label="#"><span class="hlx-rank">{{ $i + 1 }}</span></td>
                             <td data-primary><x-ui.player-link :player="(object) $lp" /></td>
-                            <td data-label="{{ __('Kills') }}" class="is-num">{{ $lp->live_kills ?? 0 }}</td>
-                            <td data-label="{{ __('Headshots') }}" class="is-num">{{ $lp->live_hs ?? 0 }}</td>
-                            <td data-label="{{ __('Skill') }}" class="is-num"><strong>{{ $lp->skill ?? 0 }}</strong></td>
+                            <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($lp->live_kills ?? 0) }}</td>
+                            <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($lp->live_hs ?? 0) }}</td>
+                            <td data-label="{{ __('Skill') }}" class="is-num"><strong>{{ format_number($lp->skill ?? 0) }}</strong></td>
                         </tr>
                     @endforeach
                 </tbody>
