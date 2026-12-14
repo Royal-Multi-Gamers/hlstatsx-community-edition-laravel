@@ -16,7 +16,7 @@
 @if($roles->isEmpty())
     <div class="hlx-card hlx-empty">{{ __('No roles configured for this game.') }}</div>
 @else
-    <div class="hlx-grid" style="grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); --card-gap:12px;">
+    <div class="hlx-grid" style="grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows:1fr; --card-gap:12px;">
         @foreach($roles as $role)
             @php
                 $rg       = $realgame ?: ($realgames[$role->game] ?? $role->game);
@@ -25,8 +25,11 @@
             @endphp
             <a href="{{ route('roles.show', [$role->code, 'game' => $game]) }}" class="hlx-tile"
                style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 10px; text-align:center; text-decoration:none;">
-                <img src="{{ $img }}" alt="" width="56" height="56" loading="lazy" style="object-fit:contain;"
-                     onerror="this.onerror=()=>this.remove();this.src='{{ $fallback }}'">
+                {{-- fixed image slot: role art ranges from 32px icons to tall figures, or is missing --}}
+                <span class="hlx-role-tile__img">
+                    <img src="{{ $img }}" alt="" width="56" height="56" loading="lazy"
+                         onerror="this.onerror=()=>this.remove();this.src='{{ $fallback }}'">
+                </span>
                 <strong style="color:var(--text-heading);">{{ $role->name }}</strong>
                 <span class="hlx-muted hlx-mono" style="font-size:var(--font-size-xs);">{{ $role->code }}</span>
             </a>
