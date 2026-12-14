@@ -28,7 +28,7 @@
             <tbody>
                 @foreach($awards as $a)
                     <tr>
-                        <td data-label="{{ __('Date Last Earned') }}" class="hlx-muted hlx-mono" style="white-space:nowrap;">{{ $a->awardTime }}</td>
+                        <td data-label="{{ __('Date Last Earned') }}" class="hlx-muted" style="white-space:nowrap;">{{ \Carbon\Carbon::parse($a->awardTime)->isoFormat('ll') }}</td>
                         <td data-primary><strong class="hlx-text">{{ $a->name }}</strong></td>
                         <td data-label="{{ __('Description') }}" class="is-wrap">{{ $a->verb }}</td>
                         <td data-label="{{ __('Count') }}" class="is-num"><span class="hlx-badge hlx-badge--accent">{{ format_number($a->count) }}</span></td>

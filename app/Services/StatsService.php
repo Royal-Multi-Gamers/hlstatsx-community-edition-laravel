@@ -644,7 +644,7 @@ class StatsService
     {
         $sql = "
             SELECT 'Kill' AS eventType, eventTime,
-                CONCAT('Killed ', v.lastName, ' with ', weapon, IF(headshot=1,' (headshot)','')) AS eventDesc,
+                v.playerId AS otherId, v.lastName AS otherName, weapon, headshot,
                 IFNULL(s.name,'Unknown') AS serverName, ef.map
             FROM hlstats_Events_Frags ef
             LEFT JOIN hlstats_Players v ON v.playerId = ef.victimId
@@ -654,7 +654,7 @@ class StatsService
             UNION ALL
 
             SELECT 'Death' AS eventType, eventTime,
-                CONCAT('Killed by ', k.lastName, ' with ', weapon) AS eventDesc,
+                k.playerId AS otherId, k.lastName AS otherName, weapon, headshot,
                 IFNULL(s.name,'Unknown') AS serverName, ef.map
             FROM hlstats_Events_Frags ef
             LEFT JOIN hlstats_Players k ON k.playerId = ef.killerId
@@ -664,7 +664,7 @@ class StatsService
             UNION ALL
 
             SELECT 'Connect' AS eventType, eventTime,
-                'Connected to the server' AS eventDesc,
+                NULL AS otherId, NULL AS otherName, NULL AS weapon, 0 AS headshot,
                 IFNULL(s.name,'Unknown') AS serverName, ec.map
             FROM hlstats_Events_Connects ec
             LEFT JOIN hlstats_Servers s ON s.serverId = ec.serverId
@@ -673,7 +673,7 @@ class StatsService
             UNION ALL
 
             SELECT 'Disconnect' AS eventType, eventTime,
-                'Left the game' AS eventDesc,
+                NULL AS otherId, NULL AS otherName, NULL AS weapon, 0 AS headshot,
                 IFNULL(s.name,'Unknown') AS serverName, ed.map
             FROM hlstats_Events_Disconnects ed
             LEFT JOIN hlstats_Servers s ON s.serverId = ed.serverId

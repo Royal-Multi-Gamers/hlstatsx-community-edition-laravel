@@ -54,7 +54,7 @@
                         $isSquad = str_starts_with($msg->message, '(Squad)');
                     @endphp
                     <tr>
-                        <td data-label="{{ __('Date') }}" class="hlx-muted hlx-mono" style="white-space:nowrap;">{{ $msg->eventTime }}</td>
+                        <td data-label="{{ __('Date') }}" class="hlx-muted" style="white-space:nowrap;">{{ \Carbon\Carbon::parse($msg->eventTime)->isoFormat('lll') }}</td>
                         <td data-primary class="is-wrap" @if($isTeam) style="color:var(--link);" @elseif($isSquad) style="color:var(--accent-secondary);" @endif>{{ $msg->message }}</td>
                         <td data-label="{{ __('Server') }}" class="hlx-muted">
                             <span class="hlx-row" style="flex-wrap:nowrap;">

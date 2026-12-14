@@ -23,3 +23,14 @@ if (! function_exists('format_number')) {
         return number_format((float) $value, $decimals, ...$separators);
     }
 }
+
+if (! function_exists('format_duration')) {
+    /**
+     * Seconds -> short localized play time ("1 h 55 min", "40 j 2 h"); days are the largest unit.
+     */
+    function format_duration(int|float|string|null $seconds): string
+    {
+        return \Carbon\CarbonInterval::seconds((int) $seconds)->cascade()
+            ->forHumans(['short' => true, 'parts' => 2, 'skip' => ['year', 'month', 'week']]);
+    }
+}

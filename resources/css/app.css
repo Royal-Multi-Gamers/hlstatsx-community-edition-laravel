@@ -636,6 +636,7 @@
   /* ---------- Grids ---------- */
   .hlx-grid { display: grid; gap: var(--card-gap); }
   .hlx-grid--stats { grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); }
+  .hlx-grid--stats4 { grid-template-columns: repeat(auto-fit, minmax(min(max(220px, calc(25% - var(--card-gap))), 100%), 1fr)); }
   .hlx-grid--cards { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
   .hlx-grid--servers { grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); }
   .hlx-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -885,12 +886,25 @@
     border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
     white-space: nowrap;
   }
-  .hlx-table tbody tr:nth-child(even) td { background-color: var(--bg-row-even); }
-  .hlx-table tbody tr:nth-child(odd) td { background-color: var(--bg-row-odd); }
-  .hlx-table tbody tr:hover td { background-color: var(--table-row-hover); }
+  .hlx-table tbody tr:nth-child(even) > * { background-color: var(--bg-row-even); }
+  .hlx-table tbody tr:nth-child(odd) > * { background-color: var(--bg-row-odd); }
+  .hlx-table tbody tr:hover > * { background-color: var(--table-row-hover); }
   .hlx-table tbody tr:last-child td { border-bottom: 0; }
   .hlx-table .is-num { text-align: right; }
   .hlx-table .is-wrap { white-space: normal; }
+  /* Key/value tables: row headers read as labels, values wrap on narrow screens */
+  .hlx-table--kv th[scope="row"] {
+    position: static;
+    border-bottom-color: color-mix(in srgb, var(--border) 60%, transparent);
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: normal;
+  }
+  .hlx-table--kv td { white-space: normal; overflow-wrap: anywhere; }
+  .hlx-table--kv tbody tr:last-child th { border-bottom: 0; }
 
   /* ---------- Pagination ---------- */
   .hlx-pagination {

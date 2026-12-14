@@ -37,9 +37,17 @@
                         };
                     @endphp
                     <tr>
-                        <td data-label="{{ __('Date') }}" class="hlx-muted hlx-mono" style="white-space:nowrap;">{{ $ev->eventTime }}</td>
-                        <td data-label="{{ __('Type') }}"><span @class(['hlx-badge', $typeClass])>{{ $ev->eventType }}</span></td>
-                        <td data-primary class="is-wrap">{{ $ev->eventDesc }}</td>
+                        <td data-label="{{ __('Date') }}" class="hlx-muted" style="white-space:nowrap;">{{ \Carbon\Carbon::parse($ev->eventTime)->isoFormat('lll') }}</td>
+                        <td data-label="{{ __('Type') }}"><span @class(['hlx-badge', $typeClass])>{{ __($ev->eventType) }}</span></td>
+                        <td data-primary class="is-wrap">
+                            @if($ev->otherName !== null)
+                                @php $other = $ev->otherId ? '<a href="' . e(route('players.show', $ev->otherId)) . '" class="hlx-link">' . e($ev->otherName) . '</a>' : e($ev->otherName); @endphp
+                                {!! __($ev->eventType === 'Kill' ? 'Killed :name with :weapon' : 'Killed by :name with :weapon', ['name' => $other, 'weapon' => e($ev->weapon)]) !!}
+                                @if($ev->headshot)<span class="hlx-badge">{{ __('Headshot') }}</span>@endif
+                            @else
+                                {{ __($ev->eventType === 'Connect' ? 'Connected to the server' : 'Left the game') }}
+                            @endif
+                        </td>
                         <td data-label="{{ __('Server') }}" class="hlx-muted">
                             <span class="hlx-row" style="flex-wrap:nowrap;">
                                 <x-ui.game-logo :game="$realgame" :size="14" />

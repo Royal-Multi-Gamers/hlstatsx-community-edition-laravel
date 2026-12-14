@@ -16,26 +16,17 @@
 </x-slot:head>
 
 @php
-    // Connection time -> Xd HH:MM:SSh
-    $ct   = (int) $player->connection_time;
-    $days = (int) floor($ct / 86400);
-    $hrs  = (int) floor(($ct % 86400) / 3600);
-    $mins = (int) floor(($ct % 3600) / 60);
-    $secs = (int) ($ct % 60);
-    $connectionStr = "{$days}d "
-        . str_pad($hrs,  2, '0', STR_PAD_LEFT) . ':'
-        . str_pad($mins, 2, '0', STR_PAD_LEFT) . ':'
-        . str_pad($secs, 2, '0', STR_PAD_LEFT) . 'h';
+    $connectionStr = format_duration($player->connection_time);
 
     // Computed stats
     $kpm = $player->connection_time > 0
         ? format_number($player->kills / ($player->connection_time / 60), 2)
         : '-';
     $kpd = $player->deaths > 0
-        ? format_number($player->kills / $player->deaths, 4)
-        : format_number((float) $player->kills, 4);
+        ? format_number($player->kills / $player->deaths, 2)
+        : format_number((float) $player->kills, 2);
     $hpk = $player->kills > 0
-        ? format_number($player->headshots / $player->kills, 4)
+        ? format_number($player->headshots / $player->kills, 2)
         : '-';
     $spk = ($player->kills > 0 && $player->shots > 0)
         ? format_number($player->shots / $player->kills, 2)
@@ -45,12 +36,11 @@
         : '-';
 
     // Date formatting - createdate/last_event are Unix timestamps stored directly on the player record
-    $dateFmt = 'D\. M\. jS, Y \@ H:i:s';
     $firstConnectFmt = (int)($player->createdate ?? 0) > 0
-        ? \Carbon\Carbon::createFromTimestamp((int)$player->createdate)->format($dateFmt)
+        ? \Carbon\Carbon::createFromTimestamp((int)$player->createdate)->isoFormat('LLL')
         : '-';
     $lastConnectFmt = (int)($player->last_event ?? 0) > 0
-        ? \Carbon\Carbon::createFromTimestamp((int)$player->last_event)->format($dateFmt)
+        ? \Carbon\Carbon::createFromTimestamp((int)$player->last_event)->isoFormat('LLL')
         : '-';
     $lastConnectAgo = (int)($player->last_event ?? 0) > 0
         ? \Carbon\Carbon::createFromTimestamp((int)$player->last_event)->diffForHumans()
@@ -159,7 +149,7 @@
     </div>
     <div class="hlx-card__footer hlx-row" style="flex-wrap:wrap; justify-content:space-between;">
         <nav class="hlx-row" style="flex-wrap:wrap;" aria-label="{{ __('History:') }}">
-            <span class="hlx-muted">{{ $player->lastName }}'s {{ __('History:') }}</span>
+            <span class="hlx-muted">{{ __('History') }}</span>
             <a href="{{ route('players.events', $player->playerId) }}" class="hlx-btn hlx-btn--secondary hlx-btn--sm"><x-ui.icon name="activity" /> {{ __('Events') }}</a>
             <a href="{{ route('players.sessions', $player->playerId) }}" class="hlx-btn hlx-btn--secondary hlx-btn--sm"><x-ui.icon name="clock" /> {{ __('Sessions') }}</a>
             <a href="{{ route('players.awards', $player->playerId) }}" class="hlx-btn hlx-btn--secondary hlx-btn--sm"><x-ui.icon name="trophy" /> {{ __('Awards') }} ({{ $awardsCount }})</a>
@@ -174,7 +164,7 @@
 {{-- ============================================================
      KEY FIGURES
      ============================================================ --}}
-<section class="hlx-grid hlx-grid--stats" aria-label="{{ __('Statistics Summary') }}" style="margin-bottom:var(--card-gap); grid-template-columns:repeat(auto-fit, minmax(min(max(220px, calc(25% - var(--card-gap))), 100%), 1fr));">
+<section class="hlx-grid hlx-grid--stats hlx-grid--stats4" aria-label="{{ __('Statistics Summary') }}" style="margin-bottom:var(--card-gap);">
     @foreach([
         ['icon' => 'star',      'value' => (int) $player->skill,     'label' => __('Points'),   'hint' => $rankName],
         ['icon' => 'crosshair', 'value' => (int) $player->kills,     'label' => __('Kills'),    'hint' => __('Kills per Minute') . ': ' . $kpm],
@@ -209,7 +199,7 @@
     <div class="hlx-stat hlx-reveal">
         <span class="hlx-stat__icon"><x-ui.icon name="clock" /></span>
         <div class="min-w-0">
-            <div class="hlx-stat__value hlx-mono" style="font-size:var(--font-size-lg);">{{ $connectionStr }}</div>
+            <div class="hlx-stat__value">{{ $connectionStr }}</div>
             <div class="hlx-stat__label">{{ __('Connection Time') }}</div>
         </div>
     </div>
@@ -251,14 +241,14 @@
                     <h2 id="player-profile" class="hlx-card__title"><x-ui.icon name="user" /> {{ __('Player Profile') }}</h2>
                 </div>
                 <div class="hlx-table-wrap">
-                    <table class="hlx-table">
+                    <table class="hlx-table hlx-table--kv">
                         <tbody>
                             <tr>
-                                <th scope="row" class="hlx-muted" style="width:44%;">{{ __('Member Since:') }}</th>
+                                <th scope="row" class="hlx-muted" style="width:44%;">{{ __('Member Since') }}</th>
                                 <td>{{ __('Private') }}</td>
                             </tr>
                             <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Member of Clan:') }}</th>
+                                <th scope="row" class="hlx-muted">{{ __('Member of Clan') }}</th>
                                 <td>
                                     @if($player->clanRelation)
                                         <a href="{{ route('clans.show', $player->clanRelation->clanId) }}" class="hlx-link">{{ $player->clanRelation->tag }}</a>
@@ -268,7 +258,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Real Name:') }}</th>
+                                <th scope="row" class="hlx-muted">{{ __('Real Name') }}</th>
                                 <td class="is-wrap">
                                     @if($player->fullName)
                                         {{ $player->fullName }}
@@ -278,7 +268,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th scope="row" class="hlx-muted">{{ __('E-mail Address:') }}</th>
+                                <th scope="row" class="hlx-muted">{{ __('E-mail Address') }}</th>
                                 <td class="is-wrap">
                                     @if($player->email)
                                         {{ $player->email }}
@@ -288,7 +278,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Home Page:') }}</th>
+                                <th scope="row" class="hlx-muted">{{ __('Home Page') }}</th>
                                 <td class="is-wrap">
                                     @if($player->homepage)
                                         <a href="{{ $player->homepage }}" target="_blank" rel="noopener noreferrer" class="hlx-link">{{ $player->homepage }}</a>
@@ -298,31 +288,31 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th scope="row" class="hlx-muted">{{ __('First Connect:') }}*</th>
+                                <th scope="row" class="hlx-muted">{{ __('First Connect') }}</th>
                                 <td>{{ $firstConnectFmt }}</td>
                             </tr>
                             <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Last Connect:') }}*</th>
+                                <th scope="row" class="hlx-muted">{{ __('Last Connect') }}</th>
                                 <td>{{ $lastConnectFmt }}</td>
                             </tr>
                             <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Total Connection Time:') }}</th>
-                                <td class="hlx-mono">{{ $connectionStr }}</td>
+                                <th scope="row" class="hlx-muted">{{ __('Total Connection Time') }}</th>
+                                <td>{{ $connectionStr }}</td>
                             </tr>
                             <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Last Ping:') }}</th>
+                                <th scope="row" class="hlx-muted">{{ __('Last Ping') }}</th>
                                 <td>{{ ($livePing ?? 0) > 0 ? $livePing . ' ms' : '-' }}</td>
                             </tr>
                             <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Favorite Server:') }}*</th>
+                                <th scope="row" class="hlx-muted">{{ __('Favorite Server') }}</th>
                                 <td class="is-wrap">{{ $favoriteServer?->server_name ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Favorite Map:') }}*</th>
+                                <th scope="row" class="hlx-muted">{{ __('Favorite Map') }}</th>
                                 <td>{{ $favMap }}</td>
                             </tr>
                             <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Favorite Weapon:') }}*</th>
+                                <th scope="row" class="hlx-muted">{{ __('Favorite Weapon') }}</th>
                                 <td>
                                     @if($favWeaponCode)
                                         @php $fwImg = 'hlstatsimg/games/' . $realgame . '/weapons/' . strtolower($favWeaponCode) . '.png'; @endphp
@@ -346,10 +336,10 @@
                     <h2 id="player-summary" class="hlx-card__title"><x-ui.icon name="chart" /> {{ __('Statistics Summary') }}</h2>
                 </div>
                 <div class="hlx-table-wrap">
-                    <table class="hlx-table">
+                    <table class="hlx-table hlx-table--kv">
                         <tbody>
                             <tr>
-                                <th scope="row" class="hlx-muted" style="width:44%;">{{ __('Activity:') }}</th>
+                                <th scope="row" class="hlx-muted" style="width:44%;">{{ __('Activity') }}</th>
                                 <td>
                                     <div class="hlx-row" style="flex-wrap:nowrap;">
                                         <div class="hlx-progress flex-1" role="progressbar" aria-label="{{ __('Activity') }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $activityVal }}">
@@ -376,7 +366,7 @@
                                 __('Teammate Kills')       => ['val' => format_number($player->teamkills),     'bold' => false],
                             ] as $label => $row)
                                 <tr>
-                                    <th scope="row" class="hlx-muted">{{ $label }}:</th>
+                                    <th scope="row" class="hlx-muted">{{ $label }}</th>
                                     <td class="hlx-num">@if($row['bold'])<strong>{{ $row['val'] }}</strong>@else{{ $row['val'] }}@endif</td>
                                 </tr>
                             @endforeach
@@ -489,7 +479,7 @@
                                     @endif
                                     <div class="hlx-list__main">
                                         <div class="hlx-list__title">{{ $t['rankName'] }}</div>
-                                        <div class="hlx-list__meta">{{ $t['date'] }}</div>
+                                        <div class="hlx-list__meta">{{ \Carbon\Carbon::parse($t['date'])->isoFormat('LL') }}</div>
                                     </div>
                                 </li>
                             @endforeach
@@ -503,7 +493,6 @@
         <section class="hlx-card" aria-labelledby="player-awards">
             <div class="hlx-card__header">
                 <h3 id="player-awards" class="hlx-card__title"><x-ui.icon name="star" /> {{ __('Awards') }}</h3>
-                <span class="hlx-muted" style="font-size:var(--font-size-sm);">({{ __('hover over image to see name') }})</span>
             </div>
             <div class="hlx-card__body">
                 <div class="hlx-grid hlx-grid--2">
@@ -527,7 +516,7 @@
                         @if($playerGlobalAwards->isEmpty())
                             <div class="hlx-muted">{{ __('No global awards.') }}</div>
                         @else
-                            <div class="hlx-table-wrap" style="max-height:300px; overflow-y:auto;">
+                            <div class="hlx-table-wrap">
                                 <table class="hlx-table">
                                     <thead>
                                         <tr>
@@ -537,16 +526,19 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach($playerGlobalAwards as $aw)
+                                        @foreach($playerGlobalAwards->take(10) as $aw)
                                             <tr>
                                                 <td class="is-wrap">{{ $aw->name }}</td>
                                                 <td class="is-num">{{ format_number($aw->count) }}</td>
-                                                <td class="hlx-muted">{{ $aw->awardTime }}</td>
+                                                <td class="hlx-muted">{{ $aw->awardTime ? \Carbon\Carbon::parse($aw->awardTime)->isoFormat('ll') : '-' }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>
                                 </table>
                             </div>
+                            @if($playerGlobalAwards->count() > 10)
+                                <a href="{{ route('players.awards', $player->playerId) }}" class="hlx-link" style="display:inline-block; margin-top:8px; font-size:var(--font-size-sm);">{{ __('View all awards') }} ({{ $playerGlobalAwards->count() }})</a>
+                            @endif
                         @endif
                     </div>
                 </div>
@@ -582,21 +574,16 @@
                         <tbody>
                             @foreach($aliases as $i => $alias)
                                 @php
-                                    $aliasCt   = (int)$alias->connection_time;
-                                    $aDays     = (int)floor($aliasCt / 86400);
-                                    $aHrs      = (int)floor(($aliasCt % 86400) / 3600);
-                                    $aMins     = (int)floor(($aliasCt % 3600) / 60);
-                                    $aSecs     = (int)($aliasCt % 60);
-                                    $aliasTime = "{$aDays}d " . str_pad($aHrs,2,'0',STR_PAD_LEFT) . ':' . str_pad($aMins,2,'0',STR_PAD_LEFT) . ':' . str_pad($aSecs,2,'0',STR_PAD_LEFT) . 'h';
+                                    $aliasTime = format_duration($alias->connection_time);
                                     $aliasKpd  = (int)$alias->deaths > 0 ? format_number($alias->kills / $alias->deaths, 2) : format_number((float)$alias->kills, 2);
-                                    $aliasHpk  = (int)$alias->kills > 0 ? format_number($alias->headshots / $alias->kills, 4) : '-';
+                                    $aliasHpk  = (int)$alias->kills > 0 ? format_number($alias->headshots / $alias->kills, 2) : '-';
                                     $aliasAct  = format_number($alias->kills / $totalKills * 100, 1) . '%';
                                 @endphp
                                 <tr>
                                     <td class="hlx-muted">{{ $i + 1 }}</td>
                                     <td><strong class="hlx-text">{{ $alias->name }}</strong></td>
-                                    <td class="hlx-muted hlx-mono">{{ $aliasTime }}</td>
-                                    <td class="hlx-muted">{{ $alias->lastuse ? \Carbon\Carbon::parse($alias->lastuse)->format('Y-m-d H:i:s') : '-' }}</td>
+                                    <td class="hlx-muted">{{ $aliasTime }}</td>
+                                    <td class="hlx-muted">{{ $alias->lastuse ? \Carbon\Carbon::parse($alias->lastuse)->isoFormat('lll') : '-' }}</td>
                                     <td class="is-num">{{ format_number($alias->kills) }}</td>
                                     <td class="is-num">{{ format_number($alias->deaths) }}</td>
                                     <td class="is-num">{{ $aliasKpd }}</td>
@@ -623,7 +610,7 @@
         @if($playerTeams->isNotEmpty())
             <section class="hlx-card" aria-labelledby="player-teams">
                 <div class="hlx-card__header">
-                    <h2 id="player-teams" class="hlx-card__title"><x-ui.icon name="users" /> {{ __('Team Selection') }} *</h2>
+                    <h2 id="player-teams" class="hlx-card__title"><x-ui.icon name="users" /> {{ __('Team Selection') }}</h2>
                 </div>
                 <div class="hlx-table-wrap">
                     <table class="hlx-table">
@@ -640,7 +627,7 @@
                                 <tr>
                                     <td>{{ $t->name }}</td>
                                     <td class="is-num">{{ format_number($t->teamcount) }}×</td>
-                                    <td class="is-num hlx-muted">{{ $t->percent }}%</td>
+                                    <td class="is-num hlx-muted">{{ format_number($t->percent, 1) }}%</td>
                                     <td>
                                         <div class="hlx-progress"><div class="hlx-progress__bar" style="width:{{ min(100, $t->percent) }}%;"></div></div>
                                     </td>
@@ -656,7 +643,7 @@
         @if($playerActions->isNotEmpty())
             <section class="hlx-card" aria-labelledby="player-actions">
                 <div class="hlx-card__header">
-                    <h2 id="player-actions" class="hlx-card__title"><x-ui.icon name="flag" /> {{ __('Player Actions') }} *</h2>
+                    <h2 id="player-actions" class="hlx-card__title"><x-ui.icon name="flag" /> {{ __('Player Actions') }}</h2>
                 </div>
                 <div class="hlx-table-wrap">
                     <table class="hlx-table">
@@ -685,7 +672,7 @@
         @if($playerPlayerActions->isNotEmpty())
             <section class="hlx-card" aria-labelledby="player-pvp-actions">
                 <div class="hlx-card__header">
-                    <h2 id="player-pvp-actions" class="hlx-card__title"><x-ui.icon name="crosshair" /> {{ __('Player vs Player Actions') }} *</h2>
+                    <h2 id="player-pvp-actions" class="hlx-card__title"><x-ui.icon name="crosshair" /> {{ __('Player vs Player Actions') }}</h2>
                 </div>
                 <div class="hlx-table-wrap">
                     <table class="hlx-table">
@@ -759,7 +746,7 @@
                                     <td class="is-num">{{ format_number($pw->headshots) }}</td>
                                     <td class="is-num hlx-muted">{{ $pw->hpercent }}%</td>
                                     <td><div class="hlx-progress"><div class="hlx-progress__bar" style="background:var(--accent-secondary); width:{{ $maxHsPct > 0 ? min(100, round($pw->hpercent / $maxHsPct * 100)) : 0 }}%;"></div></div></td>
-                                    <td class="is-num">{{ $pw->hpk }}</td>
+                                    <td class="is-num">{{ format_number($pw->hpk, 2) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -777,7 +764,7 @@
         {{-- Maps --}}
         <section class="hlx-card" aria-labelledby="player-maps">
             <div class="hlx-card__header">
-                <h2 id="player-maps" class="hlx-card__title"><x-ui.icon name="map" /> {{ __('Map Performance') }} *</h2>
+                <h2 id="player-maps" class="hlx-card__title"><x-ui.icon name="map" /> {{ __('Map Performance') }}</h2>
             </div>
             @if($topMaps->isEmpty())
                 <div class="hlx-empty">{{ __('No map data available.') }}</div>
@@ -807,10 +794,10 @@
                                     <td class="is-num">{{ format_number($pm->deaths) }}</td>
                                     <td class="is-num hlx-muted">{{ $pm->dpercent }}%</td>
                                     <td><div class="hlx-progress"><div class="hlx-progress__bar" style="background:var(--status-error); width:{{ $maxMapDeathPct > 0 ? min(100, round($pm->dpercent / $maxMapDeathPct * 100)) : 0 }}%;"></div></div></td>
-                                    <td class="is-num">{{ $pm->kpd }}</td>
+                                    <td class="is-num">{{ format_number($pm->kpd, 2) }}</td>
                                     <td class="is-num">{{ format_number($pm->headshots) }}</td>
                                     <td class="is-num hlx-muted">{{ $pm->hpercent }}%</td>
-                                    <td class="is-num">{{ $pm->hpk }}</td>
+                                    <td class="is-num">{{ format_number($pm->hpk, 2) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -824,7 +811,7 @@
             @php $maxSrvKillPct = $playerServers->max('kpercent') ?: 1; @endphp
             <section class="hlx-card" aria-labelledby="player-servers">
                 <div class="hlx-card__header">
-                    <h2 id="player-servers" class="hlx-card__title"><x-ui.icon name="server" /> {{ __('Server Performance') }} *</h2>
+                    <h2 id="player-servers" class="hlx-card__title"><x-ui.icon name="server" /> {{ __('Server Performance') }}</h2>
                 </div>
                 <div class="hlx-table-wrap">
                     <table class="hlx-table">
@@ -852,10 +839,10 @@
                                     <td class="is-num hlx-muted">{{ $srv->kpercent }}%</td>
                                     <td><div class="hlx-progress"><div class="hlx-progress__bar" style="width:{{ $maxSrvKillPct > 0 ? min(100, round($srv->kpercent / $maxSrvKillPct * 100)) : 0 }}%;"></div></div></td>
                                     <td class="is-num">{{ format_number($srv->deaths) }}</td>
-                                    <td class="is-num">{{ $srv->kpd }}</td>
+                                    <td class="is-num">{{ format_number($srv->kpd, 2) }}</td>
                                     <td class="is-num">{{ format_number($srv->headshots) }}</td>
                                     <td class="is-num hlx-muted">{{ $srv->hpercent }}%</td>
-                                    <td class="is-num">{{ $srv->hpk }}</td>
+                                    <td class="is-num">{{ format_number($srv->hpk, 2) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -909,7 +896,7 @@
                             </thead>
                             <tbody>
                                 @foreach($topVictims as $i => $v)
-                                    @php $vKpct = round($v->kills / $totalVKills * 100, 1); @endphp
+                                    @php $vKpct = format_number($v->kills / $totalVKills * 100, 1); @endphp
                                     <tr>
                                         <td class="hlx-muted">{{ $i + 1 }}</td>
                                         <td>
@@ -922,9 +909,9 @@
                                         <td class="is-num hlx-muted">{{ $vKpct }}%</td>
                                         <td><div class="hlx-progress"><div class="hlx-progress__bar" style="width:{{ $maxVKillPct > 0 ? min(100, round($v->kills / $maxVKillPct * 100)) : 0 }}%;"></div></div></td>
                                         <td class="is-num">{{ format_number($v->deaths) }}</td>
-                                        <td class="is-num">{{ $v->kpd }}</td>
+                                        <td class="is-num">{{ format_number($v->kpd, 2) }}</td>
                                         <td class="is-num">{{ format_number($v->headshots) }}</td>
-                                        <td class="is-num">{{ $v->kills > 0 ? round($v->headshots / $v->kills, 2) : '-' }}</td>
+                                        <td class="is-num">{{ $v->kills > 0 ? format_number($v->headshots / $v->kills, 2) : '-' }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -954,7 +941,7 @@
                             </thead>
                             <tbody>
                                 @foreach($topKillers as $i => $k)
-                                    @php $kKpct = round($k->kills / $totalKKills * 100, 1); @endphp
+                                    @php $kKpct = format_number($k->kills / $totalKKills * 100, 1); @endphp
                                     <tr>
                                         <td class="hlx-muted">{{ $i + 1 }}</td>
                                         <td>
@@ -967,9 +954,9 @@
                                         <td class="is-num hlx-muted">{{ $kKpct }}%</td>
                                         <td><div class="hlx-progress"><div class="hlx-progress__bar" style="background:var(--status-error); width:{{ $maxKKillPct > 0 ? min(100, round($k->kills / $maxKKillPct * 100)) : 0 }}%;"></div></div></td>
                                         <td class="is-num">{{ format_number($k->deaths) }}</td>
-                                        <td class="is-num">{{ $k->kpd }}</td>
+                                        <td class="is-num">{{ format_number($k->kpd, 2) }}</td>
                                         <td class="is-num">{{ format_number($k->headshots) }}</td>
-                                        <td class="is-num">{{ $k->kills > 0 ? round($k->headshots / $k->kills, 2) : '-' }}</td>
+                                        <td class="is-num">{{ $k->kills > 0 ? format_number($k->headshots / $k->kills, 2) : '-' }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>

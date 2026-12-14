@@ -36,25 +36,21 @@
             <tbody>
                 @foreach($sessions as $s)
                     @php
-                        $ct   = (int)$s->connection_time;
-                        $hrs  = str_pad((int)floor($ct/3600), 2, '0', STR_PAD_LEFT);
-                        $mins = str_pad((int)floor(($ct%3600)/60), 2, '0', STR_PAD_LEFT);
-                        $secs = str_pad((int)($ct%60), 2, '0', STR_PAD_LEFT);
-                        $timeStr = "{$hrs}:{$mins}:{$secs}";
+                        $timeStr = format_duration($s->connection_time);
                         $skillChange = (int)$s->skill_change;
                     @endphp
                     <tr>
-                        <td data-primary class="hlx-mono" style="white-space:nowrap;">{{ $s->eventTime }}</td>
+                        <td data-primary style="white-space:nowrap;">{{ \Carbon\Carbon::parse($s->eventTime)->isoFormat('ll') }}</td>
                         <td data-label="{{ __('Skill Δ') }}" class="is-num">
                             <strong style="color:{{ $skillChange >= 0 ? 'var(--status-success)' : 'var(--status-error)' }};">{{ $skillChange >= 0 ? '+' : '' }}{{ $skillChange }}</strong>
                         </td>
                         <td data-label="{{ __('Points') }}" class="is-num">{{ format_number($s->skill) }}</td>
-                        <td data-label="{{ __('Time') }}" class="is-num hlx-muted hlx-mono">{{ $timeStr }}</td>
+                        <td data-label="{{ __('Time') }}" class="is-num hlx-muted">{{ $timeStr }}</td>
                         <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($s->kills) }}</td>
                         <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($s->deaths) }}</td>
-                        <td data-label="{{ __('K:D') }}" class="is-num hlx-muted">{{ $s->kpd }}</td>
+                        <td data-label="{{ __('K:D') }}" class="is-num hlx-muted">{{ format_number($s->kpd, 2) }}</td>
                         <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($s->headshots) }}</td>
-                        <td data-label="{{ __('HS:K') }}" class="is-num hlx-muted">{{ $s->hpk }}</td>
+                        <td data-label="{{ __('HS:K') }}" class="is-num hlx-muted">{{ format_number($s->hpk, 2) }}</td>
                         <td data-label="{{ __('Suicides') }}" class="is-num">{{ format_number($s->suicides) }}</td>
                         <td data-label="{{ __('TKs') }}" class="is-num">{{ format_number($s->teamkills) }}</td>
                         <td data-label="{{ __('Kill Streak') }}" class="is-num">{{ format_number($s->kill_streak) }}</td>
