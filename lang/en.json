@@ -956,5 +956,9 @@
     "Left the game": "Left the game",
     "View all awards": "View all awards",
     "+:count more players": "+:count more players",
-    "Only necessary cookies, no tracking.": "Only necessary cookies, no tracking."
+    "Only necessary cookies, no tracking.": "Only necessary cookies, no tracking.",
+    "Unassigned": "Unassigned",
+    ":count player|:count players": ":count player|:count players",
+    "Rounds won on this map": "Rounds won on this map",
+    ":count rounds": ":count rounds"
 }

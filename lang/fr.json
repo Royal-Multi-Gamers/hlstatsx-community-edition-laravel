@@ -956,5 +956,9 @@
     "Left the game": "A quitté la partie",
     "View all awards": "Voir toutes les récompenses",
     "+:count more players": "+:count autres joueurs",
-    "Only necessary cookies, no tracking.": "Cookies nécessaires uniquement, aucun traceur."
+    "Only necessary cookies, no tracking.": "Cookies nécessaires uniquement, aucun traceur.",
+    "Unassigned": "Sans équipe",
+    ":count player|:count players": ":count joueur|:count joueurs",
+    "Rounds won on this map": "Manches gagnées sur cette carte",
+    ":count rounds": ":count manches"
 }

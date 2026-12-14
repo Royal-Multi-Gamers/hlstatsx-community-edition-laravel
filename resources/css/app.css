@@ -1182,6 +1182,18 @@
 .hlx-cookie-banner__text p { margin: 0; }
 .hlx-cookie-banner__actions { flex: 0 0 auto; }
 .hlx-cookie-banner__short { display: none; }
+/* Live players split by team */
+.hlx-teams--split { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hlx-teams--split .hlx-team + .hlx-team { border-top: 1px solid var(--border); }
+@media (min-width: 1000px) {
+  .hlx-teams--split { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+  .hlx-teams--split .hlx-team + .hlx-team { border-top: 0; border-left: 1px solid var(--border); }
+}
+.hlx-team { min-width: 0; }
+.hlx-team__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px var(--card-padding); border-bottom: 1px solid var(--border); font-size: var(--font-size-sm); }
+.hlx-team__dot { width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; }
+.hlx-team__name { color: var(--text-heading); font-size: var(--font-size-base); }
+.hlx-team__score { margin-left: auto; color: var(--text-secondary); }
 .hlx-role-tile__img { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 100%; height: 96px; }
 .hlx-role-tile__img img { width: auto; height: auto; max-width: 100%; max-height: 96px; object-fit: contain; }
 

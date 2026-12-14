@@ -46,7 +46,7 @@ class GameController extends Controller
                     'lat'       => $coords['lat'] ?? null,
                     'lng'       => $coords['lng'] ?? null,
                     'chart'     => $this->stats->getActivityChart($server->serverId),
-                    'players'   => $this->stats->getServerPlayers($server->serverId),
+                    'teams'     => $this->stats->getServerTeams($server),
                 ];
             });
 
@@ -62,7 +62,7 @@ class GameController extends Controller
             ->values();
 
         $playerMarkers = $servers
-            ->flatMap(fn($s) => $s['players'])
+            ->flatMap(fn($s) => $s['teams']->flatMap->players)
             ->filter(fn($p) => !empty($p->lat) && !empty($p->lng) && (float)$p->lat !== 0.0 && (float)$p->lng !== 0.0)
             ->map(fn($p) => [
                 'lat'     => (float)$p->lat,

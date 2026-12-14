@@ -109,34 +109,9 @@
     {{-- Online players --}}
     <section class="hlx-card" style="margin-bottom:var(--card-gap);" aria-labelledby="server-players">
         <div class="hlx-card__header">
-            <h2 id="server-players" class="hlx-card__title"><x-ui.icon name="signal" /> {{ __('Online Players') }} ({{ count($onlinePlayers) }})</h2>
+            <h2 id="server-players" class="hlx-card__title"><x-ui.icon name="signal" /> {{ __('Online Players') }} ({{ $teams->sum(fn ($t) => $t->players->count()) }})</h2>
         </div>
-        @if($onlinePlayers->isEmpty())
-            <div class="hlx-empty">{{ __('Server is empty or offline.') }}</div>
-        @else
-            <table class="hlx-table hlx-table--stack">
-                <thead>
-                    <tr>
-                        <th scope="col">#</th>
-                        <th scope="col">{{ __('Player') }}</th>
-                        <th scope="col" class="is-num">{{ __('Kills') }}</th>
-                        <th scope="col" class="is-num">{{ __('Headshots') }}</th>
-                        <th scope="col" class="is-num">{{ __('Skill') }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($onlinePlayers as $i => $lp)
-                        <tr>
-                            <td data-label="#"><span class="hlx-rank">{{ $i + 1 }}</span></td>
-                            <td data-primary><x-ui.player-link :player="(object) $lp" /></td>
-                            <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($lp->live_kills ?? 0) }}</td>
-                            <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($lp->live_hs ?? 0) }}</td>
-                            <td data-label="{{ __('Skill') }}" class="is-num"><strong>{{ format_number($lp->skill ?? 0) }}</strong></td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        @endif
+        <x-servers.team-players :teams="$teams" />
     </section>
 
 </div>

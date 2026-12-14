@@ -42,13 +42,13 @@ class ServerController extends Controller
     public function show(int $id)
     {
         $server        = Server::with('game')->findOrFail($id);
-        $onlinePlayers = $this->stats->getServerPlayers($id);
+        $teams         = $this->stats->getServerTeams($server);
         $chart         = $this->stats->getActivityChart($id);
         $chartLabels   = $chart['labels'] ?? [];
         $chartData     = $chart['kills']  ?? [];
         $live          = $this->liveSnapshot();
 
-        return view('frontend.servers.show', compact('server', 'onlinePlayers', 'chartLabels', 'chartData', 'live'));
+        return view('frontend.servers.show', compact('server', 'teams', 'chartLabels', 'chartData', 'live'));
     }
 
     /** Initial payload for the hlxPoll component (same shape as /api/v1/live/servers). */

@@ -604,8 +604,43 @@ class StatsService
         return DB::table('hlstats_Livestats as ls')
             ->join('hlstats_Players as p', 'ls.player_id', '=', 'p.playerId')
             ->where('ls.server_id', $serverId)
-            ->select('p.*', 'ls.kills as live_kills', 'ls.deaths as live_deaths', 'ls.headshots as live_hs', 'ls.ping', 'ls.skill as live_skill')
+            ->select('p.*', 'ls.team', 'ls.kills as live_kills', 'ls.deaths as live_deaths', 'ls.headshots as live_hs', 'ls.ping', 'ls.skill as live_skill')
+            ->orderByDesc('ls.kills')
+            ->orderBy('ls.deaths')
             ->get();
+    }
+
+    /**
+     * Connected players grouped by team (hlstats_Teams order, name and colour),
+     * with the current map's round wins for Counter-Strike style teams.
+     */
+    public function getServerTeams(object $server): Collection
+    {
+        $players = $this->getServerPlayers((int) $server->serverId);
+        $info = DB::table('hlstats_Teams')->where('game', $server->game)->get()->keyBy('code');
+
+        return $players->groupBy(fn ($p) => (string) ($p->team ?? ''))
+            ->map(function (Collection $members, string $code) use ($info, $server) {
+                $team  = $info->get($code);
+                $color = (string) ($team->playerlist_color ?? '');
+
+                return (object) [
+                    'code'    => $code,
+                    'name'    => $team->name ?? ($code !== '' ? $code : __('Unassigned')),
+                    // admin-editable value printed into a style attribute: hex colours only
+                    'color'   => preg_match('/^#[0-9a-f]{3,8}$/i', $color) ? $color : null,
+                    'order'   => $code === '' ? PHP_INT_MAX : (int) ($team->playerlist_index ?? 99),
+                    'wins'    => match ($code) {
+                        'CT'        => $server->map_ct_wins ?? null,
+                        'TERRORIST' => $server->map_ts_wins ?? null,
+                        default     => null,
+                    },
+                    'kills'   => (int) $members->sum('live_kills'),
+                    'players' => $members->values(),
+                ];
+            })
+            ->sortBy('order')
+            ->values();
     }
 
     /**

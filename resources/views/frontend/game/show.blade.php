@@ -125,32 +125,7 @@
             <div class="hlx-card__header" style="border-top:1px solid var(--border);">
                 <h4 class="hlx-card__title" style="font-size:var(--font-size-base);"><x-ui.icon name="signal" /> {{ __('Online Players') }}</h4>
             </div>
-            @if($row['players']->isEmpty())
-                <div class="hlx-empty">{{ __('No players online.') }}</div>
-            @else
-                <table class="hlx-table hlx-table--stack">
-                    <thead>
-                        <tr>
-                            <th scope="col">#</th>
-                            <th scope="col">{{ __('Player') }}</th>
-                            <th scope="col" class="is-num">{{ __('Kills') }}</th>
-                            <th scope="col" class="is-num">{{ __('Headshots') }}</th>
-                            <th scope="col" class="is-num">{{ __('Skill') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($row['players'] as $i => $lp)
-                            <tr>
-                                <td data-label="#"><span class="hlx-rank">{{ $i + 1 }}</span></td>
-                                <td data-primary><x-ui.player-link :player="(object) $lp" /></td>
-                                <td data-label="{{ __('Kills') }}" class="is-num">{{ $lp->live_kills ?? 0 }}</td>
-                                <td data-label="{{ __('Headshots') }}" class="is-num">{{ $lp->live_hs ?? 0 }}</td>
-                                <td data-label="{{ __('Skill') }}" class="is-num"><strong>{{ $lp->skill }}</strong></td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            @endif
+            <x-servers.team-players :teams="$row['teams']" />
         </section>
     @empty
         <div class="hlx-card" style="margin-bottom:var(--card-gap);"><div class="hlx-empty">{{ __('No servers found.') }}</div></div>
