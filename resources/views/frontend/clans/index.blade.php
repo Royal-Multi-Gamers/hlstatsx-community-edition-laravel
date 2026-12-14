@@ -5,9 +5,6 @@
     activeTab="clans">
 
     @php
-        $fmtTime = function (int $secs): string {
-            return sprintf('%dd %02d:%02dh', intdiv($secs, 86400), intdiv($secs % 86400, 3600), intdiv($secs % 3600, 60));
-        };
         $sortUrl = fn (string $key) => route('clans.index', array_filter(['game' => $game, 'sort' => $key]));
         $sorts = [
             'avg_skill'             => __('Avg Points'),
@@ -27,7 +24,7 @@
     <div class="hlx-page-head">
         <div>
             <h1 class="hlx-page-title">{{ __('Clans') }}</h1>
-            <p class="hlx-page-subtitle">{{ __('Clan ranking') }} · {{ format_number($clans->total(), 0, ',', ' ') }} {{ __('Clans') }}</p>
+            <p class="hlx-page-subtitle">{{ __('Clan ranking') }} · {{ format_number($clans->total()) }} {{ __('Clans') }}</p>
         </div>
         <form method="GET" action="{{ route('clans.index') }}" class="hlx-toolbar" x-data>
             @if($game)<input type="hidden" name="game" value="{{ $game }}">@endif
@@ -75,18 +72,18 @@
                         <td data-primary>
                             <a href="{{ route('clans.show', $clan->clanId) }}" class="hlx-link hlx-truncate" style="display:inline-block; vertical-align:bottom; max-width:260px; font-weight:var(--font-weight-bold);">{{ $clan->name }}</a>
                         </td>
-                        <td data-label="{{ __('Tag') }}">@if($clan->tag !== '' && $clan->tag !== null)<span class="hlx-badge hlx-mono">{{ $clan->tag }}</span>@else<span class="hlx-muted">—</span>@endif</td>
+                        <td data-label="{{ __('Tag') }}">@if($clan->tag !== '' && $clan->tag !== null)<span class="hlx-badge">{{ $clan->tag }}</span>@else<span class="hlx-muted">—</span>@endif</td>
                         <td data-label="{{ __('Avg Points') }}" class="is-num"><strong>{{ format_number($clan->avg_skill ?? 0) }}</strong></td>
-                        <td data-label="{{ __('Members') }}" class="is-num">{{ $clan->members_count ?? 0 }}</td>
+                        <td data-label="{{ __('Members') }}" class="is-num">{{ format_number($clan->members_count) }}</td>
                         <td data-label="{{ __('Activity') }}" style="min-width:100px;">
                             <div style="width:100%; max-width:140px;" data-tooltip="{{ format_number($activity, 2) }}%">
                                 <x-ui.activity-bar :score="$activity" :max="100" />
                             </div>
                         </td>
-                        <td data-label="{{ __('Connection Time') }}" class="is-num hlx-mono">{{ $fmtTime((int) ($clan->total_connection_time ?? 0)) }}</td>
+                        <td data-label="{{ __('Connection Time') }}" class="is-num">{{ format_duration($clan->total_connection_time) }}</td>
                         <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($k) }}</td>
                         <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($d) }}</td>
-                        <td data-label="{{ __('K:D') }}" class="is-num">{{ $d > 0 ? format_number($k / $d, 2) : $k }}</td>
+                        <td data-label="{{ __('K:D') }}" class="is-num">{{ $d > 0 ? format_number($k / $d, 2) : format_number($k) }}</td>
                     </tr>
                     @php $rank++; @endphp
                 @empty

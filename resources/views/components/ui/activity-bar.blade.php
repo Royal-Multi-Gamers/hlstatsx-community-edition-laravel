@@ -14,6 +14,6 @@
     }
 @endphp
 
-<div style="background-color:var(--bg-body); height:10px; width:100%; border-radius:2px; overflow:hidden;">
-    <div class="hlx-activity-bar {{ $colorClass }}" style="width:{{ $width }}%; height:100%;"></div>
+<div class="hlx-progress" role="img" aria-label="{{ __('Activity') }} {{ $width }}%">
+    @if($width > 0)<div class="hlx-progress__bar {{ $colorClass }}" style="width:{{ $width }}%;"></div>@endif
 </div>

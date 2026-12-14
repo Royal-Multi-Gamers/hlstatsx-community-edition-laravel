@@ -37,9 +37,9 @@
             <h1 class="hlx-page-title" style="word-break:break-word;">{{ $clan->name }}</h1>
             <div class="hlx-page-subtitle hlx-row" style="gap:6px 12px;">
                 @if($clan->tag !== null && $clan->tag !== '')
-                    <span><span class="hlx-muted">{{ __('Tag') }}:</span> <span class="hlx-badge hlx-mono">{{ $clan->tag }}</span></span>
+                    <span><span class="hlx-muted">{{ __('Tag') }}:</span> <span class="hlx-badge">{{ $clan->tag }}</span></span>
                 @endif
-                <span class="hlx-row" style="gap:6px;"><span class="hlx-muted">{{ __('Game') }}:</span> <x-ui.game-logo :game="$realgame" :size="16" /> <a href="{{ route('game.show', $game) }}" class="hlx-link">{{ $gameName }}</a></span>
+                <span><span class="hlx-muted">{{ __('Game') }}:</span> <a href="{{ route('game.show', $game) }}" class="hlx-link"><x-ui.game-logo :game="$realgame" :size="16" /> {{ $gameName }}</a></span>
                 @if($homepage !== '')
                     <a href="{{ $homepage }}" class="hlx-link hlx-row" style="gap:4px;" target="_blank" rel="noopener nofollow" data-no-spa>
                         <x-ui.icon name="external" /> {{ __('Homepage') }}
@@ -57,7 +57,7 @@
         ['icon' => 'star',      'value' => $fmt($members->avg('skill') ?? 0), 'label' => __('Avg Points')],
         ['icon' => 'crosshair', 'value' => $fmt($totalKills),  'label' => __('Kills')],
         ['icon' => 'skull',     'value' => $fmt($totalDeaths), 'label' => __('Deaths')],
-        ['icon' => 'target',    'value' => $totalDeaths > 0 ? format_number($totalKills / $totalDeaths, 2) : $totalKills, 'label' => __('K:D')],
+        ['icon' => 'target',    'value' => $totalDeaths > 0 ? format_number($totalKills / $totalDeaths, 2) : $fmt($totalKills), 'label' => __('K:D')],
         ['icon' => 'trophy',    'value' => $fmt($totalHS),     'label' => __('Headshots')],
     ] as $stat)
         <div class="hlx-stat hlx-reveal">
@@ -107,7 +107,7 @@
                         <td data-label="{{ __('Skill') }}" class="is-num"><strong>{{ format_number($player->skill) }}</strong></td>
                         <td data-label="{{ __('Kills') }}" class="is-num">{{ format_number($player->kills) }}</td>
                         <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($player->deaths) }}</td>
-                        <td data-label="{{ __('K:D') }}" class="is-num">{{ $player->deaths > 0 ? format_number($player->kills / $player->deaths, 2) : $player->kills }}</td>
+                        <td data-label="{{ __('K:D') }}" class="is-num">{{ $player->deaths > 0 ? format_number($player->kills / $player->deaths, 2) : format_number($player->kills) }}</td>
                         <td data-label="{{ __('HS%') }}" class="is-num">{{ $player->kills > 0 ? format_number($player->headshots / $player->kills * 100, 1) : 0 }}%</td>
                     </tr>
                 @empty
@@ -150,11 +150,11 @@
                             <td data-label="{{ __('Kill%') }}">
                                 <span class="hlx-row" style="flex-wrap:nowrap; gap:8px; justify-content:flex-end;">
                                     <span class="hlx-progress" style="width:60px;" aria-hidden="true"><span class="hlx-progress__bar" style="display:block; width:{{ min(100, $w->kpercent) }}%;"></span></span>
-                                    <span class="hlx-num hlx-muted" style="font-size:var(--font-size-xs); min-width:44px; text-align:right;">{{ $w->kpercent }}%</span>
+                                    <span class="hlx-num hlx-muted" style="font-size:var(--font-size-xs); min-width:44px; text-align:right;">{{ format_number($w->kpercent, 1) }}%</span>
                                 </span>
                             </td>
                             <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($w->headshots) }}</td>
-                            <td data-label="{{ __('Hpk') }}" class="is-num hlx-muted">{{ $w->hpk }}</td>
+                            <td data-label="{{ __('Hpk') }}" class="is-num hlx-muted">{{ format_number($w->hpk, 2) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -190,13 +190,13 @@
                             <td data-label="{{ __('Kill%') }}">
                                 <span class="hlx-row" style="flex-wrap:nowrap; gap:8px; justify-content:flex-end;">
                                     <span class="hlx-progress" style="width:60px;" aria-hidden="true"><span class="hlx-progress__bar" style="display:block; width:{{ min(100, $m->kpercent) }}%;"></span></span>
-                                    <span class="hlx-num hlx-muted" style="font-size:var(--font-size-xs); min-width:44px; text-align:right;">{{ $m->kpercent }}%</span>
+                                    <span class="hlx-num hlx-muted" style="font-size:var(--font-size-xs); min-width:44px; text-align:right;">{{ format_number($m->kpercent, 1) }}%</span>
                                 </span>
                             </td>
                             <td data-label="{{ __('Deaths') }}" class="is-num">{{ format_number($m->deaths) }}</td>
-                            <td data-label="{{ __('K:D') }}" class="is-num">{{ $m->kd }}</td>
+                            <td data-label="{{ __('K:D') }}" class="is-num">{{ format_number($m->kd, 2) }}</td>
                             <td data-label="{{ __('Headshots') }}" class="is-num">{{ format_number($m->headshots) }}</td>
-                            <td data-label="{{ __('Hpk') }}" class="is-num hlx-muted">{{ $m->hpk }}</td>
+                            <td data-label="{{ __('Hpk') }}" class="is-num hlx-muted">{{ format_number($m->hpk, 2) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -228,7 +228,7 @@
                             <td data-label="{{ __('%') }}">
                                 <span class="hlx-row" style="flex-wrap:nowrap; gap:8px; justify-content:flex-end;">
                                     <span class="hlx-progress" style="width:80px;" aria-hidden="true"><span class="hlx-progress__bar" style="display:block; width:{{ min(100, $t->percent) }}%;"></span></span>
-                                    <span class="hlx-num hlx-muted" style="font-size:var(--font-size-xs); min-width:44px; text-align:right;">{{ $t->percent }}%</span>
+                                    <span class="hlx-num hlx-muted" style="font-size:var(--font-size-xs); min-width:44px; text-align:right;">{{ format_number($t->percent, 1) }}%</span>
                                 </span>
                             </td>
                         </tr>

@@ -782,10 +782,9 @@
   }
 
   .hlx-activity-cell { padding: 4px var(--table-padding-x) !important; }
-  .hlx-activity-bar { height: 8px; min-width: 2px; border-radius: var(--border-radius-pill); }
-  .hlx-activity-high { background-color: var(--activity-high); }
-  .hlx-activity-mid { background-color: var(--activity-mid); }
-  .hlx-activity-low { background-color: var(--activity-low); }
+  .hlx-progress__bar.hlx-activity-high { background: var(--activity-high); }
+  .hlx-progress__bar.hlx-activity-mid { background: var(--activity-mid); }
+  .hlx-progress__bar.hlx-activity-low { background: var(--activity-low); }
 
   /* ---------- Forms ---------- */
   .hlx-input,
