@@ -43,7 +43,7 @@ class StatsService
             $games    = Game::visible()->count();
             $servers  = Server::visible()->count();
             $kills    = DB::table('hlstats_Players')->sum('kills');
-            $lastKill = EventKill::orderByDesc('eventTime')->value('eventTime');
+            $lastKill = EventKill::orderByDesc('id')->value('eventTime'); // id: primary key, avoids scanning all frags
 
             return compact('players', 'clans', 'games', 'servers', 'kills', 'lastKill');
         });

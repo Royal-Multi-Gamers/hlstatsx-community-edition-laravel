@@ -2345,6 +2345,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Frags` (
   KEY `killerId` (`killerId`),
   KEY `victimId` (`victimId`),
   KEY `serverId` (`serverId`),
+  KEY `serverId_eventTime` (`serverId`,`eventTime`),
   KEY `headshot` (`headshot`),
   KEY `map` (`map`(5)),
   KEY `weapon16` (`weapon`(16)),

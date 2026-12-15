@@ -1,3 +1,24 @@
+# Unreleased
+
+## Performance
+
+- The chat page and the "last kill" time on the home page sort by event ID instead of event time. The order is the same, but MySQL reads the primary key instead of sorting the whole table.
+- New index `serverId_eventTime` on `hlstats_Events_Frags`. It speeds up the server activity chart and the admin dashboard kill charts.
+
+## Database
+
+- New migration `2026_12_15_000002_add_server_time_index_to_events_frags` adds the index online (`ALGORITHM=INPLACE, LOCK=NONE`). The daemon keeps writing while the index is built.
+- It needs InnoDB, so run it after the beta6 InnoDB migration. A single `php artisan migrate --force` runs both in the right order.
+- It skips the index if it already exists. `down()` removes it.
+- `install.sql` creates the index on new installs.
+
+## Upgrade notes
+
+1. `php artisan migrate --force`
+2. `php artisan config:cache` / `php artisan route:cache` if you cache them.
+
+The daemon does not need to be stopped.
+
 # 1.0.0-beta6
 
 This release adds a hit-location view on player profiles, a server requirements check at the start of the installer, a safer "delete inactive players" tool, and moves all MyISAM tables to InnoDB. It includes one database migration (see Upgrade notes).

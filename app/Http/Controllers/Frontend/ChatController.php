@@ -30,7 +30,7 @@ class ChatController extends Controller
 
         $messages = EventChat::with(['player', 'server'])
             ->when($game, fn($q) => $q->whereHas('server', fn($sq) => $sq->where('game', $game)))
-            ->orderByDesc('eventTime')
+            ->orderByDesc('id') // insertion order = time order, and uses the primary key instead of a full sort
             ->paginate(100);
 
         return view('frontend.chat.index', compact('messages', 'game'));
