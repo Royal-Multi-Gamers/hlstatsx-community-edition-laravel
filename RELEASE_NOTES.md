@@ -1,3 +1,62 @@
+# 1.0.0-beta6
+
+This release adds a hit-location view on player profiles, a server requirements check at the start of the installer, a safer "delete inactive players" tool, and moves all MyISAM tables to InnoDB. It includes one database migration (see Upgrade notes).
+
+## Highlights
+
+- Player profiles show where the player's shots land: a body silhouette with the share of hits on head, chest, stomach, arms and legs.
+- The installer checks the server (PHP version, extensions, writable folders) before anything else.
+- "Delete inactive players" no longer removes players who have play time, and it now also removes their related rows.
+- All MyISAM tables are converted to InnoDB. Website reads are no longer blocked while the daemon writes events.
+
+## Player pages
+
+- New "Hitbox" card in the General tab, next to the statistics summary. Each body zone is shaded by how often it is hit and shows its percentage. A table beside it gives the exact hit count and share for each zone, plus the total. Hover a zone to see its count.
+- Data comes from `hlstats_Events_Statsme2`, summed over all weapons and the whole stored history. Players with no hit data see "No data".
+
+## Installer
+
+- New first step, "Requirements", at `/install`:
+  - PHP 8.3 or later.
+  - PHP extensions `pdo_mysql`, `mbstring`, `openssl`, `ctype`, `fileinfo`, `tokenizer` and `xml`.
+  - `storage`, `bootstrap/cache` and `.env` writable.
+  - `database/install.sql` present.
+  - `gd` is listed as optional (needed for signature images).
+- Failed required checks are marked ✘ and block the next step, including when someone opens step 1 directly. Fix them and click "Re-check".
+- The former first step (database settings) moves to `/install/step1`.
+- `install.sql` now creates every table as InnoDB.
+
+## Admin panel
+
+- Admin > Tools > "Delete inactive players":
+  - Only removes players with 0 kills, 0 deaths **and no play time**. Players in modes such as zombie escape, who can have real play time without kills, are kept.
+  - Also removes the players' rows in 24 related tables (names, unique IDs, history, awards, ribbons, events). Leftover unique IDs used to make the daemon reuse a player ID that no longer existed.
+  - Bans and account links (`hlstats_Users`, `users`) are kept on purpose.
+  - Runs in a transaction, in batches of 1,000 players.
+
+## Database
+
+- New migration `2026_12_15_000001_convert_myisam_tables_to_innodb` converts every MyISAM table to InnoDB (`ROW_FORMAT=DYNAMIC`).
+- MEMORY tables (`hlstats_Livestats`) are left as they are.
+- The migration only touches tables that are still MyISAM, so you can re-run an interrupted run safely.
+- It cannot be rolled back (`down()` does nothing).
+
+## Upgrade notes
+
+Run these steps after pulling the release:
+
+1. **Back up the database.** The conversion rewrites every MyISAM table.
+2. Stop the HLStatsX daemon, or expect it to wait. Each table is locked while it is converted, and large event tables can take several minutes.
+3. `php artisan migrate --force`
+4. `php artisan view:clear`, and `php artisan config:cache` / `php artisan route:cache` if you cache them.
+5. Restart the daemon.
+
+No Composer or npm changes since beta5. You do not need to rebuild assets.
+
+## Tests
+
+- New feature tests cover the installer requirements step and the inactive-player deletion (related rows removed, players with play time kept).
+
 # 1.0.0-beta5
 
 This release redesigns the whole public site and the admin panel on a shared design system, adds team-grouped live players, and removes the visitor theme picker. There is no database migration, but you must rebuild assets and reinstall Composer dependencies (see Upgrade notes).
