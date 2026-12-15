@@ -22,9 +22,38 @@ use App\Http\Controllers\Controller;
 use App\Models\Game;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class AdminToolsController extends Controller
 {
+    /** Tables holding rows that belong to a player, with the columns pointing at hlstats_Players.playerId. */
+    private const PLAYER_TABLES = [
+        'hlstats_PlayerUniqueIds'            => ['playerId'],
+        'hlstats_PlayerNames'                => ['playerId'],
+        'hlstats_Players_History'            => ['playerId'],
+        'hlstats_Players_Awards'             => ['playerId'],
+        'hlstats_Players_Ribbons'            => ['playerId'],
+        'hlstats_Livestats'                  => ['player_id'],
+        'hlstats_Events_ChangeName'          => ['playerId'],
+        'hlstats_Events_ChangeRole'          => ['playerId'],
+        'hlstats_Events_ChangeTeam'          => ['playerId'],
+        'hlstats_Events_Chat'                => ['playerId'],
+        'hlstats_Events_Connects'            => ['playerId'],
+        'hlstats_Events_Disconnects'         => ['playerId'],
+        'hlstats_Events_Entries'             => ['playerId'],
+        'hlstats_Events_Frags'               => ['killerId', 'victimId'],
+        'hlstats_Events_Latency'             => ['playerId'],
+        'hlstats_Events_PlayerActions'       => ['playerId'],
+        'hlstats_Events_PlayerPlayerActions' => ['playerId', 'victimId'],
+        'hlstats_Events_Statsme'             => ['playerId'],
+        'hlstats_Events_Statsme2'            => ['playerId'],
+        'hlstats_Events_StatsmeLatency'      => ['playerId'],
+        'hlstats_Events_StatsmeTime'         => ['playerId'],
+        'hlstats_Events_Suicides'            => ['playerId'],
+        'hlstats_Events_TeamBonuses'         => ['playerId'],
+        'hlstats_Events_Teamkills'           => ['killerId', 'victimId'],
+    ];
+
     public function index()
     {
         $games = Game::ordered()->get();
@@ -50,7 +79,7 @@ class AdminToolsController extends Controller
     {
         $data = $request->validate([
             'game'    => ['required', 'string', 'exists:hlstats_Games,code'],
-            'confirm' => ['required', 'in:RESET'],
+            'confirm' => ['required', Rule::in(['RESET', __('RESET')])],
         ]);
 
         $game = $data['game'];
@@ -91,14 +120,32 @@ class AdminToolsController extends Controller
     {
         $data = $request->validate([
             'game'    => ['required', 'string', 'exists:hlstats_Games,code'],
-            'confirm' => ['required', 'in:DELETE'],
+            'confirm' => ['required', Rule::in(['DELETE', __('DELETE')])],
         ]);
 
-        $deleted = DB::table('hlstats_Players')
-            ->where('game', $data['game'])
-            ->where('kills', 0)
-            ->where('deaths', 0)
-            ->delete();
+        // No play time too: modes like zombie escape have real players with 0 kills/deaths.
+        $deleted = 0;
+        DB::transaction(function () use ($data, &$deleted) {
+            DB::table('hlstats_Players')
+                ->where('game', $data['game'])
+                ->where('kills', 0)
+                ->where('deaths', 0)
+                ->where('connection_time', 0)
+                ->select('playerId')
+                ->chunkById(1000, function ($rows) use (&$deleted) {
+                    $ids = $rows->pluck('playerId');
+                    // Leftover unique ids would make the daemon reuse a playerId that no longer exists.
+                    // Bans and account links (hlstats_Users, users) are kept on purpose.
+                    foreach (self::PLAYER_TABLES as $table => $columns) {
+                        DB::table($table)->where(function ($q) use ($columns, $ids) {
+                            foreach ($columns as $column) {
+                                $q->orWhereIn($column, $ids);
+                            }
+                        })->delete();
+                    }
+                    $deleted += DB::table('hlstats_Players')->whereIn('playerId', $ids)->delete();
+                }, 'playerId');
+        });
 
         return redirect()->route('admin.tools.index')->with('success', "Deleted {$deleted} inactive players from game [{$data['game']}].");
     }

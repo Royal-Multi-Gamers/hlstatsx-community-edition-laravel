@@ -140,9 +140,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Admin/AdminToolsController.php": {
-    "mtime": 1785663581.7375138,
-    "ast_hash": "09be83fe30efd971a7d835d4c3aca045",
-    "semantic_hash": "09be83fe30efd971a7d835d4c3aca045"
+    "mtime": 1797285253.8589795,
+    "ast_hash": "35ac507efded13117109f5e83f160dc3",
+    "semantic_hash": ""
   },
   "app/Http/Controllers/Admin/AdminUpdateController.php": {
     "mtime": 1785663581.7385132,
@@ -260,9 +260,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Frontend/IngameController.php": {
-    "mtime": 1785663581.7660406,
-    "ast_hash": "47f993886b164f1c6531322ac51589cc",
-    "semantic_hash": "47f993886b164f1c6531322ac51589cc"
+    "mtime": 1797283089.2113085,
+    "ast_hash": "ae58386d6e64d7d23523c3abc3c007c2",
+    "semantic_hash": ""
   },
   "app/Http/Controllers/Frontend/LegacyRedirectController.php": {
     "mtime": 1786982739.721958,
@@ -575,8 +575,8 @@
     "semantic_hash": "e66bb13691f6184c762c196427d8e685"
   },
   "bootstrap/app.php": {
-    "mtime": 1797268878.9544456,
-    "ast_hash": "b559303bec04dc0cd29fdfd9c86ca11e",
+    "mtime": 1797283311.9195285,
+    "ast_hash": "438e80bca74de1f04efb55ab6ca6735f",
     "semantic_hash": ""
   },
   "bootstrap/providers.php": {
@@ -750,13 +750,13 @@
     "semantic_hash": "ab1e985d74209458e33e0f4eb89fb77e"
   },
   "lang/en.json": {
-    "mtime": 1797279549.2446868,
-    "ast_hash": "ce6956f0ee213a0cb5f21e7ebab3330f",
+    "mtime": 1797285254.040586,
+    "ast_hash": "0b7f2aa4d709d29f7405c469094fd2e4",
     "semantic_hash": ""
   },
   "lang/fr.json": {
-    "mtime": 1797279549.2456872,
-    "ast_hash": "b8ab8b1c01808431fe8601b2668f5205",
+    "mtime": 1797285254.040586,
+    "ast_hash": "8360deea8b13f3827d93a3453587baba",
     "semantic_hash": ""
   },
   "package.json": {
@@ -1095,8 +1095,8 @@
     "semantic_hash": ""
   },
   "resources/views/admin/tools/index.blade.php": {
-    "mtime": 1797272131.2906172,
-    "ast_hash": "dad0ffc0243625acf1b547e650722f34",
+    "mtime": 1797285254.0416937,
+    "ast_hash": "68358fd94e1e68c3267fc622cdbadeb3",
     "semantic_hash": ""
   },
   "resources/views/admin/update/index.blade.php": {
@@ -81817,6 +81817,16 @@
   "database/migrations/2026_12_14_211215_set_app_version_1_0_0-beta5.php": {
     "mtime": 1797282844.362585,
     "ast_hash": "faad6d6324beb8e00a08dbad1bf5c0d7",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_14_212412_set_app_version_1_0_0-beta5.php": {
+    "mtime": 1797284783.4022207,
+    "ast_hash": "faad6d6324beb8e00a08dbad1bf5c0d7",
+    "semantic_hash": ""
+  },
+  "tests/Feature/AdminDeletePlayersTest.php": {
+    "mtime": 1797285185.453344,
+    "ast_hash": "4c44efc2e2a37dc62c21a228e49693bf",
     "semantic_hash": ""
   }
 }

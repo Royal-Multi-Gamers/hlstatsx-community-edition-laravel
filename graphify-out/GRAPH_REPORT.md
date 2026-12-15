@@ -1,16 +1,16 @@
 # Graph Report - hlstatsx-community-edition-laravel  (2026-12-14)
 
 ## Corpus Check
-- 393 files · ~4,651,757 words
+- 395 files · ~4,652,181 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1449 nodes · 2292 edges · 286 communities (245 shown, 41 thin omitted)
+- 1453 nodes · 2295 edges · 285 communities (245 shown, 40 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 93 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4aee2b93`
+- Built from commit: `0c9099a2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,7 +31,7 @@
 - AccountController
 - Admin Routes Docs
 - Clan
-- Ban
+- admin.php
 - User
 - README & Project Docs
 - Closure
@@ -50,7 +50,6 @@
 - VoiceCommController
 - SteamAuthController.php
 - AdminClanTagController
-- .redirect
 - AdminTeamController
 - Home.md
 - Commandes HLStatsX
@@ -65,13 +64,12 @@
 - require
 - Illuminate\Http\RedirectResponse
 - Overlay In-game
-- AdminAdminUserController
 - Pest.php
 - HlstatsAdminProvider.php
 - AdminDashboardController
 - AdminAuthController
 - API
-- Player
+- AdminPlayerController
 - Illuminate\Http\Request
 - profile/edit.blade.php
 - app.js
@@ -95,14 +93,14 @@
 - chat.blade.php
 - events.blade.php
 - sessions.blade.php
-- Illuminate\Database\Eloquent\Relations\HasMany
+- Player
 - MapController.php
 - config
-- AdminHostGroupController
+- AdminAdminUserController
 - psr-4
-- Illuminate\View\Component
 - autoload-dev
 - extra
+- AdminToolsController
 
 ## God Nodes (most connected - your core abstractions)
 1. `Controller` - 120 edges
@@ -131,7 +129,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (286 total, 41 thin omitted)
+## Communities (285 total, 40 thin omitted)
 
 ### Community 1 - "install.sql"
 Cohesion: 0.04
@@ -159,11 +157,11 @@ Nodes (4): PlayerSignatureController, PlayerSignatureService, GdImage, Illuminat
 
 ### Community 7 - "Controller"
 Cohesion: 0.09
-Nodes (9): EmailVerificationPromptController, Controller, ActionController, BanController, PageController, RoleController, SearchController, WeaponController (+1 more)
+Nodes (8): Controller, ActionController, BanController, PageController, RoleController, SearchController, WeaponController, LocaleController
 
 ### Community 8 - "Server"
-Cohesion: 0.08
-Nodes (7): CheckServersCommand, AdminServerConfigController, AdminServerController, ServerController, Server, ServerConfig, ServerStatusService
+Cohesion: 0.05
+Nodes (13): CheckServersCommand, CheckUpdateCommand, ComputeAwardsCommand, DebugCustomQueryCommand, PruneEventsCommand, UpdatePlayerGeoIpCommand, AdminServerConfigController, AdminServerController (+5 more)
 
 ### Community 10 - "Frontend Routes Docs"
 Cohesion: 0.07
@@ -186,11 +184,11 @@ Cohesion: 0.09
 Nodes (22): Actions — `/admin/actions`, Armes — `/admin/weapons`, Awards — `/admin/awards`, Bannissements — `/admin/bans`, Clans — `/admin/clans`, Config serveur — `/admin/server-configs`, Connexion, Dashboard — `/admin` (+14 more)
 
 ### Community 15 - "Clan"
-Cohesion: 0.19
+Cohesion: 0.23
 Nodes (3): AdminClanController, ClanController, Clan
 
-### Community 16 - "Ban"
-Cohesion: 0.15
+### Community 16 - "admin.php"
+Cohesion: 0.14
 Nodes (3): AdminBanController, Ban, AdminService
 
 ### Community 17 - "User"
@@ -206,12 +204,8 @@ Cohesion: 0.20
 Nodes (7): EnsureNotInstalled, EnsureSteamUserAuthenticated, EnsureSuperAdmin, SetLocale, SyncSteamAdmin, Closure, Symfony\Component\HttpFoundation\Response
 
 ### Community 20 - "Illuminate\Database\Eloquent\Model"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (9): ClanMember, Country, EventAction, EventConnect, EventKill, PlayerMap, PlayerWeapon, Illuminate\Database\Eloquent\Model (+1 more)
-
-### Community 22 - "AdminUpdateController"
-Cohesion: 0.10
-Nodes (8): CheckUpdateCommand, ComputeAwardsCommand, DebugCustomQueryCommand, PruneEventsCommand, UpdatePlayerGeoIpCommand, AdminUpdateController, Illuminate\Console\Command, Symfony\Component\HttpFoundation\StreamedResponse
 
 ### Community 23 - "ThemeService"
 Cohesion: 0.06
@@ -222,8 +216,8 @@ Cohesion: 0.15
 Nodes (12): `AdminService`, Architecture, Authentification, `GeoIPService`, Internationalisation, Modèles Eloquent, `ServerStatusService`, Services (+4 more)
 
 ### Community 26 - "LoginRequest"
-Cohesion: 0.27
-Nodes (3): LoginRequest, ProfileUpdateRequest, Illuminate\Foundation\Http\FormRequest
+Cohesion: 0.17
+Nodes (4): ProfileController, LoginRequest, ProfileUpdateRequest, Illuminate\Foundation\Http\FormRequest
 
 ### Community 27 - "Game"
 Cohesion: 0.23
@@ -270,8 +264,8 @@ Cohesion: 0.25
 Nodes (8): require, geoip2/geoip2, guzzlehttp/guzzle, laravel/framework, laravel/tinker, php, predis/predis, stevebauman/location
 
 ### Community 52 - "Illuminate\Http\RedirectResponse"
-Cohesion: 0.10
-Nodes (10): AuthenticatedSessionController, ConfirmablePasswordController, EmailVerificationNotificationController, NewPasswordController, PasswordController, PasswordResetLinkController, RegisteredUserController, ProfileController (+2 more)
+Cohesion: 0.09
+Nodes (13): AuthenticatedSessionController, ConfirmablePasswordController, EmailVerificationNotificationController, EmailVerificationPromptController, NewPasswordController, PasswordController, PasswordResetLinkController, RegisteredUserController (+5 more)
 
 ### Community 53 - "Overlay In-game"
 Cohesion: 0.29
@@ -286,8 +280,8 @@ Cohesion: 0.40
 Nodes (5): API, Graphique d'activité — `GET /api/v1/chart/activity/{serverId}`, Live Feed — `GET /api/v1/live-feed`, Marqueurs de carte — `GET /api/v1/map/markers`, Statut d'un serveur — `GET /servers/{id}/status`
 
 ### Community 62 - "Illuminate\Http\Request"
-Cohesion: 0.13
-Nodes (5): AdminToolsController, AwardController, CountryController, IngameController, Illuminate\Http\Request
+Cohesion: 0.16
+Nodes (5): AwardController, CountryController, IngameController, LegacyRedirectController, Illuminate\Http\Request
 
 ### Community 63 - "profile/edit.blade.php"
 Cohesion: 0.50
@@ -305,13 +299,13 @@ Nodes (3): Generate Version Migration workflow, Release zip archive (git archive
 Cohesion: 0.29
 Nodes (7): pestphp/pest-plugin, php-http/discovery, config, allow-plugins, optimize-autoloader, preferred-install, sort-packages
 
+### Community 278 - "AdminAdminUserController"
+Cohesion: 0.14
+Nodes (3): AdminAdminUserController, AdminHostGroupController, HostGroup
+
 ### Community 279 - "psr-4"
 Cohesion: 0.29
 Nodes (7): autoload, files, psr-4, App\\, Database\\Factories\\, Database\\Seeders\\, app/helpers.php
-
-### Community 280 - "Illuminate\View\Component"
-Cohesion: 0.38
-Nodes (3): AppLayout, GuestLayout, Illuminate\View\Component
 
 ### Community 281 - "autoload-dev"
 Cohesion: 0.67
@@ -324,16 +318,16 @@ Nodes (3): extra, laravel, dont-discover
 ## Knowledge Gaps
 - **291 isolated node(s):** `$schema`, `name`, `type`, `description`, `laravel` (+286 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **41 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **40 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Controller` connect `Controller` to `AdminActionController`, `Page`, `StatsService`, `PlayerSignatureService`, `Server`, `ChatController.php`, `AccountController`, `Clan`, `Ban`, `User`, `MapController.php`, `InstallController`, `AdminHostGroupController`, `ThemeService`, `AdminUpdateController`, `Award`, `Game`, `AdminRankController`, `AdminRibbonController`, `AdminRoleController`, `VoiceCommController`, `SteamAuthController.php`, `AdminClanTagController`, `.redirect`, `AdminTeamController`, `AdminVoiceCommController`, `Illuminate\Http\RedirectResponse`, `AdminAdminUserController`, `AdminDashboardController`, `AdminAuthController`, `Player`, `Illuminate\Http\Request`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
-- **Why does `Player` connect `Player` to `SteamAuthController.php`, `Page`, `StatsService`, `Controller`, `Illuminate\Database\Eloquent\Builder`, `AccountController`, `Clan`, `Ban`, `User`, `Illuminate\Database\Eloquent\Relations\HasMany`, `Illuminate\Database\Eloquent\Model`, `AdminUpdateController`, `ThemeService`, `AdminDashboardController`?**
-  _High betweenness centrality (0.035) - this node is a cross-community bridge._
-- **Why does `Game` connect `Game` to `AdminActionController`, `AdminTeamController`, `StatsService`, `Page`, `Controller`, `Server`, `Illuminate\Database\Eloquent\Builder`, `Illuminate\Database\Eloquent\Relations\HasMany`, `AdminRankController`, `Illuminate\Database\Eloquent\Model`, `AdminUpdateController`, `ThemeService`, `Illuminate\Http\Request`, `Award`, `AdminDashboardController`, `Player`, `AdminRibbonController`, `AdminRoleController`?**
+- **Why does `Controller` connect `Controller` to `AdminActionController`, `Page`, `StatsService`, `PlayerSignatureService`, `Server`, `ChatController.php`, `AccountController`, `Clan`, `admin.php`, `User`, `MapController.php`, `InstallController`, `AdminAdminUserController`, `ThemeService`, `AdminUpdateController`, `Award`, `LoginRequest`, `Game`, `AdminRankController`, `AdminRibbonController`, `AdminRoleController`, `VoiceCommController`, `SteamAuthController.php`, `AdminClanTagController`, `AdminToolsController`, `AdminTeamController`, `AdminVoiceCommController`, `Illuminate\Http\RedirectResponse`, `AdminDashboardController`, `AdminAuthController`, `AdminPlayerController`, `Illuminate\Http\Request`?**
+  _High betweenness centrality (0.103) - this node is a cross-community bridge._
+- **Why does `Player` connect `Player` to `SteamAuthController.php`, `Page`, `StatsService`, `Controller`, `Server`, `Illuminate\Database\Eloquent\Builder`, `AccountController`, `Clan`, `admin.php`, `User`, `Illuminate\Database\Eloquent\Model`, `ThemeService`, `AdminDashboardController`, `AdminPlayerController`?**
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+- **Why does `Game` connect `Game` to `AdminActionController`, `AdminToolsController`, `AdminTeamController`, `StatsService`, `Page`, `Controller`, `Server`, `Illuminate\Database\Eloquent\Builder`, `admin.php`, `Player`, `Illuminate\Database\Eloquent\Model`, `ThemeService`, `Award`, `AdminDashboardController`, `AdminRankController`, `AdminRibbonController`, `AdminRoleController`?**
   _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **What connects `$schema`, `name`, `type` to the rest of the system?**
   _291 weakly-connected nodes found - possible documentation gaps or missing edges._

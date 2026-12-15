@@ -795,7 +795,7 @@
     "Rank Name": "Nom du rang",
     "Real Game (for assets)": "Jeu réel (pour les ressources)",
     "Remove": "Retirer",
-    "Removes players with 0 kills and 0 deaths from the selected game.": "Supprime les joueurs avec 0 kill et 0 mort pour le jeu sélectionné.",
+    "Removes players with 0 kills, 0 deaths and no play time from the selected game.": "Supprime les joueurs avec 0 kill, 0 mort et aucun temps de jeu pour le jeu sélectionné.",
     "Reset All DB Collations to UTF8": "Réinitialiser toutes les collations de la base en UTF8",
     "Reset Skill": "Réinitialiser les points",
     "Resets all player statistics and deletes all event records for the selected game.": "Réinitialise toutes les statistiques des joueurs et supprime tous les événements du jeu sélectionné.",

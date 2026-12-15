@@ -795,7 +795,7 @@
     "Rank Name": "Rank Name",
     "Real Game (for assets)": "Real Game (for assets)",
     "Remove": "Remove",
-    "Removes players with 0 kills and 0 deaths from the selected game.": "Removes players with 0 kills and 0 deaths from the selected game.",
+    "Removes players with 0 kills, 0 deaths and no play time from the selected game.": "Removes players with 0 kills, 0 deaths and no play time from the selected game.",
     "Reset All DB Collations to UTF8": "Reset All DB Collations to UTF8",
     "Reset Skill": "Reset Skill",
     "Resets all player statistics and deletes all event records for the selected game.": "Resets all player statistics and deletes all event records for the selected game.",

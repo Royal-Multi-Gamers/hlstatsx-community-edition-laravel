@@ -40,7 +40,7 @@
         {{-- Delete Zero-stat Players --}}
         <div class="hlx-card hlx-form-card">
             <h3 style="color:var(--text-heading); margin:0 0 8px 0; font-size:15px;">{{ __('Delete Inactive Players') }}</h3>
-            <p class="hlx-muted" style="margin:0 0 14px 0; font-size:var(--font-size-sm);">{{ __('Removes players with 0 kills and 0 deaths from the selected game.') }} <strong style="color:var(--status-offline);">{{ __('This is irreversible.') }}</strong></p>
+            <p class="hlx-muted" style="margin:0 0 14px 0; font-size:var(--font-size-sm);">{{ __('Removes players with 0 kills, 0 deaths and no play time from the selected game.') }} <strong style="color:var(--status-offline);">{{ __('This is irreversible.') }}</strong></p>
             <form method="POST" action="{{ route('admin.tools.delete-players') }}">
                 @csrf
                 <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end;">
