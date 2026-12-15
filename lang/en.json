@@ -960,5 +960,14 @@
     "Unassigned": "Unassigned",
     ":count player|:count players": ":count player|:count players",
     "Rounds won on this map": "Rounds won on this map",
-    ":count rounds": ":count rounds"
+    ":count rounds": ":count rounds",
+    "Hitbox": "Hitbox",
+    "Head": "Head",
+    "Chest": "Chest",
+    "Stomach": "Stomach",
+    "Left arm": "Left arm",
+    "Right arm": "Right arm",
+    "Left leg": "Left leg",
+    "Right leg": "Right leg",
+    "Total": "Total"
 }

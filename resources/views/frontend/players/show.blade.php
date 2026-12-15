@@ -235,100 +235,157 @@
     <div x-show="tab==='general'" id="player-panel-general" role="tabpanel" aria-labelledby="player-tab-general" class="hlx-stack">
 
         <div class="hlx-grid hlx-grid--2">
-            {{-- Player Profile --}}
-            <section class="hlx-card" aria-labelledby="player-profile">
-                <div class="hlx-card__header">
-                    <h2 id="player-profile" class="hlx-card__title"><x-ui.icon name="user" /> {{ __('Player Profile') }}</h2>
-                </div>
-                <div class="hlx-table-wrap">
-                    <table class="hlx-table hlx-table--kv">
-                        <tbody>
-                            <tr>
-                                <th scope="row" class="hlx-muted" style="width:44%;">{{ __('Member Since') }}</th>
-                                <td>{{ __('Private') }}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Member of Clan') }}</th>
-                                <td>
-                                    @if($player->clanRelation)
-                                        <a href="{{ route('clans.show', $player->clanRelation->clanId) }}" class="hlx-link">{{ $player->clanRelation->tag }}</a>
-                                    @else
-                                        {{ __('(None)') }}
-                                    @endif
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Real Name') }}</th>
-                                <td class="is-wrap">
-                                    @if($player->fullName)
-                                        {{ $player->fullName }}
-                                    @else
-                                        <em class="hlx-muted">{{ __('(Not Specified)') }}</em>
-                                    @endif
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="hlx-muted">{{ __('E-mail Address') }}</th>
-                                <td class="is-wrap">
-                                    @if($player->email)
-                                        {{ $player->email }}
-                                    @else
-                                        <em class="hlx-muted">{{ __('(Not Specified)') }}</em>
-                                    @endif
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Home Page') }}</th>
-                                <td class="is-wrap">
-                                    @if($player->homepage)
-                                        <a href="{{ $player->homepage }}" target="_blank" rel="noopener noreferrer" class="hlx-link">{{ $player->homepage }}</a>
-                                    @else
-                                        <em class="hlx-muted">{{ __('(Not Specified)') }}</em>
-                                    @endif
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="hlx-muted">{{ __('First Connect') }}</th>
-                                <td>{{ $firstConnectFmt }}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Last Connect') }}</th>
-                                <td>{{ $lastConnectFmt }}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Total Connection Time') }}</th>
-                                <td>{{ $connectionStr }}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Last Ping') }}</th>
-                                <td>{{ ($livePing ?? 0) > 0 ? $livePing . ' ms' : '-' }}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Favorite Server') }}</th>
-                                <td class="is-wrap">{{ $favoriteServer?->server_name ?? '-' }}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Favorite Map') }}</th>
-                                <td>{{ $favMap }}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row" class="hlx-muted">{{ __('Favorite Weapon') }}</th>
-                                <td>
-                                    @if($favWeaponCode)
-                                        @php $fwImg = 'hlstatsimg/games/' . $realgame . '/weapons/' . strtolower($favWeaponCode) . '.png'; @endphp
-                                        <a href="{{ route('weapons.show', [$favWeaponCode, 'game' => $player->game]) }}" class="hlx-link">
-                                            <img src="{{ asset($fwImg) }}" alt="{{ $favWeaponName }}" style="height:32px; width:auto; max-width:110px; object-fit:contain;"
-                                                 onerror="this.replaceWith(this.alt)">
-                                        </a>
-                                    @else
-                                        {{ $favWeapon }}
-                                    @endif
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+            {{-- Left column: profile + hitbox, beside the summary --}}
+            <div class="hlx-stack">
+                {{-- Player Profile --}}
+                <section class="hlx-card" aria-labelledby="player-profile">
+                    <div class="hlx-card__header">
+                        <h2 id="player-profile" class="hlx-card__title"><x-ui.icon name="user" /> {{ __('Player Profile') }}</h2>
+                    </div>
+                    <div class="hlx-table-wrap">
+                        <table class="hlx-table hlx-table--kv">
+                            <tbody>
+                                <tr>
+                                    <th scope="row" class="hlx-muted" style="width:44%;">{{ __('Member Since') }}</th>
+                                    <td>{{ __('Private') }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="hlx-muted">{{ __('Member of Clan') }}</th>
+                                    <td>
+                                        @if($player->clanRelation)
+                                            <a href="{{ route('clans.show', $player->clanRelation->clanId) }}" class="hlx-link">{{ $player->clanRelation->tag }}</a>
+                                        @else
+                                            {{ __('(None)') }}
+                                        @endif
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="hlx-muted">{{ __('Real Name') }}</th>
+                                    <td class="is-wrap">
+                                        @if($player->fullName)
+                                            {{ $player->fullName }}
+                                        @else
+                                            <em class="hlx-muted">{{ __('(Not Specified)') }}</em>
+                                        @endif
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="hlx-muted">{{ __('E-mail Address') }}</th>
+                                    <td class="is-wrap">
+                                        @if($player->email)
+                                            {{ $player->email }}
+                                        @else
+                                            <em class="hlx-muted">{{ __('(Not Specified)') }}</em>
+                                        @endif
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="hlx-muted">{{ __('Home Page') }}</th>
+                                    <td class="is-wrap">
+                                        @if($player->homepage)
+                                            <a href="{{ $player->homepage }}" target="_blank" rel="noopener noreferrer" class="hlx-link">{{ $player->homepage }}</a>
+                                        @else
+                                            <em class="hlx-muted">{{ __('(Not Specified)') }}</em>
+                                        @endif
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="hlx-muted">{{ __('First Connect') }}</th>
+                                    <td>{{ $firstConnectFmt }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="hlx-muted">{{ __('Last Connect') }}</th>
+                                    <td>{{ $lastConnectFmt }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="hlx-muted">{{ __('Total Connection Time') }}</th>
+                                    <td>{{ $connectionStr }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="hlx-muted">{{ __('Last Ping') }}</th>
+                                    <td>{{ ($livePing ?? 0) > 0 ? $livePing . ' ms' : '-' }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="hlx-muted">{{ __('Favorite Server') }}</th>
+                                    <td class="is-wrap">{{ $favoriteServer?->server_name ?? '-' }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="hlx-muted">{{ __('Favorite Map') }}</th>
+                                    <td>{{ $favMap }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="hlx-muted">{{ __('Favorite Weapon') }}</th>
+                                    <td>
+                                        @if($favWeaponCode)
+                                            @php $fwImg = 'hlstatsimg/games/' . $realgame . '/weapons/' . strtolower($favWeaponCode) . '.png'; @endphp
+                                            <a href="{{ route('weapons.show', [$favWeaponCode, 'game' => $player->game]) }}" class="hlx-link">
+                                                <img src="{{ asset($fwImg) }}" alt="{{ $favWeaponName }}" style="height:32px; width:auto; max-width:110px; object-fit:contain;"
+                                                     onerror="this.replaceWith(this.alt)">
+                                            </a>
+                                        @else
+                                            {{ $favWeapon }}
+                                        @endif
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                {{-- Hitbox: hits per body part (hlstats_Events_Statsme2) --}}
+                @php
+                    $hbTotal = array_sum($hitbox);
+                    $hbMax   = max(1, max($hitbox));
+                    $hbPct   = fn ($k) => $hbTotal ? round(100 * $hitbox[$k] / $hbTotal, 1) : 0;
+                    // Silhouette faces the viewer: the player's left side is drawn on the right.
+                    $hbZones = [
+                        'head'     => ['label' => __('Head'),      'shape' => '<circle cx="100" cy="40" r="26"', 'tx' => 100, 'ty' => 44],
+                        'chest'    => ['label' => __('Chest'),     'shape' => '<rect x="68" y="72" width="64" height="72" rx="10"', 'tx' => 100, 'ty' => 112],
+                        'stomach'  => ['label' => __('Stomach'),   'shape' => '<rect x="70" y="148" width="60" height="52" rx="8"', 'tx' => 100, 'ty' => 178],
+                        'rightarm' => ['label' => __('Right arm'), 'shape' => '<rect x="32" y="76" width="32" height="124" rx="14"', 'tx' => 48, 'ty' => 142],
+                        'leftarm'  => ['label' => __('Left arm'),  'shape' => '<rect x="136" y="76" width="32" height="124" rx="14"', 'tx' => 152, 'ty' => 142],
+                        'rightleg' => ['label' => __('Right leg'), 'shape' => '<rect x="70" y="204" width="28" height="150" rx="12"', 'tx' => 84, 'ty' => 282],
+                        'leftleg'  => ['label' => __('Left leg'),  'shape' => '<rect x="102" y="204" width="28" height="150" rx="12"', 'tx' => 116, 'ty' => 282],
+                    ];
+                @endphp
+                <section class="hlx-card" aria-labelledby="player-hitbox">
+                    <div class="hlx-card__header">
+                        <h2 id="player-hitbox" class="hlx-card__title"><x-ui.icon name="crosshair" /> {{ __('Hitbox') }}</h2>
+                    </div>
+                    @if($hbTotal === 0)
+                        <div class="hlx-card__body hlx-muted">{{ __('No data') }}</div>
+                    @else
+                        <div class="hlx-card__body hlx-row" style="flex-wrap:wrap; gap:var(--card-gap); align-items:center; justify-content:center;">
+                            <svg viewBox="0 0 200 360" width="180" role="img" aria-label="{{ __('Hitbox') }}" style="color:var(--text-primary); flex:none;">
+                                @foreach($hbZones as $k => $z)
+                                    {{-- Intensity scales with the most-hit zone so the hottest spot is always fully coloured. --}}
+                                    <g fill="var(--accent-primary)" fill-opacity="{{ round(0.15 + 0.85 * $hitbox[$k] / $hbMax, 2) }}" stroke="var(--border)">
+                                        <title>{{ $z['label'] }} : {{ format_number($hitbox[$k]) }} ({{ $hbPct($k) }} %)</title>
+                                        {!! $z['shape'] !!} />
+                                    </g>
+                                    <text x="{{ $z['tx'] }}" y="{{ $z['ty'] }}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor" pointer-events="none">{{ round($hbPct($k)) }}%</text>
+                                @endforeach
+                            </svg>
+                            <div class="hlx-table-wrap" style="flex:1; min-width:220px; max-width:420px;">
+                                <table class="hlx-table hlx-table--kv">
+                                    <tbody>
+                                        @foreach($hbZones as $k => $z)
+                                            <tr>
+                                                <th scope="row" class="hlx-muted" style="width:44%;">{{ $z['label'] }}</th>
+                                                <td>{{ format_number($hitbox[$k]) }} <span class="hlx-muted">({{ $hbPct($k) }} %)</span></td>
+                                            </tr>
+                                        @endforeach
+                                        <tr>
+                                            <th scope="row" class="hlx-muted">{{ __('Total') }}</th>
+                                            <td><strong>{{ format_number($hbTotal) }}</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    @endif
+                </section>
+            </div>
 
             {{-- Statistics Summary --}}
             <section class="hlx-card" aria-labelledby="player-summary">

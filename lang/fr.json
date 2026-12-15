@@ -960,5 +960,14 @@
     "Unassigned": "Sans équipe",
     ":count player|:count players": ":count joueur|:count joueurs",
     "Rounds won on this map": "Manches gagnées sur cette carte",
-    ":count rounds": ":count manches"
+    ":count rounds": ":count manches",
+    "Hitbox": "Hitbox",
+    "Head": "Tête",
+    "Chest": "Torse",
+    "Stomach": "Ventre",
+    "Left arm": "Bras gauche",
+    "Right arm": "Bras droit",
+    "Left leg": "Jambe gauche",
+    "Right leg": "Jambe droite",
+    "Total": "Total"
 }

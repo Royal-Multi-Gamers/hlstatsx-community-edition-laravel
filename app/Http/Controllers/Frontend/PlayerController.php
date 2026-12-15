@@ -105,7 +105,12 @@ class PlayerController extends Controller
             $avatar    = $this->steam->getAvatar($steamId64);
         }
 
-        return view('frontend.players.show', array_merge($profile, compact('chartLabels', 'chartData', 'avatar', 'steamId64', 'realgame')));
+        // Hits per body part, summed over all weapons (hlstats_Events_Statsme2, indexed on playerId).
+        $hitbox = array_map('intval', (array) DB::table('hlstats_Events_Statsme2')->where('playerId', $id)
+            ->selectRaw('COALESCE(SUM(head),0) head, COALESCE(SUM(chest),0) chest, COALESCE(SUM(stomach),0) stomach, COALESCE(SUM(leftarm),0) leftarm, COALESCE(SUM(rightarm),0) rightarm, COALESCE(SUM(leftleg),0) leftleg, COALESCE(SUM(rightleg),0) rightleg')
+            ->first());
+
+        return view('frontend.players.show', array_merge($profile, compact('chartLabels', 'chartData', 'avatar', 'steamId64', 'realgame', 'hitbox')));
     }
 
     private function loadPlayerBasic(int $id): object
