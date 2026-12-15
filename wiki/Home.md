@@ -37,6 +37,7 @@ Ce projet est une réécriture complète du frontend PHP 5 de HLStatsX:CE vers *
 | [Commandes Artisan](Artisan-Commands) | Tâches planifiées et commandes CLI |
 | [API](API) | Endpoints JSON internes |
 | [Overlay In-game](Ingame-Overlay) | Interface MOTD/HUD pour les serveurs |
+| [Notifications Discord](Discord-Release-Notifications) | Annonce des GitHub Releases sur Discord |
 
 ---
 

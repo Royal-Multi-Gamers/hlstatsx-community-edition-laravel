@@ -110,3 +110,28 @@ jobs:
           asset_name: ${{ steps.archive.outputs.archive }}
           tag: ${{ github.event.release.tag_name }}
           overwrite: true
+
+  # Runs after the archive upload so the notification lists it. Drafts never
+  # trigger `published`; pre-releases do.
+  notify-discord:
+    needs: create-migration
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: discord-release-${{ github.event.release.id }}
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout notification script
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - name: Send Discord notification
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/discord_release_notify.py
