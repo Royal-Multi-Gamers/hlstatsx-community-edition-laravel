@@ -18,27 +18,37 @@ jobs:
           ref: ${{ github.event.release.target_commitish }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      # Release data goes through env, never ${{ }} inside run: (shell injection).
+      # The tag also lands in a PHP file, so only plain version tags pass.
       - name: Extract version from tag
         id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
         run: |
-          TAG="${{ github.event.release.tag_name }}"
+          if [[ ! "$TAG" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error::Tag is not a version (expected v1.2.3 or v1.2.3-beta4)."
+            exit 1
+          fi
           VERSION="${TAG#v}"
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Version: $VERSION"
 
       - name: Generate migration filename
         id: filename
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           DATE=$(date -u +"%Y_%m_%d_%H%M%S")
-          SLUG=$(echo "${{ steps.version.outputs.version }}" | tr '.' '_')
+          SLUG=$(echo "$VERSION" | tr '.' '_')
           FILENAME="${DATE}_set_app_version_${SLUG}.php"
-          echo "filename=$FILENAME" >> $GITHUB_OUTPUT
+          echo "filename=$FILENAME" >> "$GITHUB_OUTPUT"
           echo "Filename: $FILENAME"
 
       - name: Create migration file
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          FILENAME: ${{ steps.filename.outputs.filename }}
         run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          FILENAME="${{ steps.filename.outputs.filename }}"
           cat > "database/migrations/${FILENAME}" << 'MIGRATION'
           <?php
 
@@ -67,12 +77,16 @@ jobs:
           sed -i "s/VERSION_PLACEHOLDER/${VERSION}/" "database/migrations/${FILENAME}"
 
       - name: Commit and push migration
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          FILENAME: ${{ steps.filename.outputs.filename }}
+          TARGET: ${{ github.event.release.target_commitish }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add "database/migrations/${{ steps.filename.outputs.filename }}"
-          git commit -m "chore: add version migration for v${{ steps.version.outputs.version }}"
-          git push origin HEAD:${{ github.event.release.target_commitish }}
+          git add "database/migrations/${FILENAME}"
+          git commit -m "chore: add version migration for v${VERSION}"
+          git push origin "HEAD:${TARGET}"
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -87,8 +101,9 @@ jobs:
 
       - name: Build release archive
         id: archive
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          VERSION="${{ steps.version.outputs.version }}"
           ARCHIVE="hlstatsx-ce-v${VERSION}.zip"
 
           # Tracked files only, honouring export-ignore in .gitattributes.
