@@ -159,3 +159,7 @@ Les erreurs apparaissent dans **Actions → Generate Version Migration → notif
 | `Could not re-read the release from the API` (warning) | API GitHub indisponible | Sans gravité : le payload de l'événement est utilisé, les assets ajoutés après publication peuvent manquer |
 
 Si le webhook a été exposé (log, capture, message), régénérez-le dans Discord puis mettez à jour le secret.
+
+---
+
+← [Accueil](Home)

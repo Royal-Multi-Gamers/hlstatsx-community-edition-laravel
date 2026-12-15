@@ -1,70 +1,46 @@
 # Overlay In-game
 
-L'interface in-game permet d'afficher des statistiques directement dans le MOTD (Message Of The Day) ou le HUD des serveurs de jeu, via une page HTML minimaliste sans styles complexes.
+L'interface in-game affiche des statistiques dans le MOTD ou le navigateur intégré des serveurs de jeu, grâce à des pages HTML minimalistes. Toutes les routes sont préfixées par `/ingame/` et publiques.
 
-Toutes les routes sont préfixées par `/ingame/`.
+## Routes
 
----
+| URL | Contenu |
+|-----|---------|
+| `/ingame/players` | Top 20 joueurs (pseudo, kills, deaths, skill) |
+| `/ingame/clans` | Top 20 clans |
+| `/ingame/maps` | Top 20 maps (kills) |
+| `/ingame/servers` | Serveurs (nom, map, joueurs) |
+| `/ingame/weapons` | Top 20 armes (kills, headshots) |
+| `/ingame/statsme` | Statistiques d'un joueur |
+| `/ingame/motd` | Top 10 joueurs, pour le message du jour |
 
-## Routes disponibles
+## Paramètres
 
-| URL | Description |
-|-----|-------------|
-| `/ingame/players` | Top 20 joueurs (pseudo, K, D, Skill) |
-| `/ingame/clans` | Top 20 clans (tag, nom, skill moyen) |
-| `/ingame/maps` | Top 20 maps (map, kills) |
-| `/ingame/servers` | Liste des serveurs (nom, map, joueurs) |
-| `/ingame/weapons` | Top 20 armes (nom, kills) |
-| `/ingame/statsme` | Stats personnelles du joueur (via IP ou SteamID) |
-| `/ingame/motd` | Message MOTD générique |
+| Paramètre | Pages | Description |
+|-----------|-------|-------------|
+| `game` | toutes | Code de jeu, par exemple `?game=cstrike` |
+| `pid` | `statsme` | Identifiant du joueur (`playerId`) |
+| `steamid` | `statsme` | Identifiant unique du joueur (`hlstats_PlayerUniqueIds`), filtré par `game` s'il est fourni |
 
----
-
-## Paramètres communs
-
-| Paramètre | Description |
-|-----------|-------------|
-| `game` | Filtrer par code de jeu (ex : `?game=cstrike`) |
-
----
-
-## Page `statsme` — `/ingame/statsme`
-
-Affiche les statistiques du joueur actuel.
-
-| Champ affiché | Description |
-|---------------|-------------|
-| Nom | `lastName` |
-| Kills | Total de kills |
-| Deaths | Total de morts |
-| K/D | Ratio kills/deaths |
-| Skill | Score de skill actuel |
-| Headshots | Nombre de headshots |
-
-Un lien "Full Profile" pointe vers le profil complet sur le site.
-
----
+`statsme` affiche le nom, les kills, les deaths, le ratio K/D, le skill et les headshots, avec un lien vers le profil complet. Sans `pid` ni `steamid` correspondant, la page indique « Player not found ».
 
 ## Layout
 
-Le layout `ingame` (`resources/views/layouts/ingame.blade.php`) utilise un HTML minimaliste :
-- Pas de JavaScript lourd
-- CSS inline minimal
-- Colonnes numériques alignées à droite (`.num`)
-- Compatible avec les navigateurs embarqués dans les jeux Source
+Le layout `components/layouts/ingame.blade.php` reste volontairement léger : CSS en ligne, aucun JavaScript, colonnes numériques alignées à droite (`.num`). Il convient aux navigateurs embarqués des jeux Source.
+
+## Exemples
+
+```text
+http://stats.example.com/ingame/motd?game=cstrike
+http://stats.example.com/ingame/statsme?game=cstrike&steamid=<uniqueId>
+```
+
+> [!NOTE]
+> Où renseigner ces URLs côté serveur de jeu ou plugin HLStatsX dépend de votre configuration ; ce point n'est pas géré par ce dépôt.
+
+> [!TIP]
+> `/ingame/` est exclu de l'indexation par `robots.txt` (voir [Frontend-Pages](Frontend-Pages)).
 
 ---
 
-## Exemple de configuration serveur (CSGO/CSS)
-
-Dans la config du plugin HLStatsX Perl, pointer le MOTD vers :
-
-```
-motdfile = "http://stats.example.com/ingame/motd?game=cstrike"
-```
-
-Pour les stats personnelles dans le chat (commande `!statsme`) :
-
-```
-statsme_url = "http://stats.example.com/ingame/statsme?game=cstrike"
-```
+← [Accueil](Home)

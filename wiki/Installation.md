@@ -1,21 +1,20 @@
 # Installation
 
+Installation du frontend Laravel à la racine du dépôt, avec l'assistant web `/install`, puis mise en production et mises à jour.
+
 ## Prérequis
 
-| Logiciel   | Version minimale |
-|------------|-----------------|
-| PHP        | 8.2             |
-| Composer   | 2.x             |
-| Node.js    | 18+             |
-| MySQL      | 5.7+ (ou MariaDB 10.3+) |
-| Redis      | 6+              |
+| Logiciel | Version minimale |
+|----------|------------------|
+| PHP | 8.3 |
+| Composer | 2.x |
+| Node.js | 20.19+ (exigence de Vite 8) |
+| MySQL / MariaDB | 5.7+ / 10.3+ |
+| Redis | Optionnel (cache/sessions) |
 
-### Extensions PHP
+L'assistant d'installation vérifie les prérequis à l'étape 0 : PHP 8.3, extensions `pdo_mysql`, `mbstring`, `openssl`, `ctype`, `fileinfo`, `tokenizer`, `xml`, dossiers `storage`, `bootstrap/cache` et fichier `.env` accessibles en écriture, présence de `database/install.sql`.
 
-Outre celles requises par Laravel, l'extension **GD compilée avec FreeType** est
-nécessaire pour générer les images de signature de forum
-(`/players/{id}/signature.png`). Sans elle, cette route répond `503` ; le reste du
-site fonctionne normalement.
+L'extension **GD compilée avec FreeType** est optionnelle : sans elle, `/players/{id}/signature.png` répond `503` et le reste du site fonctionne.
 
 ```bash
 # Debian / Ubuntu
@@ -25,118 +24,98 @@ sudo apt install php8.3-gd && sudo systemctl reload php8.3-fpm
 php -r "var_dump(extension_loaded('gd'), gd_info()['FreeType Support']);"
 ```
 
-La base de données doit déjà exister et contenir les tables `hlstats_*` générées par le daemon Perl (voir [SnipeZilla/HLSTATS-2](https://github.com/SnipeZilla/HLSTATS-2)).
-
----
-
 ## Installation
 
 ```bash
-# 1. Cloner le dépôt
 git clone https://github.com/Royal-Multi-Gamers/hlstatsx-community-edition-laravel.git
-cd hlstatsx-community-edition
+cd hlstatsx-community-edition-laravel
 
-# 2. Dépendances PHP
 composer install --no-dev --optimize-autoloader
+npm install && npm run build
 
-# 3. Dépendances JavaScript
-npm install
-
-# 4. Fichier d'environnement
 cp .env.example .env
 php artisan key:generate
+```
 
-# 5. Éditer .env (voir page Configuration)
-nano .env
+Ouvrez ensuite `https://votre-site/install` et suivez l'assistant :
 
-# 6. Build des assets
-npm run build
+| Étape | Rôle |
+|-------|------|
+| 0 | Vérification des prérequis |
+| 1 | Paramètres de la base de données (écrits dans `.env`) |
+| 2 | Import du schéma `database/install.sql` (ou « ignorer » si les tables du daemon existent déjà) |
+| 3 | Migrations Laravel (`migrate --force`) |
+| 4 | Création du compte superadmin, puis `optimize:clear` |
 
-# 7. Liaison du storage (si nécessaire)
-php artisan storage:link
+> [!NOTE]
+> Une base HLStatsX existante (alimentée par le daemon Perl) peut être réutilisée : ignorez l'étape 2. Les migrations ajoutent uniquement des éléments compatibles avec le daemon.
 
-# 8. Migrations Laravel (obligatoire)
-php artisan migrate
+### Sceller l'assistant
 
-# 9. Sceller l'assistant d'installation (obligatoire)
+`/install` se verrouille (404) dès que l'un de ces cas est vrai : `APP_INSTALLED=true`, présence du fichier `storage/framework/installed` (écrit à la fin de l'étape 4), ou au moins un compte dans `hlstats_Admins`.
+
+> [!IMPORTANT]
+> Ajoutez quand même `APP_INSTALLED=true` dans `.env` en production : c'est une protection supplémentaire, et elle est indispensable si vous installez sans passer par l'assistant (sans compte admin), car `/install` reste alors accessible sans authentification.
+
+```bash
 echo "APP_INSTALLED=true" >> .env
 php artisan config:clear
 ```
 
-> **Sécurité — étape 9 obligatoire.** Les routes `/install/*` créent un compte
-> superadmin et réécrivent les identifiants de base de données dans `.env`, sans
-> aucune authentification. Tant que `APP_INSTALLED=true` n'est pas positionné,
-> l'application les scelle en repli en vérifiant la présence d'un compte dans
-> `hlstats_Admins` — mais ne comptez pas dessus : positionnez la variable.
->
-> Vérification : `curl -o /dev/null -w '%{http_code}' https://votre-site/install`
-> doit répondre `404`.
+Vérification : `curl -o /dev/null -w '%{http_code}' https://votre-site/install` doit répondre `404`.
 
-> **Important** : l'étape `migrate` initialise la version de l'application dans `hlstats_Options` (clé `version`). Sans cette étape, le panneau d'administration ne pourra pas détecter les mises à jour disponibles.
+### Mise en production
 
----
-
-## Migration de mot de passe admin
-
-Les comptes admin sont stockés dans `hlstats_Admins`. Lors de la première connexion avec un ancien compte `hlstats_Users` (mot de passe MD5), le système propose une migration automatique vers bcrypt :
-
-```
-/admin/migrate-password
+```bash
+composer install --no-dev --optimize-autoloader
+npm run build
+php artisan optimize
 ```
 
----
+Avec `APP_DEBUG=false` dans `.env` (voir [Configuration](Configuration)).
 
 ## Planificateur cron
-
-Ajouter dans le crontab du serveur :
 
 ```cron
 * * * * * cd /var/www/hlstatsx && php artisan schedule:run >> /dev/null 2>&1
 ```
 
----
+Les tâches planifiées sont détaillées dans [Commandes Artisan](Artisan-Commands).
 
-## Serveur de développement
+## Mise à jour
 
-```bash
-# Terminal 1 — Laravel
-php artisan serve
-
-# Terminal 2 — Vite (hot reload)
-npm run dev
-```
-
----
-
-## Mises à jour
-
-Lors de chaque nouvelle version :
+Depuis `/admin/update` (mise à jour intégrée, qui lance les migrations et les caches), ou manuellement :
 
 ```bash
-# 1. Extraire l'archive de la release et remplacer les fichiers
-# 2. Mettre à jour les dépendances PHP
+# 1. Remplacer les fichiers par ceux de la release (en conservant .env)
 composer install --no-dev --optimize-autoloader
-
-# 3. Appliquer les migrations (met à jour la version dans hlstats_Options)
-php artisan migrate
-
-# 4. Rebuilder les assets
+php artisan migrate --force
 npm run build
-
-# 5. Vider les caches
-php artisan optimize:clear
-php artisan optimize
+php artisan optimize:clear && php artisan optimize
 ```
 
-> Chaque release inclut une migration qui met à jour la clé `version` dans `hlstats_Options`. Le tableau de bord admin compare automatiquement cette valeur avec la dernière release GitHub.
+> [!WARNING]
+> Sauvegardez la base avant de migrer. Certaines releases modifient des tables existantes (par exemple la conversion MyISAM vers InnoDB de la 1.0.0-beta6, qui verrouille chaque table pendant sa conversion : arrêtez le daemon pendant l'opération).
 
----
+Chaque release inclut une migration qui met à jour la clé `version` de `hlstats_Options`, comparée par le tableau de bord admin à la dernière release GitHub.
+
+## Migration des mots de passe admin
+
+Un ancien compte `hlstats_Users` (MD5) peut être converti en bcrypt via `/admin/migrate-password`. Un compte admin peut aussi être lié à un compte Steam (SteamID64) : voir [Panneau Admin](Admin-Panel).
+
+## Développement
+
+```bash
+php artisan serve   # Terminal 1
+npm run dev         # Terminal 2 (Vite, rechargement à chaud)
+```
 
 ## Vérification post-installation
 
-| URL | Vérification |
-|-----|-------------|
-| `/` | Page d'accueil avec stats globales |
-| `/players` | Liste des joueurs classés |
-| `/admin` | Panneau d'administration |
+| URL | Attendu |
+|-----|---------|
+| `/` | Accueil avec statistiques globales |
+| `/players` | Classement des joueurs |
 | `/admin/login` | Authentification admin |
+
+← [Accueil](Home)

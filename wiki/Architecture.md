@@ -1,128 +1,96 @@
 # Architecture
 
+Organisation du code, modèles Eloquent, services et authentification. L'application Laravel est à la **racine** du dépôt.
+
 ## Structure du projet
 
-```
-hlstatsx-community-edition/
+```text
+hlstatsx-community-edition-laravel/
 ├── app/
-│   ├── Auth/                      # Provider d'authentification admin
-│   ├── Console/Commands/          # Commandes Artisan planifiées
+│   ├── Auth/HlstatsAdminProvider.php   # Provider d'authentification admin
+│   ├── Console/Commands/               # Commandes Artisan (voir Artisan-Commands)
 │   ├── Http/
 │   │   ├── Controllers/
-│   │   │   ├── Admin/             # Contrôleurs du panneau admin
-│   │   │   └── Frontend/          # Contrôleurs des pages publiques
-│   │   ├── Middleware/
-│   │   │   └── SetLocale.php      # Détection/changement de langue
-│   │   └── Requests/              # Form Requests de validation
-│   ├── Models/                    # Modèles Eloquent (tables hlstats_*)
-│   ├── Providers/
-│   │   └── AppServiceProvider.php # Singleton ThemeService + sitename
+│   │   │   ├── Admin/                  # Panneau d'administration
+│   │   │   ├── Frontend/               # Pages publiques et API JSON
+│   │   │   ├── Auth/                   # Contrôleurs Breeze
+│   │   │   ├── InstallController.php   # Assistant /install
+│   │   │   └── LocaleController.php
+│   │   └── Middleware/                 # SetLocale, SyncSteamAdmin, EnsureNotInstalled,
+│   │                                   # EnsureSteamUserAuthenticated, EnsureSuperAdmin
+│   ├── Mail/PhpMailTransport.php       # Transport MAIL_MAILER=php
+│   ├── Models/                         # Modèles Eloquent
+│   ├── Providers/AppServiceProvider.php
 │   └── Services/
-│       ├── AdminService.php       # Bans, merge, reset skill
-│       ├── GeoIPService.php       # Résolution IP → pays/coordonnées
-│       ├── ServerStatusService.php # Ping UDP A2S_INFO
-│       ├── StatsService.php       # Requêtes statistiques complexes
-│       ├── SteamService.php       # Avatar et pseudo Steam
-│       └── ThemeService.php       # Chargement/activation des thèmes
+├── database/
+│   ├── install.sql                     # Schéma importé par l'assistant
+│   ├── maxmind/                        # GeoLite2-City.mmdb
+│   └── migrations/
+├── lang/                               # en.json, fr.json
 ├── resources/
-│   ├── css/                       # CSS global (app.css)
-│   ├── js/                        # JS global (app.js + Alpine)
-│   ├── themes/                    # Thèmes intégrés (JSON)
-│   └── views/
-│       ├── admin/                 # Vues du panneau admin
-│       ├── components/            # Composants Blade réutilisables
-│       ├── frontend/              # Vues publiques
-│       └── layouts/               # Layouts app.blade.php / admin.blade.php
-├── routes/
-│   ├── web.php                    # Routes publiques
-│   ├── admin.php                  # Routes admin (/admin/*)
-│   ├── auth.php                   # Routes Breeze (register, login...)
-│   └── console.php                # Définition du scheduler
-└── storage/app/themes/            # Thèmes personnalisés (runtime)
+│   ├── css/ js/                        # Tailwind, Alpine, routeur SPA
+│   ├── themes/                         # Thèmes intégrés (JSON)
+│   └── views/                          # admin, frontend, install, layouts, components
+├── routes/                             # web.php, admin.php, auth.php, console.php
+├── storage/app/themes/                 # Thèmes personnalisés (runtime)
+├── tests/                              # Pest
+└── wiki/
 ```
-
----
 
 ## Modèles Eloquent
 
-Tous les modèles mappent les tables `hlstats_*` sans modifier le schéma.
+Les modèles mappent les tables `hlstats_*` du daemon.
 
-| Modèle | Table | Description |
-|--------|-------|-------------|
-| `Player` | `hlstats_Players` | Joueur avec kills, deaths, skill, coordonnées |
-| `Clan` | `hlstats_Clans` | Clan de joueurs |
-| `Server` | `hlstats_Servers` | Serveur de jeu |
-| `Game` | `hlstats_Games` | Jeu (code, nom, realgame) |
-| `Weapon` | `hlstats_Weapons` | Arme avec statistiques |
-| `Award` | `hlstats_Awards` | Prix journaliers/hebdo/globaux |
-| `Ban` | `hlstats_Bans` | Bannissements |
-| `Rank` | `hlstats_Ranks` | Grades par plage de kills |
-| `Ribbon` | `hlstats_Ribbons` | Rubans (achievements) |
-| `Role` | `hlstats_Roles` | Rôles en jeu (sniper, médic…) |
-| `Team` | `hlstats_Teams` | Équipes (CT, T, etc.) |
-| `Action` | `hlstats_Actions` | Actions bonus en jeu |
-| `EventKill` | `hlstats_Events_Frags` | Événements de kill |
-| `EventChat` | `hlstats_Events_Chat` | Messages en jeu |
-| `EventConnect` | `hlstats_Events_Connects` | Connexions/déconnexions |
-| `EventAction` | `hlstats_Events_Actions` | Actions joueur |
-| `PlayerUniqueId` | `hlstats_PlayerUniqueIds` | SteamID des joueurs |
-| `PlayerWeapon` | `hlstats_PlayerWeapons` | Stats arme par joueur |
-| `PlayerMap` | `hlstats_PlayerMaps` | Stats map par joueur |
-| `GameMap` | `hlstats_Maps_Counts` | Compteurs de kills par map |
-| `Option` | `hlstats_Options` | Paires clé/valeur de configuration |
-| `HostGroup` | `hlstats_HostGroups` | Groupes d'hôtes/IP |
-| `ServerConfig` | `hlstats_ServerConfig` | Config par serveur |
-| `ClanTag` | `hlstats_ClanTags` | Tags de détection de clan |
-| `Country` | *(requête directe)* | Statistiques par pays |
+| Modèle | Table |
+|--------|-------|
+| `Player` | `hlstats_Players` |
+| `Clan`, `ClanMember`, `ClanTag` | `hlstats_Clans`, `hlstats_ClanMembers`, `hlstats_ClanTags` |
+| `Server`, `ServerConfig` | `hlstats_Servers`, `hlstats_Servers_Config` |
+| `Game`, `GameMap` | `hlstats_Games`, `hlstats_Maps_Counts` |
+| `Weapon`, `Role`, `Team`, `Action` | `hlstats_Weapons`, `hlstats_Roles`, `hlstats_Teams`, `hlstats_Actions` |
+| `Award`, `Rank`, `Ribbon`, `Ban` | `hlstats_Awards`, `hlstats_Ranks`, `hlstats_Ribbons`, `hlstats_Bans` |
+| `EventKill`, `EventChat`, `EventConnect`, `EventAction` | `hlstats_Events_Frags`, `_Chat`, `_Connects`, `_Actions` |
+| `PlayerUniqueId`, `PlayerWeapon`, `PlayerMap` | `hlstats_PlayerUniqueIds`, `hlstats_PlayerWeapons`, `hlstats_PlayerMaps` |
+| `HostGroup`, `Country` | `hlstats_HostGroups`, `hlstats_Countries` |
+| `Option` | `hlstats_Options` (paires clé/valeur) |
+| `Admin` | `hlstats_Admins` (lié à un SteamID64 via `steam_id`) |
+| `Page` | `hlstats_pages` (pages statiques éditables) |
+| `User` | `users` (comptes Steam des visiteurs) |
 
----
+Tables ajoutées par le projet, sans modèle dédié : `hlstats_SteamProfiles` (avatars Steam, voir [Commandes Artisan](Artisan-Commands#hlstatssteam-sync)).
+
+> [!NOTE]
+> Les tables et colonnes utilisées par le daemon Perl ne sont jamais renommées ni supprimées. Les migrations ajoutent seulement des tables, index et colonnes compatibles.
 
 ## Services
 
-### `StatsService`
-Requêtes statistiques complexes : classement joueurs, profil complet (armes, maps, victimes, killers, équipes, actions, serveurs), historique de skill, sessions, awards.
+| Service | Rôle |
+|---------|------|
+| `StatsService` | Requêtes statistiques : classements, profils, activité, live, awards |
+| `ThemeService` | Chargement/activation des thèmes, variables CSS, import/export ZIP, duplication (thème actif mis en cache 1 h) |
+| `SteamService` | Conversion SteamID32 vers SteamID64, avatars (table `hlstats_SteamProfiles`), pseudo |
+| `ServerStatusService` | Ping UDP A2S_INFO, API HTTP personnalisée par jeu |
+| `GeoIPService` | Résolution IP vers pays/coordonnées via MaxMind |
+| `AdminService` | Bans, fusion de profils, reset du skill |
+| `PlayerSignatureService` | Images de signature PNG (extension GD) |
 
-### `ThemeService`
-- Charge les thèmes depuis `resources/themes/` (intégrés) et `storage/app/themes/` (custom)
-- Génère les variables CSS `:root { --var: value; }` injectées dans le `<head>`
-- Import/export ZIP, duplication, validation de la structure `theme.json`
-- Cache Redis de 1 heure sur le thème actif
-
-### `SteamService`
-- Conversion SteamID32 → SteamID64
-- Récupération avatar et pseudo via Steam Web API (clé requise) ou fallback XML public
-- Cache Redis de 1 heure par joueur
-
-### `ServerStatusService`
-- Ping UDP A2S_INFO pour vérifier si un serveur est en ligne
-- Mise à jour du statut de tous les serveurs visibles
-
-### `GeoIPService`
-- Résolution IP → code pays, nom, coordonnées GPS via MaxMind GeoLite2
-
-### `AdminService`
-- Bannissement/débannissement de joueurs
-- Fusion de profils (transfert kills, deaths, SteamIDs, chat, armes)
-- Reset du skill à la valeur par défaut du jeu
-
----
+`ThemeService` est un singleton enregistré dans `AppServiceProvider`, qui applique aussi le nom du site défini dans `hlstats_Options`. Le thème est choisi uniquement par l'admin : voir [Système de Thèmes](Themes).
 
 ## Authentification
 
-Deux guards distincts :
-
 | Guard | Table | Usage |
 |-------|-------|-------|
-| `web` | `users` | Utilisateurs Laravel (non utilisé en front) |
+| `web` | `users` | Visiteurs connectés par Steam (`/auth/steam`, `/account`) |
 | `admin` | `hlstats_Admins` | Administrateurs du panneau `/admin` |
 
-Les mots de passe admin sont stockés en **bcrypt** dans `hlstats_Admins`. Un outil de migration depuis l'ancien MD5 (`hlstats_Users`) est disponible à `/admin/migrate-password`.
-
----
+- Mots de passe admin en **bcrypt**. Les anciens comptes `hlstats_Users` (MD5) se convertissent via `/admin/migrate-password`.
+- Un admin peut être lié à un compte Steam : le middleware `SyncSteamAdmin` aligne alors la session admin sur le compte Steam connecté.
+- Rôle `superadmin` requis pour les réglages sensibles (middleware `admin.superadmin`) : comptes admin, thèmes, options, pages, outils de données, mise à jour.
 
 ## Internationalisation
 
-- Fichiers de traduction : `lang/en.json` et `lang/fr.json`
-- Middleware `SetLocale` : détecte la langue depuis la session, sinon depuis l'en-tête `Accept-Language`
-- Changement via : `GET /language/{locale}` (ex : `/language/fr`)
-- Langues supportées : `en`, `fr`
+- Traductions : `lang/en.json`, `lang/fr.json`. Toute nouvelle langue est détectée en ajoutant un fichier `lang/xx.json`.
+- Middleware `SetLocale` : paramètre `?lang=xx`, sinon session, sinon en-tête `Accept-Language`, sinon `APP_LOCALE`.
+- Changement de langue : `POST /language/{locale}`.
+
+← [Accueil](Home)
