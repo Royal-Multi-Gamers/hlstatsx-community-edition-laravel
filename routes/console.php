@@ -14,7 +14,7 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command(CheckServersCommand::class)->everyFiveMinutes();
-Schedule::command(SteamSyncCommand::class)->hourly();
+Schedule::command(SteamSyncCommand::class)->hourly()->withoutOverlapping();
 Schedule::command(UpdatePlayerGeoIpCommand::class)->everyFifteenMinutes()->withoutOverlapping();
 Schedule::command(ComputeAwardsCommand::class)->dailyAt('00:05');
 Schedule::command(PruneEventsCommand::class, ['--days=90'])->weekly();

@@ -79,9 +79,10 @@ class PlayerController extends Controller
         $theme   = $this->theme->getActive();
         $tileUrl = $theme['charts']['map-tiles'] ?? 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 
-        $games = Game::visible()->ordered()->get(['code', 'name']);
+        $games   = Game::visible()->ordered()->get(['code', 'name']);
+        $avatars = $this->steam->cachedAvatars($players->pluck('playerId'));
 
-        return view('frontend.players.index', compact('players', 'game', 'games', 'search', 'sort', 'view', 'maxSkill', 'country', 'playerMarkers', 'tileUrl', 'period'));
+        return view('frontend.players.index', compact('players', 'game', 'games', 'search', 'sort', 'view', 'maxSkill', 'country', 'playerMarkers', 'tileUrl', 'period', 'avatars'));
     }
 
     public function show(int $id)

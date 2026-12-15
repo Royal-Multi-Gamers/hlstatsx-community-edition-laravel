@@ -152,7 +152,7 @@
             @forelse($players as $player)
                 <tr>
                     <td data-label="{{ __('Rank') }}"><span @class(['hlx-rank', 'hlx-rank--' . $rank => $rank <= 3])>{{ $rank }}</span></td>
-                    <td data-primary><x-ui.player-link :player="$player" /></td>
+                    <td data-primary><x-ui.player-link :player="$player" :avatar="$avatars[$player->playerId] ?? ''" /></td>
                     @unless($gameName)<td data-label="{{ __('Game') }}"><span class="hlx-badge">{{ $gameNames[$player->game] ?? $player->game }}</span></td>@endunless
                     <td data-label="{{ __('Points') }}" class="is-num"><strong class="hlx-num">{{ format_number($player->skill) }}</strong></td>
                     <td data-label="{{ __('Activity') }}" class="hlx-activity-cell" style="min-width:100px;">

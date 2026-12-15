@@ -19,6 +19,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
 class SteamService
@@ -30,39 +31,88 @@ class SteamService
         $this->apiKey = config('services.steam.api_key');
     }
 
+    // hlstats:steam-sync refreshes avatars older than this.
+    public const REFRESH_DAYS = 7;
+
+    /**
+     * Fetch avatars for up to 100 SteamID64s in ONE GetPlayerSummaries call
+     * (the API's batch maximum) and store them in hlstats_SteamProfiles.
+     * Returns the number of avatars found.
+     *
+     * @throws \Illuminate\Http\Client\RequestException on HTTP errors (429 = rate limited)
+     */
+    public function syncAvatars(array $steamIds64): int
+    {
+        $steamIds64 = array_slice($steamIds64, 0, 100);
+        $players = Http::timeout(10)
+            ->get('https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/', [
+                'key'      => $this->apiKey,
+                'steamids' => implode(',', $steamIds64),
+            ])
+            ->throw()
+            ->json('response.players', []);
+
+        $found = array_column($players, 'avatarmedium', 'steamid');
+        $now   = now();
+        // '' marks deleted/unknown profiles so the sync does not re-ask for them every run.
+        $rows = array_map(fn ($id) => ['steamId64' => $id, 'avatar' => $found[$id] ?? '', 'updated_at' => $now], $steamIds64);
+        DB::table('hlstats_SteamProfiles')->upsert($rows, ['steamId64'], ['avatar', 'updated_at']);
+
+        return count($found);
+    }
+
+    /**
+     * Stored avatar, or a live lookup for players the sync has not reached yet.
+     */
     public function getAvatar(string $steamId64): ?string
     {
-        return Cache::remember("steam.avatar.{$steamId64}", 3600, function () use ($steamId64) {
-            // Try Steam Web API first (requires key)
-            if ($this->apiKey) {
-                try {
-                    $response = Http::timeout(5)
-                        ->get('https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/', [
-                            'key'      => $this->apiKey,
-                            'steamids' => $steamId64,
-                        ]);
-                    $players = $response->json('response.players', []);
-                    if (!empty($players[0]['avatarmedium'])) {
-                        return $players[0]['avatarmedium'];
-                    }
-                } catch (\Exception $e) {
-                    // fall through to public XML
-                }
-            }
+        $stored = DB::table('hlstats_SteamProfiles')->where('steamId64', $steamId64)->value('avatar');
+        if ($stored !== null) {
+            return $stored ?: null;
+        }
 
-            // Fallback: public Steam profile XML (no key required)
+        $url = $this->fetchAvatar($steamId64);
+        if ($url) {
+            DB::table('hlstats_SteamProfiles')->upsert(
+                [['steamId64' => $steamId64, 'avatar' => $url, 'updated_at' => now()]],
+                ['steamId64'], ['avatar', 'updated_at']
+            );
+        }
+
+        return $url;
+    }
+
+    private function fetchAvatar(string $steamId64): ?string
+    {
+        // Try Steam Web API first (requires key)
+        if ($this->apiKey) {
             try {
-                $xml = Http::timeout(5)
-                    ->withHeaders(['User-Agent' => 'HLStatsX/1.0'])
-                    ->get("https://steamcommunity.com/profiles/{$steamId64}/?xml=1")
-                    ->body();
-                $obj = @simplexml_load_string($xml);
-                $url = (string) ($obj->avatarMedium ?? '');
-                return $url ?: null;
+                $response = Http::timeout(5)
+                    ->get('https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/', [
+                        'key'      => $this->apiKey,
+                        'steamids' => $steamId64,
+                    ]);
+                $players = $response->json('response.players', []);
+                if (!empty($players[0]['avatarmedium'])) {
+                    return $players[0]['avatarmedium'];
+                }
             } catch (\Exception $e) {
-                return null;
+                // fall through to public XML
             }
-        });
+        }
+
+        // Fallback: public Steam profile XML (no key required)
+        try {
+            $xml = Http::timeout(5)
+                ->withHeaders(['User-Agent' => 'HLStatsX/1.0'])
+                ->get("https://steamcommunity.com/profiles/{$steamId64}/?xml=1")
+                ->body();
+            $obj = @simplexml_load_string($xml);
+            $url = (string) ($obj->avatarMedium ?? '');
+            return $url ?: null;
+        } catch (\Exception $e) {
+            return null;
+        }
     }
 
     public function getDisplayName(string $steamId64): ?string
@@ -88,20 +138,26 @@ class SteamService
     }
 
     /**
-     * Avatars already cached by getAvatar(), keyed by playerId. Never calls
-     * Steam, so ranking lists stay fast; players whose profile has not been
-     * viewed recently simply have no avatar yet.
+     * Avatars stored in hlstats_SteamProfiles, keyed by playerId. Never calls
+     * Steam, so ranking lists stay fast; players the sync has not reached
+     * yet simply have no avatar.
      */
     public function cachedAvatars(iterable $playerIds): array
     {
         $avatars = [];
-        $uniqueIds = \Illuminate\Support\Facades\DB::table('hlstats_PlayerUniqueIds')
+        $uniqueIds = DB::table('hlstats_PlayerUniqueIds')
             ->whereIn('playerId', collect($playerIds)->all())
             ->pluck('uniqueId', 'playerId');
 
-        foreach ($uniqueIds as $playerId => $uniqueId) {
-            if ($url = Cache::get('steam.avatar.' . $this->steamId32to64((string) $uniqueId))) {
-                $avatars[$playerId] = $url;
+        $steamIds = $uniqueIds->map(fn ($uniqueId) => $this->steamId32to64((string) $uniqueId));
+        $stored   = DB::table('hlstats_SteamProfiles')
+            ->whereIn('steamId64', $steamIds->filter(fn ($id) => ctype_digit($id))->values())
+            ->where('avatar', '!=', '')
+            ->pluck('avatar', 'steamId64');
+
+        foreach ($steamIds as $playerId => $steamId64) {
+            if (isset($stored[$steamId64])) {
+                $avatars[$playerId] = $stored[$steamId64];
             }
         }
 
