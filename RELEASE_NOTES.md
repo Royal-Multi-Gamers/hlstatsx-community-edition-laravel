@@ -1,6 +1,6 @@
 # 1.0.0-beta6
 
-This release adds a hit-location view on player profiles, a server requirements check at the start of the installer, a safer "delete inactive players" tool, and moves all MyISAM tables to InnoDB, plus faster chat and activity-chart queries. It includes two database migrations (see Upgrade notes).
+This release adds a hit-location view on player profiles, a server requirements check at the start of the installer, a safer "delete inactive players" tool, Steam avatars in the player ranking, and moves all MyISAM tables to InnoDB, plus faster chat and activity-chart queries. It includes three database migrations (see Upgrade notes).
 
 ## Highlights
 
@@ -9,6 +9,7 @@ This release adds a hit-location view on player profiles, a server requirements 
 - "Delete inactive players" no longer removes players who have play time, and it now also removes their related rows.
 - All MyISAM tables are converted to InnoDB. Website reads are no longer blocked while the daemon writes events.
 - Faster chat page and server activity charts.
+- Steam avatars in the player ranking, synced in batches and stored in the database.
 
 ## Player pages
 
@@ -32,6 +33,14 @@ This release adds a hit-location view on player profiles, a server requirements 
 - The chat page and the "last kill" time on the home page sort by event ID instead of event time. The order is the same, but MySQL reads the primary key instead of sorting the whole table.
 - New index `serverId_eventTime` on `hlstats_Events_Frags`. It speeds up the server activity chart and the admin dashboard kill charts.
 
+## Steam avatars
+
+- `hlstats:steam-sync` works again. It used to read a `steamId` column that does not exist, so it synced nothing.
+- Avatars are now stored in the new `hlstats_SteamProfiles` table instead of the cache, so `cache:clear` and `optimize:clear` no longer remove them.
+- The sync asks Steam for 100 players per `GetPlayerSummaries` call, waits 1 second between calls and handles at most 5,000 players per run (`--limit`). It refreshes avatars older than 7 days (`--force` refreshes all of them), and stops on a Steam error (HTTP 429 or timeout) so the next hourly run can resume.
+- The player ranking (overall and per game/server) now shows each player's Steam avatar, or their initial when none is stored yet. Each page loads its avatars with one query.
+- Requires `STEAM_API_KEY`. Without it the sync does nothing, and avatars are still fetched one by one when a profile is opened.
+
 ## Admin panel
 
 - Admin > Tools > "Delete inactive players":
@@ -48,6 +57,7 @@ This release adds a hit-location view on player profiles, a server requirements 
 - It cannot be rolled back (`down()` does nothing).
 - New migration `2026_12_15_000002_add_server_time_index_to_events_frags` adds the `serverId_eventTime` index online (`ALGORITHM=INPLACE, LOCK=NONE`), after the InnoDB conversion. It skips the index if it already exists, and `down()` removes it.
 - `install.sql` creates the index on new installs.
+- New migration `2026_12_15_000003_create_steam_profiles_table` creates `hlstats_SteamProfiles` (web-only, the daemon does not use it).
 
 ## Upgrade notes
 
@@ -58,12 +68,14 @@ Run these steps after pulling the release:
 3. `php artisan migrate --force`
 4. `php artisan view:clear`, and `php artisan config:cache` / `php artisan route:cache` if you cache them.
 5. Restart the daemon.
+6. Optional: `php artisan hlstats:steam-sync --limit=20000` fills every avatar now instead of over the next few hourly runs. The scheduler needs the usual cron entry (`* * * * * php artisan schedule:run`).
 
 No Composer or npm changes since beta5. You do not need to rebuild assets.
 
 ## Tests
 
 - New feature tests cover the installer requirements step and the inactive-player deletion (related rows removed, players with play time kept).
+- New feature tests cover the batched avatar sync and serving stored avatars without calling Steam.
 
 # 1.0.0-beta5
 
