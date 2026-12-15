@@ -1,27 +1,6 @@
-# Unreleased
-
-## Performance
-
-- The chat page and the "last kill" time on the home page sort by event ID instead of event time. The order is the same, but MySQL reads the primary key instead of sorting the whole table.
-- New index `serverId_eventTime` on `hlstats_Events_Frags`. It speeds up the server activity chart and the admin dashboard kill charts.
-
-## Database
-
-- New migration `2026_12_15_000002_add_server_time_index_to_events_frags` adds the index online (`ALGORITHM=INPLACE, LOCK=NONE`). The daemon keeps writing while the index is built.
-- It needs InnoDB, so run it after the beta6 InnoDB migration. A single `php artisan migrate --force` runs both in the right order.
-- It skips the index if it already exists. `down()` removes it.
-- `install.sql` creates the index on new installs.
-
-## Upgrade notes
-
-1. `php artisan migrate --force`
-2. `php artisan config:cache` / `php artisan route:cache` if you cache them.
-
-The daemon does not need to be stopped.
-
 # 1.0.0-beta6
 
-This release adds a hit-location view on player profiles, a server requirements check at the start of the installer, a safer "delete inactive players" tool, and moves all MyISAM tables to InnoDB. It includes one database migration (see Upgrade notes).
+This release adds a hit-location view on player profiles, a server requirements check at the start of the installer, a safer "delete inactive players" tool, and moves all MyISAM tables to InnoDB, plus faster chat and activity-chart queries. It includes two database migrations (see Upgrade notes).
 
 ## Highlights
 
@@ -29,6 +8,7 @@ This release adds a hit-location view on player profiles, a server requirements 
 - The installer checks the server (PHP version, extensions, writable folders) before anything else.
 - "Delete inactive players" no longer removes players who have play time, and it now also removes their related rows.
 - All MyISAM tables are converted to InnoDB. Website reads are no longer blocked while the daemon writes events.
+- Faster chat page and server activity charts.
 
 ## Player pages
 
@@ -47,6 +27,11 @@ This release adds a hit-location view on player profiles, a server requirements 
 - The former first step (database settings) moves to `/install/step1`.
 - `install.sql` now creates every table as InnoDB.
 
+## Performance
+
+- The chat page and the "last kill" time on the home page sort by event ID instead of event time. The order is the same, but MySQL reads the primary key instead of sorting the whole table.
+- New index `serverId_eventTime` on `hlstats_Events_Frags`. It speeds up the server activity chart and the admin dashboard kill charts.
+
 ## Admin panel
 
 - Admin > Tools > "Delete inactive players":
@@ -61,6 +46,8 @@ This release adds a hit-location view on player profiles, a server requirements 
 - MEMORY tables (`hlstats_Livestats`) are left as they are.
 - The migration only touches tables that are still MyISAM, so you can re-run an interrupted run safely.
 - It cannot be rolled back (`down()` does nothing).
+- New migration `2026_12_15_000002_add_server_time_index_to_events_frags` adds the `serverId_eventTime` index online (`ALGORITHM=INPLACE, LOCK=NONE`), after the InnoDB conversion. It skips the index if it already exists, and `down()` removes it.
+- `install.sql` creates the index on new installs.
 
 ## Upgrade notes
 
