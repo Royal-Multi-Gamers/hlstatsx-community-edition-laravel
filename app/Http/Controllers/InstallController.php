@@ -16,11 +16,30 @@ use Illuminate\Support\Facades\Schema;
 class InstallController extends Controller
 {
     // -------------------------------------------------------------------------
+    // Step 0 – Server requirements
+    // -------------------------------------------------------------------------
+    public function step0()
+    {
+        $this->ensureRuntimeDirectories();
+        $checks = $this->requirements();
+
+        return view('install.step0', [
+            'checks' => $checks,
+            'ok'     => $this->requirementsMet($checks),
+        ]);
+    }
+
+    // -------------------------------------------------------------------------
     // Step 1 – Database configuration
     // -------------------------------------------------------------------------
     public function step1()
     {
         $this->ensureRuntimeDirectories();
+
+        if (!$this->requirementsMet($this->requirements())) {
+            return redirect()->route('install.step0');
+        }
+
         return view('install.step1');
     }
 
@@ -249,6 +268,40 @@ class InstallController extends Controller
             DB::purge('mysql');
             DB::reconnect('mysql');
         }
+    }
+
+    /**
+     * @return list<array{label: string, ok: bool, required: bool}>
+     */
+    private function requirements(): array
+    {
+        $checks = [[
+            'label'    => 'PHP >= 8.3 (actuel : ' . PHP_VERSION . ')',
+            'ok'       => version_compare(PHP_VERSION, '8.3.0', '>='),
+            'required' => true,
+        ]];
+
+        foreach (['pdo_mysql', 'mbstring', 'openssl', 'ctype', 'fileinfo', 'tokenizer', 'xml'] as $ext) {
+            $checks[] = ['label' => "Extension PHP $ext", 'ok' => extension_loaded($ext), 'required' => true];
+        }
+        $checks[] = ['label' => 'Extension PHP gd (images de signature)', 'ok' => extension_loaded('gd'), 'required' => false];
+
+        foreach (['storage', 'bootstrap/cache', '.env'] as $path) {
+            $checks[] = ['label' => "$path accessible en écriture", 'ok' => is_writable(base_path($path)), 'required' => true];
+        }
+        $checks[] = ['label' => 'database/install.sql présent', 'ok' => is_readable(database_path('install.sql')), 'required' => true];
+
+        return $checks;
+    }
+
+    private function requirementsMet(array $checks): bool
+    {
+        foreach ($checks as $check) {
+            if ($check['required'] && !$check['ok']) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private function ensureRuntimeDirectories(): void

@@ -37,7 +37,8 @@ Route::prefix('install')->name('install.')->group(function () {
 
     // Les étapes sont bloquées une fois installé
     Route::middleware(\App\Http\Middleware\EnsureNotInstalled::class)->group(function () {
-        Route::get('/',       [InstallController::class, 'step1'])->name('step1');
+        Route::get('/',       [InstallController::class, 'step0'])->name('step0');
+        Route::get('/step1',  [InstallController::class, 'step1'])->name('step1');
         Route::post('/step1', [InstallController::class, 'step1Post'])->name('step1.post');
         Route::get('/step2',  [InstallController::class, 'step2'])->name('step2');
         Route::post('/step2', [InstallController::class, 'step2Post'])->name('step2.post');
