@@ -1,5 +1,7 @@
 # Installation
 
+🇫🇷 Français · [🇬🇧 English](Installation-en)
+
 Installation du frontend Laravel à la racine du dépôt, avec l'assistant web `/install`, puis mise en production et mises à jour.
 
 ## Prérequis

@@ -19,7 +19,7 @@
   <a href="#installation">Installation</a> ·
   <a href="#upgrading">Upgrading</a> ·
   <a href="#scheduler">Scheduler</a> ·
-  <a href="wiki/Home.md">Wiki</a>
+  <a href="wiki/Home-en.md">Wiki</a>
 </p>
 
 ---
@@ -106,7 +106,7 @@ HLSTATS_HISTORY_DAYS=28
 MAIL_MAILER=php            # or smtp, log…
 ```
 
-See the [Configuration](wiki/Configuration.md) page for the full list.
+See the [Configuration](wiki/Configuration-en.md) page for the full list.
 
 ## Upgrading
 
@@ -140,24 +140,24 @@ Add one cron entry:
 | `hlstats:prune-events` | weekly | Deletes events older than 90 days |
 | `location:update` | monthly | Refreshes the GeoLite2 databases |
 
-More in [Artisan commands](wiki/Artisan-Commands.md).
+More in [Artisan commands](wiki/Artisan-Commands-en.md).
 
 ## Documentation
 
 | Page | Content |
 |---|---|
-| [Installation](wiki/Installation.md) | Step-by-step setup, web server config |
-| [Configuration](wiki/Configuration.md) | `.env` variables and options |
-| [Architecture](wiki/Architecture.md) | Folders, services, models |
-| [Frontend pages](wiki/Frontend-Pages.md) | Every public page |
-| [Admin panel](wiki/Admin-Panel.md) | Everything under `/admin` |
-| [Themes](wiki/Themes.md) | Built-in themes and custom themes |
-| [Artisan commands](wiki/Artisan-Commands.md) | Scheduled tasks and CLI |
-| [API](wiki/API.md) | Internal JSON endpoints |
-| [In-game overlay](wiki/Ingame-Overlay.md) | MOTD / HUD for game servers |
-| [Discord notifications](wiki/Discord-Release-Notifications.md) | Release announcements on Discord |
+| [Installation](wiki/Installation-en.md) | Step-by-step setup, web server config |
+| [Configuration](wiki/Configuration-en.md) | `.env` variables and options |
+| [Architecture](wiki/Architecture-en.md) | Folders, services, models |
+| [Frontend pages](wiki/Frontend-Pages-en.md) | Every public page |
+| [Admin panel](wiki/Admin-Panel-en.md) | Everything under `/admin` |
+| [Themes](wiki/Themes-en.md) | Built-in themes and custom themes |
+| [Artisan commands](wiki/Artisan-Commands-en.md) | Scheduled tasks and CLI |
+| [API](wiki/API-en.md) | Internal JSON endpoints |
+| [In-game overlay](wiki/Ingame-Overlay-en.md) | MOTD / HUD for game servers |
+| [Discord notifications](wiki/Discord-Release-Notifications-en.md) | Release announcements on Discord |
 
-The wiki pages are written in French.
+Every page is also available in French ([Accueil](wiki/Home.md)).
 
 ## License
 

@@ -1,5 +1,7 @@
 # HLStatsX Community Edition — Laravel Rebase
 
+🇫🇷 Français · [🇬🇧 English](Home-en)
+
 Réécriture complète du frontend PHP 5 de HLStatsX:CE en **Laravel 13**. Le schéma MySQL et le daemon Perl d'origine restent compatibles : le daemon continue d'alimenter la base, ce frontend l'affiche et l'administre.
 
 Version actuelle : **1.0.0-beta6** — licence **GPL v2**.

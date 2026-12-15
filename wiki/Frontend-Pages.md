@@ -1,5 +1,7 @@
 # Pages Frontend
 
+🇫🇷 Français · [🇬🇧 English](Frontend-Pages-en)
+
 Le site public ne demande aucune authentification : seuls l'espace [Steam](#espace-steam) et le [panneau admin](Admin-Panel) en ont besoin. La navigation se fait sans rechargement de page (routeur SPA maison), Chart.js et Leaflet sont chargés à la demande, et l'interface est responsive jusqu'à 320 px.
 
 > [!NOTE]

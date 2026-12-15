@@ -1,5 +1,7 @@
 # Système de Thèmes
 
+🇫🇷 Français · [🇬🇧 English](Themes-en)
+
 Un thème est un simple fichier `theme.json` qui redéfinit des variables CSS (couleurs, polices, espacements, rayons) ainsi que le logo, le menu d'en-tête et le style des cartes et graphiques. Aucun PHP, CSS ni build n'est nécessaire pour en créer un.
 
 > [!NOTE]

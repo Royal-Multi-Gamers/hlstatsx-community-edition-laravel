@@ -1,5 +1,7 @@
 # Overlay In-game
 
+🇫🇷 Français · [🇬🇧 English](Ingame-Overlay-en)
+
 L'interface in-game affiche des statistiques dans le MOTD ou le navigateur intégré des serveurs de jeu, grâce à des pages HTML minimalistes. Toutes les routes sont préfixées par `/ingame/` et publiques.
 
 ## Routes

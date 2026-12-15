@@ -1,5 +1,7 @@
 # Architecture
 
+🇫🇷 Français · [🇬🇧 English](Architecture-en)
+
 Organisation du code, modèles Eloquent, services et authentification. L'application Laravel est à la **racine** du dépôt.
 
 ## Structure du projet

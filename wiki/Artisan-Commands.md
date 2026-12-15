@@ -1,5 +1,7 @@
 # Commandes Artisan et planificateur
 
+🇫🇷 Français · [🇬🇧 English](Artisan-Commands-en)
+
 Commandes CLI du projet et tâches exécutées par le planificateur Laravel.
 
 ## Tâches planifiées

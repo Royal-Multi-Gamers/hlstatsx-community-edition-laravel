@@ -1,5 +1,7 @@
 # Configuration
 
+🇫🇷 Français · [🇬🇧 English](Configuration-en)
+
 Toute la configuration passe par le fichier `.env` à la racine du projet (modèle : `.env.example`).
 
 ## Application

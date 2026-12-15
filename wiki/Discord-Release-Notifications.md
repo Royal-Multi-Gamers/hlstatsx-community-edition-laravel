@@ -1,5 +1,7 @@
 # Notifications Discord des Releases
 
+🇫🇷 Français · [🇬🇧 English](Discord-Release-Notifications-en)
+
 Chaque publication d'une GitHub Release envoie automatiquement une notification dans un salon Discord, via un webhook.
 
 ---

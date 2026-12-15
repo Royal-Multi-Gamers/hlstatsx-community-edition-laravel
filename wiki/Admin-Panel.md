@@ -1,5 +1,7 @@
 # Panneau Admin
 
+🇫🇷 Français · [🇬🇧 English](Admin-Panel-en)
+
 Le panneau d'administration est accessible à `/admin`. Il utilise le guard `admin` (table `hlstats_Admins`) et un layout commun : barre latérale groupée, en-tête de page avec boutons d'action, formulaires en cartes. Sur mobile, le menu devient un tiroir. L'interface est traduite en anglais et en français.
 
 ## Connexion

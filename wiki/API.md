@@ -1,5 +1,7 @@
 # API
 
+🇫🇷 Français · [🇬🇧 English](API-en)
+
 Endpoints JSON en lecture seule, utilisés par le frontend (graphiques, carte, rafraîchissement en direct, recherche). Ils n'exigent aucune authentification et n'exposent que des colonnes publiques.
 
 | Méthode | Endpoint | Rôle |
