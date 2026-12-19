@@ -6,7 +6,8 @@
         <div>
             <strong style="color:var(--accent-secondary);">HLX:CE</strong>
             &mdash;
-            <a href="https://github.com/Royal-Multi-Gamers/hlstatsx-community-edition-laravel" target="_blank" rel="noopener">HLStatsX Community Edition Laravel</a>
+            {{-- Intentionally not translated: a fixed phrase lets search engines find every instance. --}}
+            Powered by <a href="https://github.com/Royal-Multi-Gamers/hlstatsx-community-edition-laravel" target="_blank" rel="noopener">HLStatsX Community Edition Laravel</a>
             &mdash; GPL-2.0
         </div>
 
